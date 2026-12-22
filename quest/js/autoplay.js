@@ -11,7 +11,7 @@
   function hold(s, beat) {
     if (s.shots) return s.shots[beat].hold || 3200;
     var loud = ((root.QuestLoudWords || {})[s.id] || {})[beat + 1];
-    return Math.max(s.data && s.data.field === 'camera' ? 8300 : READ[s.kind] || 3400, 1500 + 95 * R.plain(s.beats[beat].say).length) + (loud && !loud.stay ? root.QuestLoud.PUNCH : 0);
+    return Math.max((s.data && s.data.field === 'camera') || /-kinds$/.test(s.id) ? 8300 : READ[s.kind] || 3400, 1500 + 95 * R.plain(s.beats[beat].say).length) + (loud && !loud.stay ? root.QuestLoud.PUNCH : 0);
   }
   function schedule(s, beat) {
     clearTimeout(timer);

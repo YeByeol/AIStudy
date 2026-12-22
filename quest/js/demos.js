@@ -1,5 +1,6 @@
 /* Small moving pictures that show what a trade word means. Shared by the deck and the word book.
-   More of them: demos-work.js (documents, graphics), demos-play.js (web pages, games, browser), demos-motion.js (kinds of motion graphics).
+   More of them: demos-work.js (documents, graphics), demos-play.js (web pages, games, browser), demos-motion.js (kinds of motion graphics),
+   demos-edit.js (cutting, motion work, sound), demos-ui.js (screens).
    Each one is drawn on a 480 x 300 sheet; --k scales the sheet. A picture is { html, go }.
    go(A) starts it: A(part name, keyframes, ms). It plays three times and rests on its last frame. */
 (function (root) {
@@ -198,15 +199,27 @@
     });
   }
 
+  // Several pictures one after another, as one: chain([['kinetic', 3000], ['logoanim', 3600]]).
+  function chain(list) {
+    var total = list.reduce(function (n, x) { return n + x[1]; }, 0), t = 0, L = list.map(function (x) { var r = { d: D[x[0]], from: t / total, span: x[1] / total }; t += x[1]; return r; });
+    return { html: function () { return L.map(function (x, i) { return part('lay' + i, 0, 0, 480, 300, 'background:#EDF2F1;overflow:hidden', x.d.html().replace(/data-a="/g, 'data-a="' + i + '_')); }).join(''); }, go: function (A) {
+      L.forEach(function (x, i) {
+        A('lay' + i, fr([0, { opacity: i ? 0 : 1 }, STEP], [Math.max(x.from, .0001), { opacity: 1 }]), total);
+        x.d.go(function (a, f) { f = f.map(function (k, j) { return Object.assign({}, k, { offset: x.from + (k.offset === undefined ? j / (f.length - 1) : k.offset) * x.span }); }); if (i) f.unshift(Object.assign({}, f[0], { offset: 0 })); f.push(Object.assign({}, f[f.length - 1], { offset: 1 })); A(i + '_' + a, f, total); });
+      }); } };
+  }
+
   var api = { mount: mount, names: Object.keys(D), html: function (n) { return D[n].html(); },
-    // More pictures live in demos-work.js, demos-play.js and demos-motion.js. They draw with the same parts.
+    // More pictures live in the other demos-*.js files. They draw with the same parts.
     add: function (more) { Object.assign(D, more); api.names = Object.keys(D); },
-    kit: { fr: fr, T: T, go2: go2, show: show, part: part, text: text, svg: svg, rect: rect, sprite: sprite, tap: tap, tapAt: tapAt, tick: tick, beach: beach,
+    kit: { fr: fr, T: T, go2: go2, show: show, part: part, text: text, svg: svg, rect: rect, sprite: sprite, tap: tap, tapAt: tapAt, tick: tick, beach: beach, phone: phone, row: row, rows: rows, dim: dim, dimAt: dimAt, chain: chain,
       OUT: OUT, IO: IO, STEP: STEP, INK: INK, GOLD: GOLD, RED: RED, GREEN: GREEN, BLUE: BLUE, GREY: GREY, PALE: PALE } };
   root.QuestDemos = api;
   if (!node) return;
   require('./demos-work.js');
   require('./demos-play.js');
   require('./demos-motion.js');
+  require('./demos-edit.js');
+  require('./demos-ui.js');
   module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

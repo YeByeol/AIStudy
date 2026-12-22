@@ -70,6 +70,7 @@
   function hills(x) { return '<path d="M' + x + ' 150q60-74 130-30 50-70 120-14 60-40 120 10 60 10 110 34v20H' + x + 'z" fill="#8FBF9A"/>'; }
   function sea(a, y, c) { return svg(a, '<path d="M-60 ' + y + each(18, function () { return 'q15 -14 30 0t30 0'; }).join('') + 'V200H-60z" fill="' + c + '"/>'); }
 
+  Object.assign(K, { op: op, each: each, stroke: stroke, drawn: drawn, pop: pop });   // for the files after this one
   Demos.add({
     logoanim: { html: function () {
       return part('', 0, 0, 480, 300, 'background:#fff') + part('all', 0, 0, 480, 300, 'transform-origin:240px 150px',
@@ -124,4 +125,5 @@
       A('bt', each(9, function (i) { return { offset: i / 8, easing: 'ease-in-out', transform: 'translateY(' + [0, -7, 0, 6][i % 4] + 'px) rotate(' + [-3, 0, 3, 0][i % 4] + 'deg)' }; }), ms);
       A('e0', [Object.assign({ offset: 0 }, on), Object.assign({ offset: .14 }, off), Object.assign({ offset: 1 }, off)], ms); A('e1', [Object.assign({ offset: 0 }, off), Object.assign({ offset: .86 }, off), Object.assign({ offset: 1 }, on)], ms); } }
   });
+  Demos.add({ kinds_open: K.chain([['kinetic', 2800], ['stopmotion', 2600], ['logoanim', 3400]]), combo_kinds: K.chain([['infographic', 4800], ['logoanim', 3600]]) });
 })(typeof window !== 'undefined' ? window : globalThis);
