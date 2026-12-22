@@ -1,6 +1,6 @@
 /* Shop slide. Each beat scripts a state; the presenter may also click items to answer a question.
    Clicks change only this slide's state: the next arrow key returns to the script.
-   data.look (optional): mate = companion sprite, swap = the companion turns into the picked item,
+   data.look (optional): mate = companion sprite,
    single = one item at a time, weight = bag cells per item (negative lightens the bag), base, load = gauge name (null hides it), on/off/badge = button words.
    data: { tabs: [{ name, items: [{ id, icon, name, one, use, free, care }] }] }
    beats[n].shop: { tab, pick, on: [ids] } */
@@ -42,8 +42,8 @@
     var R = root.QuestRender, all = items(s), lk = look(s);
     return '<div class="world">' + root.QuestBackdrop.markup(s.place) + '<div class="shop">' +
       '<div class="hold">' + (lk.load ? '<div class="load"><span>' + R.esc(lk.load) + '</span>' + Status.gauge() + '</div>' : '') +
-      '<div class="mate" data-mate="">' + R.sprite(lk.mate, 11) + '</div>' +
-      (lk.swap ? all.map(function (t) { return '<div class="mate" data-mate="' + t.id + '">' + R.sprite(t.icon, 13) + '</div>'; }).join('') : all.map(function (t) { return '<div class="held" data-id="' + t.id + '">' + R.sprite(t.icon, 6) + '</div>'; }).join('')) + '</div>' +
+      '<div class="mate">' + R.sprite(lk.mate, 11) + '</div>' +
+      all.map(function (t) { return '<div class="held" data-id="' + t.id + '">' + R.sprite(t.icon, 6) + '</div>'; }).join('') + '</div>' +
       '<div class="counter"><div class="shop-tabs" role="group" aria-label="상점 갈래">' + s.data.tabs.map(function (t, i) {
         return '<button type="button" data-tab="' + i + '">' + R.esc(t.name) + '</button>';
       }).join('') + '</div>' +
@@ -80,11 +80,9 @@
       h.style.opacity = n >= 0 ? 1 : 0;
       h.style.transitionDelay = n > 0 ? Math.min(n * 60, 420) + 'ms' : '0ms';
     });
-    var who = lk.swap && st.on.length ? st.on[0] : '';
-    each('[data-mate]', function (m) { m.hidden = m.dataset.mate !== who; });
     var lv = level(st.on.length, lk), gauge = el.querySelector('.load');
     if (gauge) Status.fill(gauge, lv);
-    // Only a real bag moves the bag in the top bar; gold and hidden gauges leave it alone.
+    // Only a real bag moves the bag in the top bar; usage and hidden gauges leave it alone.
     Status.setBag(lk.load === '가방' ? lv : Status.bagAt(slide, 0));
     el.querySelector('.shop').toggleAttribute('data-heavy', lv >= Status.HEAVY);
   }

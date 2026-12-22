@@ -1,4 +1,4 @@
-/* Step 7: 직업 선택 = 에이전트. */
+/* Step 7: 퀘스트 맡기기 = 에이전트. */
 (function (root) {
   'use strict';
   var node = typeof module !== 'undefined' && module.exports;

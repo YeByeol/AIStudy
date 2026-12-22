@@ -72,8 +72,6 @@
 .a-box.col { background: rgba(255, 255, 255, .92); }
 .a-chip.mid { translate: -50% 0; }
 .a-card s { color: #A32E15; text-decoration: none; }
-.mate[hidden] { display: none; }
-.mate + .mate { top: 384px; left: 60px; }
 .a-card.tone-white { background: #fff; }
 
 /* ---------- finder: closing sheets ---------- */

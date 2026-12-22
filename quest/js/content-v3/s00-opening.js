@@ -1,4 +1,4 @@
-/* v3 opening: ten scattered words become ten equipment slots on one companion. */
+/* v3 opening: ten scattered words become ten slots around one companion. */
 (function (root) {
   'use strict';
   var node = typeof module !== 'undefined' && module.exports;
@@ -24,8 +24,8 @@
     beats: [
       { say: '요즘 이런 말, **자꾸 들리죠?**', note: '하나씩 읽지 않는다. "이 중에 남에게 설명할 수 있는 말이 몇 개인가요?"라고만 묻는다.' },
       { say: '하나씩 따로 외우니 **더 헷갈려요.**', note: '뜻이 어려운 것이 아니라 서로 어떤 사이인지 몰라서 헷갈린다.' },
-      { say: '사실은 전부 **AI 동료 한 명**에게 붙는 장비예요.', note: '흩어진 말이 동료 양옆의 장비 칸으로 들어간다. 오늘의 약속은 이 그림 하나다.' },
-      { say: '하나씩 장착하면서 **뜻과 자리**를 같이 알아봐요.', note: '위쪽 막대에도 같은 칸 열 개가 있다. 단계를 마칠 때마다 채워진다. 군단장 자리에 앉는 것은 동료를 지휘하는 나다.' }
+      { say: '사실은 전부 **AI 동료 한 명**과 일할 때 만나는 말이에요.', note: '흩어진 말이 동료 양옆의 칸으로 들어간다. 오늘의 약속은 이 그림 하나다.' },
+      { say: '한 칸씩 채우면서 **뜻과 자리**를 같이 알아봐요.', note: '위쪽 막대에도 같은 칸 열 개가 있다. 단계를 마칠 때마다 채워진다. 군단장 자리에 앉는 것은 동료를 지휘하는 나다.' }
     ],
     actors: [
       K.who('player', 960, 11, { on: [1, 2], at: { 2: { s: 0.94, x: 836, y: 422 } } }),
