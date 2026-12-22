@@ -46,7 +46,7 @@
     return t + ' scale(' + st.s + ')';
   }
 
-  function placeActors(el, slide, beat, prev) {
+  function placeActors(el, slide, beat, prev, held) {
     var order = 0;
     slide.actors.forEach(function (a, i) {
       var node = el.querySelector('[data-i="' + i + '"]');
@@ -55,7 +55,7 @@
       var changed = node.style.transform !== '' && (node.dataset.k !== tf + op);
       node.dataset.k = tf + op;
       // Forward steps read as one wave: what changes follows declaration order.
-      node.style.transitionDelay = changed && prev !== undefined && beat > prev && st.vis ? Math.min(order++ * 90, 450) + 'ms' : '0ms';
+      node.style.transitionDelay = changed && prev !== undefined && beat > prev && st.vis ? held + Math.min(order++ * 90, 450) + 'ms' : '0ms';
       node.style.transform = tf;
       node.style.opacity = op;
       node.setAttribute('aria-hidden', st.vis ? 'false' : 'true');
@@ -74,6 +74,8 @@
     }
   };
 
+  var watchers = [];   // fn(el, slide, beat, prev) on every beat of every kind
+  function onBeat(fn) { watchers.push(fn); }
   var hooks = {};   // kind -> fn(el, slide, beat, prev), for kinds added with addKind
   function addKind(name, markup, onBeat) { KINDS[name] = markup; if (onBeat) hooks[name] = onBeat; }
   function dialog(s) {
@@ -84,7 +86,10 @@
 
   function setBeat(slide, beat, prev) {
     var el = root.document.getElementById('slide-root');
-    if (slide.actors) placeActors(el, slide, beat, prev);
+    // While a loud card covers the scene, the scene waits for it to leave.
+    var held = 0;
+    watchers.forEach(function (fn) { held = Math.max(held, fn(el, slide, beat, prev) || 0); });
+    if (slide.actors) placeActors(el, slide, beat, prev, held);
     if (el.querySelector('.dialog')) {
       el.querySelector('.dialog .line').innerHTML = rich(slide.beats[beat].say);
       [].forEach.call(el.querySelectorAll('.dots li'), function (d, i) { d.toggleAttribute('data-on', i <= beat); });
@@ -104,7 +109,7 @@
     setBeat(slide, beat);
   }
 
-  var api = { renderSlide: renderSlide, setBeat: setBeat, html: html, rich: rich, plain: plain, addKind: addKind, dialog: dialog, sprite: sprite, esc: esc };
+  var api = { renderSlide: renderSlide, setBeat: setBeat, html: html, rich: rich, plain: plain, addKind: addKind, onBeat: onBeat, dialog: dialog, sprite: sprite, esc: esc };
   root.QuestRender = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

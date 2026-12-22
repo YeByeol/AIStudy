@@ -1,4 +1,4 @@
-/* Part 2: workshops. Pick what you want to make, the gear follows. */
+/* Part 3: workshops. Pick what you want to make, the gear follows. */
 (function (root) {
   'use strict';
   var STEPS = [

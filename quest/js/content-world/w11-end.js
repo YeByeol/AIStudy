@@ -1,4 +1,4 @@
-/* Part 2 closing: every workshop walks the same five stations. */
+/* Part 3 closing: every workshop walks the same five stations. */
 (function (root) {
   'use strict';
   var node = typeof module !== 'undefined' && module.exports;

@@ -1,4 +1,4 @@
-/* Part 2 workshops: the road, its live preview, and the movement dictionary.
+/* Part 3 workshops: the road, its live preview, and the movement dictionary.
    Motion here is the subject, so previews loop; reduced motion freezes them in a readable state. */
 .world-deck .bag { display: none; }
 .world-deck #map-strip .status li { background: #fff; border: 3px solid #fff; opacity: .5; }

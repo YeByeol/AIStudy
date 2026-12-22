@@ -11,7 +11,7 @@
 
   function markup() {
     var sprite = root.QuestRender.sprite, esc = root.QuestRender.esc;
-    return '<div class="where"><a class="home" href="start.html" aria-label="처음 화면. 1부와 2부 고르기">처음</a><p class="map-label"></p></div><div class="status"><ol aria-label="장비 칸 ' + STEPS.length + '개">' + STEPS.map(function (s, i) {
+    return '<div class="where"><a class="home" href="start.html" aria-label="처음 화면. 1부, 2부, 3부 고르기">처음</a><p class="map-label"></p></div><div class="status"><ol aria-label="장비 칸 ' + STEPS.length + '개">' + STEPS.map(function (s, i) {
       return '<li data-chapter="' + (i + 1) + '"><em aria-hidden="true">' + (i + 1) + '</em>' + sprite(s.icon, 2.5) + '<span class="sr-only">' + (i + 1) + '단계 ' + esc(s.term) + '</span></li>';
     }).join('') + '</ol><div class="bag"><span>가방</span>' + gauge() + '</div></div>';
   }

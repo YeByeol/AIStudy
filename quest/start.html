@@ -14,23 +14,30 @@
   <main>
     <h1>AI 원정대</h1>
     <p class="lead">어디부터 볼까요?</p>
-    <nav aria-label="1부와 2부 고르기">
+    <nav aria-label="1부, 2부, 3부 고르기">
       <a class="part" id="part1" href="index.html">
         <span class="no">1부</span>
         <strong>AI 장비 익히기</strong>
         <span class="desc">AI 용어 열 개를 장비로 하나씩 배워요</span>
         <span class="icons" aria-hidden="true"></span>
       </a>
-      <a class="part" id="part2" href="world.html">
+      <a class="part" id="part2" href="orca.html">
         <span class="no">2부</span>
+        <strong>오르카 본부</strong>
+        <span class="desc">AI 여럿에게 한 번에 맡기고 골라요</span>
+        <span class="icons" aria-hidden="true"></span>
+      </a>
+      <a class="part" id="part3" href="world.html">
+        <span class="no">3부</span>
         <strong>제작 공방</strong>
-        <span class="desc">만들고 싶은 것을 골라 만드는 길을 봐요</span>
+        <span class="desc">만들고 싶은 것부터 골라요</span>
         <span class="icons" aria-hidden="true"></span>
       </a>
     </nav>
     <p class="more">
       <a href="presenter.html" target="_blank">1부 발표자 창</a>
-      <a href="presenter-world.html" target="_blank">2부 발표자 창</a>
+      <a href="presenter-orca.html" target="_blank">2부 발표자 창</a>
+      <a href="presenter-world.html" target="_blank">3부 발표자 창</a>
       <a href="glossary.html">용어집</a>
     </p>
   </main>
@@ -40,6 +47,8 @@
   <script src="js/backdrop.js"></script>
   <script src="js/steps-v3.js"></script>
   <script>window.QuestPart1 = window.QuestSteps;</script>
+  <script src="js/steps-orca.js"></script>
+  <script>window.QuestPart2 = window.QuestSteps;</script>
   <script src="js/steps-world.js"></script>
   <script src="js/start.js"></script>
 </body>

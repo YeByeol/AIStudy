@@ -1,0 +1,79 @@
+/* Big moving words, shared by all three parts. Loud: night field, centred, heavy. */
+.film-play { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 22px; border: 3px solid var(--c-paper-dim); background: transparent; color: #fff; font: 700 30px/1 var(--font-body); cursor: pointer; white-space: nowrap; }
+/* Part 1 has ten steps and the bag gauge up there, so only the icon fits. */
+.gear-deck .film-play { width: 56px; padding: 0 0 0 14px; }
+.gear-deck .film-play span { display: none; }
+.film-play:hover, .film-play[data-playing] { background: var(--c-gold); border-color: var(--c-gold); color: var(--ink); }
+.film-play:focus-visible { outline: 4px solid var(--c-mana); outline-offset: 4px; }
+
+.night { position: absolute; inset: 0; background: var(--ink); opacity: 0; transition: opacity 260ms linear; }
+[data-mode="loud"] .night { opacity: 1; }
+
+/* ---------- moving words ---------- */
+.words { position: absolute; left: 56px; top: 0; width: 610px; height: 690px; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+.words p { transform-origin: 0 60%; font-weight: 900; letter-spacing: -.04em; line-height: 1.06; }
+.words p b { color: #1B6E9E; font-weight: 900; }
+.words .w-lead { font-size: 54px; font-weight: 700; letter-spacing: -.02em; color: var(--ink-2); margin-bottom: 14px; }
+.words .w-sub { font-size: 42px; font-weight: 600; letter-spacing: -.01em; line-height: 1.4; margin-top: 26px; }
+.words .w-key { font-size: 236px; }
+.words .w-key.mid { font-size: 146px; line-height: 1.16; }
+.words .w-key.sm { font-size: 120px; line-height: 1.16; }
+.words .w-plus { font-size: 420px; line-height: .8; height: 330px; margin-left: -14px; }
+
+[data-mode="loud"] .words { left: 0; width: 1920px; height: auto; top: 54px; text-align: center; color: #fff; }
+[data-mode="loud"] .words p { transform-origin: 50% 60%; }
+[data-mode="loud"] .words p b { color: var(--c-gold); }
+[data-mode="loud"] .words .w-lead { font-size: 62px; color: var(--c-paper-dim); }
+[data-mode="loud"] .words .w-key { font-size: 226px; }
+[data-mode="loud"] .words .w-key.under { margin-top: 290px; }
+[data-mode="loud"][data-low] .words { top: 116px; }
+[data-mode="loud"][data-bare] .words { top: 0; height: 930px; }
+[data-mode="light"][data-bare] .words { height: 930px; }
+[data-bare] .aside { top: 330px; }
+[data-mode="loud"] .words .w-sub { font-size: 50px; color: #fff; margin-top: 18px; }
+.words .w-key.bad { color: #BF3A22; }
+.words .w-key.ok { color: var(--c-herb-ink); }
+[data-mode="loud"] .words .w-key.bad { color: var(--c-ember); }
+
+[data-on] > [data-fx] { animation: 380ms var(--ease-quest) var(--d, 0ms) both; }
+[data-on] > [data-fx="rise"] { animation-name: fx-rise; }
+[data-on] > [data-fx="slam"] { animation-name: fx-slam; animation-duration: 420ms; }
+[data-on] > [data-fx="crash"] { animation-name: fx-crash; animation-duration: 620ms; }
+[data-on] > [data-fx="part"] { animation-name: fx-part; animation-duration: 640ms; }
+[data-on] > [data-fx="press"] { animation-name: fx-press; animation-duration: 560ms; }
+[data-on] > [data-fx="tick"] { animation-name: fx-tick; animation-duration: 240ms; }
+[data-on] > [data-fx="settle"] { animation-name: fx-settle; animation-duration: 900ms; }
+.words .w-key.cross { position: relative; width: max-content; margin: 0 auto; color: #8FA3B0; }
+.words .w-key.cross::after { content: ''; position: absolute; left: -20px; right: -20px; top: 54%; height: 20px; background: var(--c-ember); transform-origin: 0 50%; }
+[data-on] > .w-key.cross::after { animation: fx-strike 320ms var(--ease-quest) 1150ms both; }
+@keyframes fx-strike { from { transform: scaleX(0); } }
+@keyframes fx-rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes fx-slam { 0% { opacity: 0; transform: scale(1.9); } 55% { opacity: 1; transform: scale(.94); } 100% { transform: none; } }
+@keyframes fx-crash { 0% { opacity: 0; transform: translateY(-220px) scale(1.2); } 40% { opacity: 1; transform: translateY(0) rotate(-5deg); } 58% { transform: translateY(-26px) rotate(2deg); } 76% { transform: rotate(-3deg); } 100% { transform: rotate(-2deg); } }
+@keyframes fx-part { 0% { opacity: 0; transform: scaleX(.35); } 45% { opacity: 1; } 100% { transform: none; } }
+@keyframes fx-press { 0% { opacity: 0; transform: scale(1.35); } 45% { opacity: 1; transform: scale(1.02); } 65% { transform: scale(.86); } 100% { transform: none; } }
+@keyframes fx-tick { from { opacity: 0; transform: translateY(46px); } }
+@keyframes fx-settle { from { opacity: 0; } }
+
+/* ---------- the loud card over an ordinary slide (parts 1 and 3) ----------
+   It covers the scene, not the line below it. A definition stays for its beat; a punch leaves by itself. */
+.loudbox { position: absolute; inset: 0 0 auto; height: 752px; overflow: hidden; visibility: hidden; pointer-events: none; }
+.loudbox .in { position: absolute; inset: 0; }
+.loudbox[data-state] { visibility: visible; }
+.loudbox[data-state="in"] .in { animation: loud-in 240ms var(--ease-quest) both; }
+.loudbox[data-state="punch"] .in { animation: loud-punch 2050ms linear both; }
+.loudbox[data-state="out"] .in { animation: loud-out 300ms cubic-bezier(.6, 0, .9, .4) both; }
+@keyframes loud-in { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes loud-out { from { transform: none; } to { transform: translateX(101%); } }
+@keyframes loud-punch { 0% { transform: translateX(-100%); animation-timing-function: cubic-bezier(.2, .8, .3, 1); } 11%, 86% { transform: none; animation-timing-function: cubic-bezier(.6, 0, .9, .4); } 100% { transform: translateX(101%); } }
+[data-mode="loud"].loudbox .words { top: 0; height: 752px; padding-bottom: 14px; }
+.loudbox .words .w-lead { font-size: 66px; margin-bottom: 18px; }
+.loudbox .words .w-key { font-size: 210px; }
+.loudbox .words .w-key.mid { font-size: 164px; line-height: 1.14; }
+
+/* The marked phrase in the line is swept in as it is spoken. */
+.dialog .line b { padding: 0 4px; margin: 0 -4px; background: linear-gradient(var(--hl), var(--hl)) 0 0 / 100% 100% no-repeat; box-shadow: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: sweep 360ms var(--ease-quest) 260ms both; }
+@keyframes sweep { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
+/* The row being talked about steps forward in the redrawn app. */
+.a-app [data-lit] { animation: lit 420ms var(--ease-quest) 300ms both; }
+@keyframes lit { 0% { scale: 1; } 45% { scale: 1.06; } 100% { scale: 1; } }
