@@ -109,7 +109,7 @@
     setBeat(slide, beat);
   }
 
-  var api = { renderSlide: renderSlide, setBeat: setBeat, html: html, rich: rich, plain: plain, addKind: addKind, onBeat: onBeat, dialog: dialog, sprite: sprite, esc: esc };
+  var api = { actors: function (s) { return s.actors.map(actorHtml).join(''); }, renderSlide: renderSlide, setBeat: setBeat, html: html, rich: rich, plain: plain, addKind: addKind, onBeat: onBeat, dialog: dialog, sprite: sprite, esc: esc };
   root.QuestRender = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

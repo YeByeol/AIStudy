@@ -1,4 +1,4 @@
-/* Handout glossary: thirty terms, filed under the ten steps of the deck. */
+/* Handout glossary: the terms, filed under the ten steps of the deck. */
 (function (root) {
   'use strict';
   var terms = [
@@ -9,6 +9,9 @@
     { stage: 3, term: '컨텍스트 창', icon: 'bag', game: '동료의 가방', plain: 'AI가 한 번에 **펼쳐 놓고 볼 수 있는 양**이에요.', myth: '한 번 올린 내용은 끝까지 똑같이 기억한다.', fact: '대화가 길어지면 앞부분부터 흐려지거나 밀려난다.' },
     { stage: 3, term: '토큰', icon: 'token', game: '가방 한 칸짜리 조각', plain: 'AI가 글을 읽고 세는 **가장 작은 조각**이에요.', myth: '단어 하나가 토큰 하나다.', fact: '한 단어가 여러 조각이 되기도 한다. 한국어는 영어보다 조각이 많다.' },
     { stage: 3, term: '메모리', icon: 'diary', game: '가방 밖의 일기장', plain: '새 대화를 열어도 **나에 대해 기억해 두는** 기능이에요.', myth: '컨텍스트 창과 같은 것이다.', fact: '따로 저장된다. 설정에서 보고, 고치고, 끌 수 있다.' },
+    { stage: 3, term: '장기 기억', icon: 'crate', game: '가방 밖의 창고', plain: '대화가 끝나도 남도록 **밖에 적어 두고 다시 꺼내 쓰는** 기록이에요. 메모리, 규칙 파일, 메모 폴더가 여기에 들어요.', myth: '기억이 쌓이면 AI의 두뇌가 똑똑해진다.', fact: '두뇌는 그대로다. 적어 둔 글을 다음 대화의 가방에 다시 넣는 것이다.' },
+    { stage: 3, term: '지식 트리', icon: 'tree', game: '메모가 걸린 나무', plain: '메모와 자료를 **큰 주제에서 작은 주제로** 나눠 정리한 모양이에요. AI가 맞는 가지만 따라가서 찾아요.', myth: '모두 읽어야 정확하게 답한다.', fact: '필요한 가지만 읽으면 가방이 가볍고, 관계없는 내용이 덜 섞인다.' },
+    { stage: 3, term: '지식 그래프', icon: 'graph', game: '잎끼리 이은 줄', plain: '사람, 장소, 일정 같은 것들이 **서로 어떻게 이어지는지** 선으로 이은 그림이에요.', myth: '지식 트리와 똑같은 말이다.', fact: '트리는 위에서 아래로 나뉘고, 그래프는 어디든 서로 이어진다. 함께 쓰는 도구가 많다.' },
     { stage: 3, term: '커스텀 지침', icon: 'sheet', game: '가방에 늘 넣어 둔 쪽지', plain: '매번 말하지 않아도 따르도록 **미리 적어 둔 내 소개와 규칙**이에요.', myth: '한 번 쓰면 모든 일에 통한다.', fact: '늘 가방 앞칸을 차지한다. 어디서나 필요한 것만 짧게 적는다.' },
     { stage: 4, term: '할루시네이션', icon: 'npc-bluff', game: '허세 NPC의 말', plain: 'AI가 **없는 사실을 그럴듯하게** 지어내는 현상이에요.', myth: '유료 모델이나 검색을 쓰면 안 틀린다.', fact: '줄어들 뿐 사라지지 않는다. 날짜, 숫자, 이름은 직접 확인한다.' },
     { stage: 5, term: '스킬', icon: 'skillbook', game: '책장에 꽂힌 요령 책', plain: '내 일 처리 방식을 적어 AI에게 쥐여 주는 **설명서**예요.', myth: '긴 프롬프트를 붙여 넣는 것과 같다.', fact: '한 번 적어 두면 AI가 필요할 때 스스로 꺼내 읽는다.' },

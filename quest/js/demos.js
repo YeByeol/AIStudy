@@ -84,7 +84,7 @@
 
   var D = {
     /* camera */
-    scene: still(O),
+    scene: still(O), cine_open: still(O),
     pan: cam(go2(T(0, 0), T(-330, 0), .14, .7)),
     tilt: cam(go2(T(0, 0), T(0, 190))),
     zoom: cam(go2(O, at(240, 196, 2.3))),
@@ -180,6 +180,11 @@
   function calm() { return !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches); }
 
   // Draws one picture into el and starts it after 'delay' ms. With reduced motion only the end result shows.
+  // These need depth. cine.js draws them; without WebGL there is only the beach and a line of text.
+  ['arc', 'eye', 'birdseye', 'shoulder', 'rack', 'backlight', 'goldenhour', 'grade', 'headroom', 'leadroom', 'combo_shot', 'combo_light', 'light_open'].forEach(function (n) {
+    D[n] = { html: function () { return beach() + part('', 0, 0, 480, 60, 'background:#fffc') + text(20, 14, 20, '이 그림은 3D예요. 크롬이나 엣지에서 보여요.'); }, go: function () {} };
+  });
+
   function mount(el, name, delay) {
     var d = D[name];
     el.classList.add('dm');

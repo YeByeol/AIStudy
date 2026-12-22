@@ -1,0 +1,25 @@
+/* Film pictures in 3D (js/cine.js): the recorded picture, and the outside view laid over its corner. */
+.dm.cn { background: #18242F; }
+.cn-main, .cn-side { position: absolute; }
+.cn-main { inset: 0; }
+.cn canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cn-side { right: 14px; bottom: 14px; width: 35%; height: 35%; border: 4px solid #FFF; box-shadow: 0 0 0 3px var(--ink); }
+.cn b { position: absolute; left: 0; top: 0; padding: 4px 14px 6px; font-size: 30px; font-weight: 700; line-height: 1.3; color: #FFF; background: var(--ink); white-space: nowrap; }
+.cn-side b { left: -7px; top: auto; bottom: calc(100% + 4px); background: #F2B441; color: var(--ink); }
+.cn-mark, .cn-grid { position: absolute; inset: 0; pointer-events: none; }
+.cn-grid { background: linear-gradient(#fff, #fff) 33.333% 0 / 3px 100% no-repeat, linear-gradient(#fff, #fff) 66.666% 0 / 3px 100% no-repeat, linear-gradient(#fff, #fff) 0 33.333% / 100% 3px no-repeat, linear-gradient(#fff, #fff) 0 66.666% / 100% 3px no-repeat; opacity: .8; }
+
+/* On a slide: one picture fills the frame, two stand side by side with the outside view below each. */
+.jg-art .dm.cn { box-sizing: border-box; width: 1068px; height: 604px; }
+.jg-art[data-count="2"] .dm.cn { width: 520px; height: 546px; }
+.jg-art[data-count="2"] .cn-main { inset: 0 0 auto; height: 288px; }
+.jg-art[data-count="2"] .cn-side { inset: auto 0 0; width: 100%; height: 246px; border: 0; border-top: 4px solid var(--ink); box-shadow: none; }
+.jg-art[data-count="2"] .cn-side b { left: 0; top: 0; bottom: auto; }
+
+/* In the word book. */
+.t-pic .cn { box-sizing: border-box; }
+.t-pic .cn b { padding: 2px 8px 3px; font-size: 15px; }
+.t-pic .cn-side { right: 8px; bottom: 8px; width: 38%; height: 38%; border-width: 2px; box-shadow: 0 0 0 2px var(--ink); }
+.t-pic .cn-side b { left: -4px; bottom: calc(100% + 2px); }
+.t-pic .cn-grid { background-size: 1.5px 100%, 1.5px 100%, 100% 1.5px, 100% 1.5px; }
+@media (min-width: 901px) { .t-pic .dm.cn { width: 720px; height: 412px; } .t-pic .cn b { font-size: 17px; } }

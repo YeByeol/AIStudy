@@ -1043,6 +1043,50 @@
     ]);
   });
 
+  // Knowledge tree: a trunk, three crowns of leaves, one gold fruit you were looking for.
+  still('tree', function (g) {
+    put(g, 13, 17, ['..Cc8..', '..Cc8..', '..Cc8..', '..Cc8..', '..Cc8..', '..Cc8..', '..Cc8..', '..Cc8..', '.CCcc8.', 'CCcccc8']);
+    put(g, 7, 15, ['Cc.....', '.Cc....', '..CCcc.', '....CCc']);
+    put(g, 19, 15, ['.....c8', '....c8.', '.CCc8..', 'Cc8....']);
+    [[2, 7], [19, 7], [10, 2]].forEach(function (p) {
+      put(g, p[0], p[1], ['...VVVVV...', '..VVVVvvv..', '.VVVVvvvvv.', '.VVvvvvvv5.', 'VVvvvvvvv55', '.vvvvvvv55.', '.vvvvv5555.', '..v55555...']);
+    });
+    put(g, 14, 9, ['.GG.', 'Gggg', 'ggg1', '.11.']);
+  });
+
+  // Folded map with a dotted route to one marked spot.
+  still('map', function (g) {
+    for (var x = 0; x < 24; x++) {
+      var fold = Math.floor(x / 8), step = Math.floor((x % 8) / 3), top = 6 + (fold === 1 ? 2 - step : step);
+      rect(g, 4 + x, top, 1, 19, x % 8 === 7 ? 'q' : fold === 1 ? 'w' : 'W');
+      set(g, 4 + x, top + 18, 'q');
+    }
+    put(g, 5, 9, ['VVV..', 'VVvv.', '.vvv.']); put(g, 21, 18, ['.VVv.', 'VVvvv', '.vvv.']);
+    put(g, 13, 8, ['bb..', 'bb..', '.bb.', '.bb.', '..bb', '..bb']);
+    [[7, 21], [9, 20], [11, 18], [13, 17], [15, 16], [17, 15], [19, 14]].forEach(function (p) { rect(g, p[0], p[1], 1, 1, '4'); });
+    over(g, 20, 9, ['r...r', '.r.r.', '..r..', '.r.r.', 'r...r']);
+  });
+
+  // Open scissors, points up.
+  still('scissors', function (g) {
+    for (var i = 0; i < 15; i++) {
+      var a = 8 + Math.floor(i / 2), b = 21 - Math.floor(i / 2);
+      put(g, b, 3 + i, [i < 2 ? '.m0' : 'Mm0']); put(g, a, 3 + i, [i < 2 ? 'Mm.' : 'Mm0']);
+    }
+    var ring = ['.RRrr..', 'Rrrrrr.', 'Rr..rr4', 'Rr..rr4', 'rr..rr4', '.rrrr4.', '..444..'];
+    put(g, 6, 20, ring); put(g, 19, 20, ring);
+    put(g, 12, 17, ['rr..', '.rr.']); put(g, 17, 17, ['..rr', '.rr.']);
+    over(g, 14, 14, ['Gg', 'g1']);
+  });
+
+  // Knowledge graph: dots joined every which way.
+  still('graph', function (g) {
+    function run(x1, y1, x2, y2) { for (var i = 0, n = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1)); i <= n; i++) { var x = Math.round(x1 + (x2 - x1) * i / n), y = Math.round(y1 + (y2 - y1) * i / n); set(g, x, y, 'm'); set(g, x + 1, y, '0'); } }
+    [[7, 8, 22, 6], [7, 8, 15, 16], [22, 6, 15, 16], [15, 16, 6, 25], [15, 16, 24, 23], [22, 6, 24, 23]].forEach(function (l) { run(l[0], l[1], l[2], l[3]); });
+    [[7, 8, 'V', 'v', '5'], [22, 6, 'B', 'b', '2'], [6, 25, 'B', 'b', '2'], [24, 23, 'V', 'v', '5']].forEach(function (d) { over(g, d[0] - 2, d[1] - 2, ['.XXY.', 'XXYYY', 'XYYYZ', 'YYYZZ', '.YZZ.'], { X: d[2], Y: d[3], Z: d[4] }); });
+    over(g, 12, 13, ['..GGG..', '.GGGgg.', 'GGGgggg', 'GGgggg1', 'Gggggg1', '.gggg1.', '..g11..']);
+  });
+
   still('lens', function (g) {
     put(g, 4, 3, [
       '.....ggggggg.........',

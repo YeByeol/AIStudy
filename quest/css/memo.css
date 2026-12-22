@@ -1,0 +1,31 @@
+/* Long-term memory and context-mode: words on the left, a small scene on the right. */
+.memo { background: var(--sheet); }
+.memo .words { display: none; top: 40px; width: 630px; height: 690px; }
+.memo .words[data-now] { display: flex; }
+.memo .words .w-lead { color: #4A6578; }
+.memo .words .w-key { font-size: 164px; line-height: 1.1; }
+.memo .words .w-key.mid { font-size: 118px; line-height: 1.16; }
+
+.mm-art { position: absolute; inset: 0; width: 1920px; height: 752px; }
+.mm-art path { fill: none; stroke: #86532F; stroke-linecap: square; }
+.mm-art .wood path { stroke-dasharray: 1.2; stroke-dashoffset: 1.2; opacity: 0; transition: stroke-dashoffset 420ms var(--ease-quest), opacity 120ms linear, stroke 260ms linear; }
+.mm-art[data-grown] .wood path { stroke-dashoffset: 0; opacity: 1; }
+.mm-art .crown path { stroke: none; fill: #D3EBC7; opacity: 0; transform: translateY(30px); transition: opacity 260ms linear, transform 420ms var(--ease-quest); }
+.mm-art .crown .way { fill: #C0E2B2; }
+.mm-art[data-grown] .crown path { opacity: 1; transform: none; transition-delay: 640ms; }
+.mm-art[data-ask] .crown path { opacity: .3; transition-delay: 0ms; }
+.mm-art[data-ask] .crown .way { opacity: 1; }
+/* it grows from the ground up */
+.mm-art[data-grown] .bough { transition-delay: 260ms; }
+.mm-art[data-grown] .twig { transition-delay: 520ms; }
+.mm-art[data-ask] .wood path { opacity: .22; transition-delay: 0ms; }
+.mm-art[data-ask] .wood .way { opacity: 1; stroke: #D99A1C; }
+.mm-art .link { stroke: #C4422C; stroke-width: 9; stroke-dasharray: 4 16; stroke-linecap: round; opacity: 0; transition: opacity 260ms linear 300ms; }
+.mm-art[data-link] .link { opacity: 1; animation: mm-run 700ms linear 3; }
+@keyframes mm-run { to { stroke-dashoffset: -40; } }
+[data-instant] .mm-art path { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .mm-art path { transition: none !important; animation: none !important; } }
+
+/* a page of a long record */
+.a-card.log { font-size: 32px; line-height: 1.5; font-weight: 500; }
+.a-card.log b { color: #C4422C; }
