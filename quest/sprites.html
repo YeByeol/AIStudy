@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 원정대 스프라이트 시트</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/sprites.css">
+  <style>
+    body { margin: 0; padding: 16px; background: #F4F7F6; color: var(--ink); font-family: var(--font-body); }
+    h1 { font-size: 32px; margin: 0 0 12px; }
+    #sheet { display: grid; grid-template-columns: repeat(auto-fill, 790px); gap: 12px; }
+    figure { margin: 0; display: flex; align-items: flex-end; }
+    figure > div { display: flex; align-items: flex-end; height: 324px; padding: 6px; box-sizing: border-box; }
+    svg { display: block; flex: none; }
+    .sky { background: #BFE6F7; }
+    .grass { background: #8CC56B; flex-wrap: wrap; align-content: flex-end; width: 204px; }
+    .night { background: #1E3140; }
+    figcaption { writing-mode: vertical-rl; font-size: 18px; align-self: flex-start; padding: 4px; }
+    /* Second frame, frozen. */
+    .f2 .spr-f1 { opacity: 0; animation: none; }
+    .f2 .spr-f2 { opacity: 1; animation: none; }
+    .freeze .spr-f1, .freeze .spr-f2 { animation: none; }
+  </style>
+</head>
+<body>
+  <h1>스프라이트 시트</h1>
+  <div id="sheet"></div>
+  <script src="js/sprites.js"></script>
+  <script>
+    // ?only=player,scribe narrows the sheet; ?freeze stops the idle animation.
+    var q = new URLSearchParams(location.search), only = (q.get('only') || '').split(',').filter(Boolean);
+    if (q.has('freeze')) document.body.className = 'freeze';
+    function svg(name, scale) { return QuestSprites.spriteSvg(name, { scale: scale, label: name }); }
+    document.getElementById('sheet').innerHTML = Object.keys(QuestSprites.SPRITES).filter(function (n) {
+      return !only.length || only.indexOf(n) >= 0;
+    }).map(function (n) {
+      var two = QuestSprites.SPRITES[n].rows2;
+      return '<figure><div class="sky">' + svg(n, 13) + '</div><div class="grass">' + svg(n, 4) +
+        (two ? '<span class="f2">' + svg(n, 4) + '</span>' : '') + svg(n, 8) + '</div>' +
+        '<div class="night' + (two ? ' f2' : '') + '">' + svg(n, 8) + '</div><figcaption>' + n + (two ? ' · 밤 칸은 2번 프레임' : '') + '</figcaption></figure>';
+    }).join('');
+  </script>
+</body>
+</html>

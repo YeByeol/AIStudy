@@ -1,0 +1,26 @@
+/* Start screen. Fluid page, not the scaled 1920 stage, so it also reads on a phone. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; position: relative; overflow-x: hidden; background: #FCEBC9; color: var(--ink); font-family: var(--font-body); }
+#sky { position: fixed; inset: 0; }
+#sky .backdrop, #sky .backdrop > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+main { position: relative; z-index: 1; width: min(1440px, 100%); padding: 28px 24px 110px; text-align: center; }
+h1, p { margin: 0; }
+h1 { font-family: var(--font-pixel); font-weight: 400; font-size: clamp(52px, 8vw, 128px); line-height: 1.1; }
+.lead { margin-top: 8px; font-size: clamp(22px, 2.3vw, 36px); font-weight: 700; }
+nav { margin-top: clamp(20px, 3vw, 44px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px; }
+.part { align-content: start; word-break: keep-all; padding: 26px 30px 28px; display: grid; gap: 6px; justify-items: start; text-align: left; color: inherit; text-decoration: none; background: #fff; border: 5px solid var(--ink); transition: transform 160ms var(--ease-quest); }
+#part1 { background: var(--t-ai); } #part2 { background: var(--t-me); }
+.part:hover, .part:focus-visible { transform: translateY(-6px); }
+.part:active { transform: none; }
+.part:focus-visible { outline: 6px solid var(--ink); outline-offset: 5px; }
+.no { font-family: var(--font-pixel); font-size: clamp(30px, 3vw, 46px); line-height: 1.1; }
+.part strong { font-size: clamp(30px, 3.4vw, 54px); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+.desc { font-size: clamp(18px, 1.7vw, 26px); font-weight: 500; }
+.icons { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.icons svg { display: block; width: 46px; height: 46px; padding: 2px; background: #fff; }
+.more { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.more a { padding: 10px 18px 12px; font-size: 20px; font-weight: 600; color: var(--ink); background: #fff; text-decoration: none; border: 3px solid var(--ink); }
+.more a:hover, .more a:focus-visible { background: var(--hl); }
+#party { position: fixed; right: 4vw; bottom: 2vh; display: flex; gap: 12px; }
+@media (max-width: 900px) { #party { display: none; } main { padding-bottom: 40px; } }
+@media (prefers-reduced-motion: reduce) { .part { transition: none; } }

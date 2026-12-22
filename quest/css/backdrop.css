@@ -1,0 +1,27 @@
+/* Backdrop scenery (js/backdrop.js). Loaded after deck.css.
+   One or two slow ambient loops per place, transform and opacity only. */
+.backdrop { overflow: hidden; }
+.backdrop svg { display: block; pointer-events: none; }
+
+/* The title world is 992px tall: keep square pixels, stand the ground at y 850 under the party's
+   feet, and let the spare rows above and below fill the rest. */
+[data-kind="title"] .backdrop { inset: 194px 0 auto; height: 752px; overflow: visible; }
+.bd-base { overflow: visible; }
+
+.bd-drift { animation: bd-drift 48s ease-in-out infinite alternate; }
+.bd-glow { opacity: .3; animation: bd-glow 3.2s ease-in-out infinite alternate; }
+.bd-glow.d1 { animation-delay: -1.3s; }
+.bd-glow.d2 { animation-delay: -2.2s; }
+.bd-glow.fire { animation-name: bd-fire; animation-duration: 1.8s; }
+.bd-shine { opacity: .24; animation: bd-shine 9s ease-in-out infinite alternate; }
+.bd-twinkle { animation: bd-twinkle 4s ease-in-out infinite alternate; }
+
+@keyframes bd-drift { from { transform: translateX(0); } to { transform: translateX(96px); } }
+@keyframes bd-glow { from { opacity: .2; } to { opacity: .4; } }
+@keyframes bd-fire { from { opacity: .45; } to { opacity: .95; } }
+@keyframes bd-shine { from { opacity: .16; } to { opacity: .34; } }
+@keyframes bd-twinkle { from { opacity: .35; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-drift, .bd-glow, .bd-shine, .bd-twinkle { animation: none !important; }
+}

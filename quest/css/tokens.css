@@ -1,0 +1,71 @@
+/* AI 원정대 — design tokens. Concept: "밤의 원정 지도".
+   Colour carries meaning, never decoration. No shadows, gradients or glows. */
+
+@font-face {
+  font-family: 'Galmuri11';
+  src: url('../fonts/Galmuri11.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Pretendard Variable';
+  src: url('../fonts/PretendardVariable.woff2') format('woff2-variations'),
+       url('../fonts/PretendardVariable.woff2') format('woff2');
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Palette (Visual Direction table) */
+  --c-field: #1E3140;   /* 바탕: 밤의 지도 */
+  --c-field-2: #284358; /* 지도 구획·카드 바탕 */
+  --c-paper: #E4ECE6;   /* 밝은 글자·종이 카드 */
+  --c-gold: #F2B640;    /* 사람(나)·지휘·선택 */
+  --c-mana: #62BDEB;    /* AI 동료·컨텍스트·데이터 흐름 */
+  --c-ember: #EE6A50;   /* 위험·허세 NPC·던전 규칙 */
+  --c-herb: #86CC86;    /* 확인됨·승인 */
+
+  /* Supporting neutrals derived from the palette */
+  --c-paper-dim: #AFC0B8; /* 보조 글자: 7.0:1 on field, 5.4:1 on field-2 */
+  --c-line: #5B7D93;      /* 1px 구획선: 3.06:1 on field */
+  --c-void: #15232E;      /* 레터박스 바깥 */
+  --c-ink-muted: #4A6578;  /* 종이 카드(--c-paper) 위 보조 글자 */
+  --c-herb-ink: #2C7337;   /* 종이 카드(--c-paper) 위 확인·승인 표시 */
+  --c-gold-ink: #8A5D00;   /* 종이 카드 위 사람(나)·목표 표시: 4.8:1 on paper */
+  --c-on-ember: #15232E;   /* --c-ember 바탕 위 글자: 5.2:1 */
+
+  /* v2 daylight sheet: ink text on light surfaces, tints carry the colour roles */
+  --ink: #17242F;
+  --ink-2: #43565F;       /* 보조 글자: 7:1 이상 on --sheet */
+  --sheet: #F4F7F6;
+  --hl: #FFE58F;          /* 핵심 구절 형광펜 */
+  --t-me: #FFE3A3;        /* 나(사람) */
+  --t-ai: #CDE9FA;        /* AI 동료 */
+  --t-bad: #FFD5CB;       /* 위험·틀림 */
+  --t-ok: #D3EFD0;        /* 확인됨 */
+
+  /* Type */
+  --font-pixel: 'Galmuri11', 'Pretendard Variable', sans-serif;
+  --font-body: 'Pretendard Variable', 'Pretendard', system-ui, sans-serif;
+  --fs-pixel-1: 44px;  /* Galmuri only in multiples of 44 */
+  --fs-pixel-2: 88px;
+  --fs-pixel-3: 132px;
+  --fs-body: 40px;
+  --lh-body: 1.5;
+  --fs-caption: 32px;
+  --measure: 28em;     /* 한 줄 28자 안팎 */
+
+  /* Motion */
+  --ease-quest: cubic-bezier(.22, .8, .24, 1);
+  --dur-lead: 560ms;
+  --dur-support: 420ms;
+  --delay-support: 90ms;
+
+  /* Stage */
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --line: 1px;
+}

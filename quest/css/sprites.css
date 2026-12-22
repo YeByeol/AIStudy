@@ -1,0 +1,78 @@
+/* Pixel sprites: colours and two-frame idle animation. Link after tokens.css on every page
+   that calls spriteSvg(). Without this file sprites stay on frame 1 in the same colours. */
+
+:root {
+  /* Ramps run 1 light, 2 base, 3 shadow. Light comes from the top left. */
+  --spr-steel-3: #7B8FA0;
+  --spr-gold-3: #BC7A1C;
+  --spr-blue-3: #2A6CA8;
+  --spr-navy-3: #253658;
+  --spr-red-3: #A3301F;
+  --spr-green-3: #2F7A4A;
+  --spr-skin-3: #C98560;
+  --spr-tan-3: #8A5433;
+  --spr-brown-3: #583421;
+  --spr-black-3: #282B3E;
+  --spr-ink: #1B2233;
+  --spr-gold-1: #FFE28C;
+  --spr-gold-2: #F2B640;
+  --spr-blue-1: #A6DEFA;
+  --spr-blue-2: #4CA9E0;
+  --spr-navy-1: #5776A8;
+  --spr-navy-2: #38517F;
+  --spr-red-1: #FF9E83;
+  --spr-red-2: #E5563B;
+  --spr-green-1: #BCEBA6;
+  --spr-green-2: #62B968;
+  --spr-skin-1: #FFE2C2;
+  --spr-skin-2: #F3BD92;
+  --spr-tan-1: #DDA26C;
+  --spr-tan-2: #BC7C4B;
+  --spr-brown-1: #B87A48;
+  --spr-brown-2: #86532F;
+  --spr-black-1: #606784;
+  --spr-black-2: #3C4159;
+  --spr-ginger-1: #F9AE66;
+  --spr-ginger-2: #DB7A35;
+  --spr-ginger-3: #A04F22;
+  --spr-steel-1: #F1F6F9;
+  --spr-steel-2: #BAC9D4;
+  --spr-paper-1: #FFFDF5;
+  --spr-paper-2: #EDE5D0;
+  --spr-paper-3: #C4B797;
+  --spr-eye: #2B2236;
+  --spr-blush: #F2A08A;
+  --spr-mouth: #A9483C;
+  --spr-screen: #20344B;
+  --spr-glow: #8FF0DC;
+}
+
+@keyframes spr-f1 { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes spr-f2 { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+
+.spr-f1 { animation: spr-f1 var(--spr-t, 1.6s) var(--spr-d, 0s) step-end infinite; }
+.spr-f2 { animation: spr-f2 var(--spr-t, 1.6s) var(--spr-d, 0s) step-end infinite; }
+
+/* Each character breathes at its own pace, so a row never pulses in unison. */
+.spr-player { --spr-t: 1.5s; --spr-d: 0s; }
+.spr-friend { --spr-t: 1.6s; --spr-d: -0.6s; }
+.spr-scribe { --spr-t: 1.3s; --spr-d: -0.4s; }
+.spr-scout { --spr-t: 1.7s; --spr-d: -0.9s; }
+.spr-painter { --spr-t: 1.4s; --spr-d: -1.1s; }
+.spr-strategist { --spr-t: 2.1s; --spr-d: -0.3s; }
+.spr-tank { --spr-t: 1.9s; --spr-d: -1.2s; }
+.spr-dealer { --spr-t: 1.1s; --spr-d: -0.5s; }
+.spr-healer { --spr-t: 1.8s; --spr-d: -0.7s; }
+.spr-npc-bluff { --spr-t: 0.9s; --spr-d: -0.2s; }
+.spr-bot { --spr-t: 1.2s; --spr-d: -0.8s; }
+.spr-flame { --spr-t: 0.5s; --spr-d: 0s; }
+.spr-flag { --spr-t: 0.8s; --spr-d: -0.3s; }
+.spr-coin { --spr-t: 2.4s; --spr-d: 0s; }
+
+/* The same sprite repeated in one scene. */
+.actor:nth-child(3n) .spr { --spr-d: -.35s; }
+.actor:nth-child(3n + 1) .spr { --spr-d: -.8s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .spr-f1, .spr-f2 { animation: none; }
+}

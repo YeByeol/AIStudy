@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>배경 미리보기</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/backdrop.css">
+<style>
+  html, body { overflow: auto; height: auto; background: #17242F; }
+  #list { display: grid; grid-template-columns: repeat(3, 600px); gap: 24px 30px; padding: 30px; }
+  #list a { display: block; color: #fff; font-size: 20px; text-decoration: none; }
+  #list .box { position: relative; width: 600px; height: 235px; overflow: hidden; }
+  #list .world { width: 1920px; transform: scale(.3125); transform-origin: 0 0; }
+  #one { position: relative; width: 1920px; height: 752px; overflow: hidden; }
+</style>
+</head>
+<body>
+<!-- backdrops.html = all places. ?p=5 = one place at full size. ?p=5&test = with a sample card, text and a character. -->
+<div id="list"></div>
+<script src="js/sprites.js"></script>
+<script src="js/backdrop.js"></script>
+<script>
+  var B = window.QuestBackdrop, q = new URLSearchParams(location.search), list = document.getElementById('list');
+  var NAMES = ['오프닝', '여관', '훈련장', '야영지', '도서관', '대장간', '전직의 제단', '길드 회관', '던전 입구', '밤 사냥터', '군단장의 테라스', '마무리'];
+  if (q.has('p')) {
+    var night = q.get('p') === '9', test = !q.has('test') ? '' :
+      '<p class="scene-title">장면 제목</p>' +
+      '<div class="actor a-card" style="left:900px;top:150px;width:500px">흰 카드 예시<br>본문 36px 글자</div>' +
+      '<div class="actor" style="left:560px;top:300px;font-size:30px;font-weight:600;' + (night ? 'color:#fff' : '') + '">카드 없이 놓인 30px 글자</div>' +
+      '<div class="actor" style="left:1450px;top:480px;font-size:30px;font-weight:600;' + (night ? 'color:#fff' : '') + '">카드 없이 놓인 30px 글자</div>' +
+      ['player', 'scribe', 'scout'].map(function (n, i) { return '<div class="actor bd-foot" style="left:' + (220 + i * 480) + 'px">' + window.QuestSprites.spriteSvg(n, { scale: 12, label: '' }) + '</div>'; }).join('');
+    document.body.innerHTML = '<div id="one"><div class="world">' + B.markup(Number(q.get('p'))) + test + '</div></div>';
+    document.querySelectorAll('.bd-foot').forEach(function (n) { n.style.top = 660 - n.offsetHeight + 'px'; });
+  } else {
+    list.innerHTML = NAMES.map(function (n, i) {
+      return '<a href="?p=' + i + '&amp;test"><div class="box"><div class="world">' + B.markup(i) + '</div></div>' + i + ' ' + n + '</a>';
+    }).join('');
+  }
+</script>
+</body>
+</html>

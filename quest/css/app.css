@@ -1,0 +1,59 @@
+/* Game next to the real app. The window is deliberately plain: no pixels, no pixel corners,
+   so the audience can tell "game" from "app" at a glance. */
+.a-app { background: #fff; border: 4px solid var(--ink); display: flex; flex-direction: column; font-size: 32px; font-weight: 500; line-height: 1.3; }
+.w-bar { flex: none; height: 66px; padding: 0 24px; display: flex; align-items: center; gap: 18px; border-bottom: 2px solid #C9D3D8; background: #EDF1F2; white-space: nowrap; }
+.w-name { display: flex; align-items: baseline; gap: 18px; }
+.w-bar b { font-size: 34px; font-weight: 800; }
+.w-bar span { font-size: 30px; color: var(--ink-2); }
+.w-bar em { margin-left: auto; font-size: 30px; font-style: normal; color: var(--ink-2); }
+.w-in { flex: 1; display: flex; min-height: 0; }
+.w-side { flex: none; width: 262px; padding: 20px 14px; background: #F4F7F6; border-right: 2px solid #C9D3D8; display: flex; flex-direction: column; gap: 6px; }
+.w-body { flex: 1; min-width: 0; padding: 20px 26px; display: flex; flex-direction: column; gap: 14px; }
+.a-app [data-hot], .a-app .w-row, .a-app .w-nav { position: relative; }
+.w-nav { padding: 10px 14px; font-size: 31px; }
+.w-row { display: flex; align-items: center; gap: 18px; padding: 10px 16px; border: 2px solid #C9D3D8; min-height: 72px; }
+.w-main { flex: 1; min-width: 0; }
+.w-t, .w-sub { display: block; }
+.w-row .w-t { font-weight: 700; }
+.w-sub, .w-val { font-size: 30px; font-weight: 500; color: var(--ink-2); }
+.w-val { white-space: nowrap; }
+.w-ico { flex: none; min-width: 48px; height: 48px; display: grid; place-items: center; background: var(--t-ai); font-weight: 800; }
+.w-h { font-size: 38px; font-weight: 800; }
+.w-p, .w-note { font-size: 31px; color: var(--ink-2); }
+.w-note { padding: 10px 16px; background: #EDF1F2; }
+.w-me { align-self: flex-end; max-width: 88%; padding: 12px 20px; background: #E7ECEE; }
+.w-ai { max-width: 96%; padding: 6px 0; }
+.w-input { margin-top: auto; padding: 14px 18px; border: 3px solid #8FA1AB; }
+.w-tools { margin-top: 12px; display: flex; align-items: center; gap: 12px; }
+.w-chip, .w-file { position: relative; padding: 5px 16px; border: 2px solid #8FA1AB; font-size: 30px; font-weight: 600; white-space: nowrap; }
+.w-send { margin-left: auto; width: 48px; height: 48px; background: var(--ink); clip-path: polygon(50% 8%, 92% 54%, 64% 54%, 64% 92%, 36% 92%, 36% 54%, 8% 54%); }
+.w-files, .w-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.w-files { align-self: flex-start; }
+.w-btns { align-self: flex-start; }
+.w-btn { flex: none; padding: 7px 20px; border: 2px solid var(--ink); font-size: 30px; font-weight: 700; white-space: nowrap; }
+.w-btn[data-main] { background: var(--ink); color: #fff; }
+.w-tog { flex: none; width: 76px; height: 42px; padding: 5px; border-radius: 21px; background: #A9B7BE; transition: background-color 200ms; }
+.w-tog i { display: block; width: 32px; height: 32px; border-radius: 50%; background: #fff; transition: transform 240ms var(--ease-quest); }
+.w-tog[data-on] { background: var(--c-herb-ink); }
+.w-tog[data-on] i { transform: translateX(34px); }
+.a-app .tone-ok { background: var(--t-ok); }
+.a-app .tone-bad { background: var(--t-bad); }
+.a-app .tone-ai { background: var(--t-ai); }
+.a-app .w-place { position: absolute; padding: 16px; background: #fff; border: 4px solid var(--ink); display: flex; flex-direction: column; gap: 10px; }
+
+[data-show] { transition: opacity 260ms var(--ease-quest), visibility 0s; }
+[data-hid] { opacity: 0; visibility: hidden; }
+.swap[data-hid] { display: none; }
+
+/* The shared number shows only on its own beat, on both sides at once. */
+.w-pin, .a-pin { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; border: 4px solid #fff; background: #B93A1E; color: #fff; font-size: 38px; font-weight: 800; line-height: 1; }
+.w-pin { position: absolute; right: -44px; top: -34px; z-index: 2; }
+.w-pin { visibility: hidden; scale: 0.4; }
+[data-lit] > .w-pin { visibility: visible; scale: 1; }
+.w-pin { transition: scale 260ms var(--ease-quest); }
+.a-app [data-lit] { outline: 6px solid #B93A1E; outline-offset: 2px; }
+[data-instant] .a-app *, [data-instant] .a-pin { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .a-app *, .a-pin { transition: none !important; } }
+
+/* The commander's workbench. */
+.a-box.bench { background: #A9714A; border-top: 18px solid #D09A68; }

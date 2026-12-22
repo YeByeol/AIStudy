@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 원정대</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/sprites.css">
+  <link rel="stylesheet" href="css/start.css">
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <main>
+    <h1>AI 원정대</h1>
+    <p class="lead">어디부터 볼까요?</p>
+    <nav aria-label="1부와 2부 고르기">
+      <a class="part" id="part1" href="index.html">
+        <span class="no">1부</span>
+        <strong>AI 장비 익히기</strong>
+        <span class="desc">AI 용어 열 개를 장비로 하나씩 배워요</span>
+        <span class="icons" aria-hidden="true"></span>
+      </a>
+      <a class="part" id="part2" href="world.html">
+        <span class="no">2부</span>
+        <strong>제작 공방</strong>
+        <span class="desc">만들고 싶은 것을 골라 만드는 길을 봐요</span>
+        <span class="icons" aria-hidden="true"></span>
+      </a>
+    </nav>
+    <p class="more">
+      <a href="presenter.html" target="_blank">1부 발표자 창</a>
+      <a href="presenter-world.html" target="_blank">2부 발표자 창</a>
+      <a href="glossary.html">용어집</a>
+    </p>
+  </main>
+  <div id="party" aria-hidden="true"></div>
+
+  <script src="js/sprites.js"></script>
+  <script src="js/backdrop.js"></script>
+  <script src="js/steps-v3.js"></script>
+  <script>window.QuestPart1 = window.QuestSteps;</script>
+  <script src="js/steps-world.js"></script>
+  <script src="js/start.js"></script>
+</body>
+</html>

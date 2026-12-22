@@ -1,0 +1,50 @@
+/* Handout: same daylight sheet as the deck, readable on a phone and on A4 paper. */
+* { box-sizing: border-box; }
+body.glossary { margin: 0; padding: 0 0 64px; background: var(--sheet); color: var(--ink); font-family: var(--font-body); font-size: 19px; line-height: 1.55; word-break: keep-all; }
+.g-head, #glossary { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.g-head { padding-top: 48px; }
+.g-head h1 { margin: 0; font-family: var(--font-pixel); font-weight: 400; font-size: var(--fs-pixel-1); line-height: 1.2; }
+.g-lead { margin: 12px 0 0; font-size: 21px; color: var(--ink-2); }
+.g-actions { margin: 20px 0 0; }
+.g-actions button { font: inherit; font-weight: 700; color: #fff; background: var(--ink); border: 0; padding: 12px 28px; cursor: pointer; }
+.g-actions button:hover { background: #2B4152; }
+.g-actions button:focus-visible { outline: 4px solid #1D6FA5; outline-offset: 3px; }
+
+.g-group { margin-top: 48px; }
+.g-group h2 { margin: 0 0 16px; padding-bottom: 8px; border-bottom: 3px solid var(--ink); font-size: 28px; font-weight: 800; }
+.g-group h2 span { margin-right: 6px; font-family: var(--font-pixel); font-weight: 400; font-size: 33px; }
+.g-group h2 small { margin-left: 8px; font-size: 19px; font-weight: 500; color: var(--ink-2); }
+.g-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 32px 40px; }
+
+.g-entry { display: grid; grid-template-columns: 72px 1fr; column-gap: 16px; align-content: start; break-inside: avoid; }
+.g-entry svg { grid-row: 1 / 3; }
+.g-entry h3 { margin: 0; align-self: end; font-size: 25px; font-weight: 800; line-height: 1.3; }
+.g-game { margin: 0; color: #1D5F8E; font-weight: 700; font-size: 17px; }
+.g-plain { grid-column: 1 / -1; margin: 10px 0 0; }
+.g-plain b { font-weight: 700; background: var(--hl); }
+.g-entry dl { grid-column: 1 / -1; margin: 8px 0 0; font-size: 17px; }
+.g-entry dl > div { display: grid; grid-template-columns: 52px 1fr; margin-top: 4px; }
+.g-entry dt { font-weight: 800; color: #A32E15; }
+.g-entry dl > div:last-child dt { color: #1F5E2A; }
+.g-entry dd { margin: 0; }
+
+@media print {
+  @page { size: A4; margin: 13mm 12mm; }
+  body.glossary { padding: 0; background: none; color: #000; font-size: 9.5pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .g-head, #glossary { max-width: none; padding: 0; }
+  .g-head h1 { font-size: 33px; }
+  .g-lead { margin-top: 1mm; font-size: 10pt; color: #000; }
+  .g-actions { display: none; }
+  .g-group { margin-top: 6mm; }
+  .g-group h2 { margin-bottom: 3mm; padding-bottom: 1mm; font-size: 13pt; border-bottom-width: 1.5px; break-after: avoid; }
+  .g-group h2 span { font-size: 22px; }
+  .g-group h2 small { font-size: 9.5pt; color: #000; }
+  .g-list { grid-template-columns: repeat(3, 1fr); gap: 5mm 6mm; }
+  .g-entry { grid-template-columns: 38px 1fr; column-gap: 2mm; }
+  .g-entry svg { width: 36px; height: 36px; }
+  .g-entry h3 { font-size: 11.5pt; }
+  .g-game, .g-entry dl { font-size: 8.5pt; }
+  .g-plain { margin-top: 1.5mm; }
+  .g-entry dl { margin-top: 1mm; }
+  .g-entry dl > div { grid-template-columns: 8mm 1fr; margin-top: .5mm; }
+}
