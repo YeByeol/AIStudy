@@ -1,5 +1,5 @@
 /* Small moving pictures that show what a trade word means. Shared by the deck and the word book.
-   More of them: demos-work.js (documents, graphics), demos-play.js (web pages, games, browser).
+   More of them: demos-work.js (documents, graphics), demos-play.js (web pages, games, browser), demos-motion.js (kinds of motion graphics).
    Each one is drawn on a 480 x 300 sheet; --k scales the sheet. A picture is { html, go }.
    go(A) starts it: A(part name, keyframes, ms). It plays three times and rests on its last frame. */
 (function (root) {
@@ -199,7 +199,7 @@
   }
 
   var api = { mount: mount, names: Object.keys(D), html: function (n) { return D[n].html(); },
-    // More pictures live in demos-work.js and demos-play.js. They draw with the same parts.
+    // More pictures live in demos-work.js, demos-play.js and demos-motion.js. They draw with the same parts.
     add: function (more) { Object.assign(D, more); api.names = Object.keys(D); },
     kit: { fr: fr, T: T, go2: go2, show: show, part: part, text: text, svg: svg, rect: rect, sprite: sprite, tap: tap, tapAt: tapAt, tick: tick, beach: beach,
       OUT: OUT, IO: IO, STEP: STEP, INK: INK, GOLD: GOLD, RED: RED, GREEN: GREEN, BLUE: BLUE, GREY: GREY, PALE: PALE } };
@@ -207,5 +207,6 @@
   if (!node) return;
   require('./demos-work.js');
   require('./demos-play.js');
+  require('./demos-motion.js');
   module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
