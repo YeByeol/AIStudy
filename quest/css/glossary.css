@@ -5,10 +5,12 @@ body.glossary { margin: 0; padding: 0 0 64px; background: var(--sheet); color: v
 .g-head { padding-top: 48px; }
 .g-head h1 { margin: 0; font-family: var(--font-pixel); font-weight: 400; font-size: var(--fs-pixel-1); line-height: 1.2; }
 .g-lead { margin: 12px 0 0; font-size: 21px; color: var(--ink-2); }
-.g-actions { margin: 20px 0 0; }
+.g-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; }
 .g-actions button { font: inherit; font-weight: 700; color: #fff; background: var(--ink); border: 0; padding: 12px 28px; cursor: pointer; }
 .g-actions button:hover { background: #2B4152; }
-.g-actions button:focus-visible { outline: 4px solid #1D6FA5; outline-offset: 3px; }
+.g-actions a { padding: 9px 25px; border: 3px solid var(--ink); background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; }
+.g-actions a:hover { background: var(--hl); }
+.g-actions :is(a, button):focus-visible { outline: 4px solid #1D6FA5; outline-offset: 3px; }
 
 .g-group { margin-top: 48px; }
 .g-group h2 { margin: 0 0 16px; padding-bottom: 8px; border-bottom: 3px solid var(--ink); font-size: 28px; font-weight: 800; }

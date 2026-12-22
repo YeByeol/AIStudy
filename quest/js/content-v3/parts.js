@@ -22,8 +22,41 @@
     return out;
   }
 
+  function lists() { return root.QuestFieldTerms || require('../field-terms.js'); }
+  // The first words of one trade, from field-terms.js. Beat 1 the problem, one beat per word, then the result.
+  // o.intro: [say, note, lead, key], o.outro: [say, note, key, sub]
+  function terms(o) {
+    var list = lists().field(o.field).terms.filter(function (t) { return t.feel && t.short; });
+    return slide(Object.assign({}, o, {
+      say: [o.intro[0]].concat(list.map(function (t) { return '“' + t.ask + '”'; }), o.outro[0]),
+      note: [o.intro[1]].concat(list.map(function (t) { return t.note; }), o.outro[1])
+    }), 'terms', 'field', { data: { field: o.field, terms: list.map(function (t) { return t.term; }),
+      words: [[[o.intro[2], 'lead'], [o.intro[3], 'key mid']]].concat(list.map(function (t) {
+        return [['“' + t.feel + '”', 'lead'], [t.term, 'key' + (t.term.length > 3 ? ' sm' : '')], [t.short, 'sub']];
+      }), [[[o.outro[2], 'key mid'], [o.outro[3], 'sub']]]) } });
+  }
+
+  // Professional terms, each with its own moving picture (demos.js). Same beats as terms().
+  // o.pick: the terms in order. o.versus: { term: other term } puts two pictures side by side.
+  // o.intro: [say, note, lead, key, demo], o.outro: [say, note, key, sub, demo]
+  function jargon(o) {
+    var f = lists().field(o.field), vs = o.versus || {};
+    function find(name) { return f.terms.filter(function (t) { return t.term === name; })[0]; }
+    var list = o.pick.map(find);
+    // Two lines never fit at full size, however short they are.
+    function size(t) { var l = (t.show || t.term).split('|'), n = Math.max.apply(null, l.map(function (x) { return x.replace(/ /g, '').length; })); return n > 5 ? ' xs' : n > 4 || l.length > 1 ? ' md' : n > 3 ? ' sm' : ''; }
+    return slide(Object.assign({}, o, {
+      say: [o.intro[0]].concat(list.map(function (t) { return '“' + t.ask + '”'; }), o.outro[0]),
+      note: [o.intro[1]].concat(list.map(function (t) { return t.note; }), o.outro[1])
+    }), o.id, 'jargon', { data: { field: o.field, terms: o.pick,
+      demos: [[[o.intro[4]]]].concat(list.map(function (t) { return (vs[t.term] ? [[find(vs[t.term]).demo, vs[t.term]]] : []).concat([[t.demo, t.term]]); }), [[[o.outro[4]]]]),
+      words: [[[o.intro[2], 'lead'], [o.intro[3], 'key mid']]].concat(list.map(function (t) {
+        return [[t.read || t.en, 'lead'], [t.show || t.term, 'key' + size(t)], [t.short, 'sub']];
+      }), [[[o.outro[2], 'key mid'], [o.outro[3], 'sub']]]) } });
+  }
+
   var P = {
-    beats: beats, slide: slide, column: column,
+    beats: beats, slide: slide, column: column, terms: terms, jargon: jargon,
     // Scene 1. Beat 1 question, beat 2 one-line answer, then o.extra (on: 3+).
     ask: function (o) {
       return slide(o, 'ask', 'play', { actors: [

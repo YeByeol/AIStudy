@@ -98,7 +98,7 @@
     [].forEach.call(el.querySelectorAll('[data-from]'), function (n) { n.toggleAttribute('data-off', Number(n.dataset.from) > beat); });
     [].forEach.call(el.querySelectorAll('[data-until]'), function (n) { n.toggleAttribute('data-off', Number(n.dataset.until) < beat); });
     AppWin.setBeat(el, beat + 1);
-    if (hooks[slide.kind]) hooks[slide.kind](el, slide, beat, prev);
+    if (hooks[slide.kind]) hooks[slide.kind](el, slide, beat, prev, held);
     [].forEach.call(el.querySelectorAll('.tabs li'), function (n, i) { n.toggleAttribute('data-on', i === beat); });
   }
 

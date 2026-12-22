@@ -1,0 +1,63 @@
+/* Trade words: the word on the left, the same piece before and after on the right. */
+.field { background: var(--sheet); }
+.field .words { display: none; top: 80px; width: 720px; height: 556px; }
+.field .words[data-now] { display: flex; }
+.field .words .w-lead { color: #4A6578; }
+.field .words .w-key { font-size: 256px; }
+.field .words .w-key.mid { font-size: 132px; }
+.field .words .w-key.sm { font-size: 176px; line-height: 1.16; }
+
+.field .words .w-key.md { font-size: 134px; line-height: 1.16; }
+.field .words .w-key.xs { font-size: 114px; line-height: 1.2; }
+
+/* professional terms: one large picture, or two to compare */
+.jg-art { position: absolute; left: 796px; top: 20px; width: 1068px; height: 604px; display: flex; align-items: flex-end; justify-content: flex-end; gap: 28px; }
+.jg-art figure { margin: 0; }
+.jg-art .dm { width: 968px; height: 604px; border: 4px solid var(--ink); --k: 2.02; }
+.jg-art[data-count="2"] .dm { width: 520px; height: 546px; --k: 1.84; }
+.jg-art figcaption { height: 58px; font-size: 38px; font-weight: 800; text-align: center; }
+.jg-art[data-count="2"] figure:first-child figcaption { color: #4A6578; }
+
+.fd-art { position: absolute; left: 800px; top: 14px; width: 1060px; height: 610px; display: flex; align-items: flex-end; justify-content: center; gap: 48px; }
+.fd-art figure { margin: 0; }
+.fd-art figcaption { height: 52px; font-size: 34px; font-weight: 800; text-align: center; }
+.fd-art .old figcaption { color: #4A6578; }
+.field[data-view="one"] .old, .field[data-view="one"] .arrow { display: none; }
+.fd-art .arrow { width: 90px; height: 70px; margin-bottom: 235px; background: var(--ink); clip-path: polygon(0 34%, 56% 34%, 56% 0, 100% 50%, 56% 100%, 56% 66%, 0 66%); }
+
+.fd-strip { position: absolute; left: 56px; right: 56px; top: 648px; height: 76px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+.fd-strip li { display: grid; place-items: center; font-size: 36px; font-weight: 800; white-space: nowrap; background: #fff; box-shadow: 0 0 0 4px var(--ink); }
+.fd-strip .long { font-size: 30px; letter-spacing: -.05em; }
+.fd-strip [data-state="later"] { background: #DCE5E3; box-shadow: 0 0 0 4px #A9B7BE; }
+.fd-strip [data-state="later"] span { visibility: hidden; }
+.fd-strip [data-state="now"] { background: var(--c-gold); }
+.field:not([data-still]) .fd-strip [data-state="now"] { animation: fx-tick 260ms var(--ease-quest) 350ms both; }
+.fd-tag { position: absolute; left: 92px; top: 750px; margin: 0; padding: 3px 20px 6px; background: var(--ink); color: #fff; font-size: 30px; font-weight: 700; }
+
+/* ---------- workshop 2: one picnic poster, six words ---------- */
+.fp { position: relative; width: 390px; height: 548px; overflow: hidden; border: 4px solid var(--ink); background: #B9C4C8; --dur: 620ms; }
+.fp * { transition: transform var(--dur) var(--ease-quest) var(--go), opacity 260ms linear var(--go), color 360ms linear var(--go), fill 520ms linear var(--go); }
+.field[data-still] .fp *, .old .fp * { transition: none; }
+.fp .pic { position: absolute; inset: -12px; }
+.fp .pic > svg { position: absolute; inset: 12px; width: 382px; height: 540px; }
+.c-sky { fill: #BAC5C9; } .c-sun { fill: #D8DAD3; } .c-hill { fill: #93A1A6; } .c-sea { fill: #81949C; } .c-sand { fill: #BFC0B9; }
+/* A stretched small picture: soft. It snaps sharp in one step, so nothing blurs in motion. */
+.fp .pic { filter: blur(3px); transition: filter 0s linear var(--go); }
+.fp .who { position: absolute; left: 12px; top: 12px; width: 144px; height: 144px; transform-origin: 0 0; transform: translate(96px, 206px) scale(.72); }
+.fp .who svg { position: relative; display: block; }
+.fp .mat { position: absolute; left: -34px; right: -34px; bottom: -12px; height: 40px; background: #E9785E; clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); }
+.fp .card { position: absolute; inset: -4px 0 0; background: #fff; }
+.fp > b { position: absolute; left: 0; top: 0; width: 382px; text-align: center; white-space: nowrap; font-size: 74px; font-weight: 900; letter-spacing: -.05em; word-spacing: .08em; line-height: 1.1; color: #D3DCDF; transform: translate(0, -8px) scaleX(1.02); }
+.fp > p { position: absolute; left: 0; top: 72px; width: 382px; margin: 0; text-align: center; white-space: nowrap; font-size: 46px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: #D3DCDF; }
+
+[data-n="1"] .who, [data-n="2"] .who, [data-n="3"] .who, [data-n="4"] .who, [data-n="5"] .who, [data-n="6"] .who { transform: translate(125px, 262px) scale(1.42); }
+:is([data-n="2"], [data-n="3"], [data-n="4"], [data-n="5"], [data-n="6"]) .fp > b { transform: translate(0, 40px) scale(.74); }
+:is([data-n="2"], [data-n="3"], [data-n="4"], [data-n="5"], [data-n="6"]) .fp > p { transform: translate(0, 58px) scale(.68); }
+:is([data-n="3"], [data-n="4"], [data-n="5"], [data-n="6"]) .fp > :is(b, p) { color: #0B3444; }
+:is([data-n="4"], [data-n="5"], [data-n="6"]) .c-sky { fill: #FFE2BD; }
+:is([data-n="4"], [data-n="5"], [data-n="6"]) .c-sun { fill: #FF9E5E; }
+:is([data-n="4"], [data-n="5"], [data-n="6"]) .c-hill { fill: #8DCB7C; }
+:is([data-n="4"], [data-n="5"], [data-n="6"]) .c-sea { fill: #55B6CB; }
+:is([data-n="4"], [data-n="5"], [data-n="6"]) .c-sand { fill: #FFEDBE; }
+:is([data-n="5"], [data-n="6"]) .fp .pic { filter: none; }
+[data-n="6"] .fp .card { opacity: 0; }

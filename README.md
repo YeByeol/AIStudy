@@ -10,9 +10,10 @@ AI를 함께 공부하는 친구들에게 개념과 용어를 설명하는 웹 �
 | --- | --- | --- |
 | [`quest/index.html`](quest/index.html) | 1부 AI 장비 익히기. 용어 열 개 | 78장 |
 | [`quest/orca.html`](quest/orca.html) | 2부 오르카 본부. AI 여럿에게 한 번에 맡기는 여덟 걸음 | 86장면 |
-| [`quest/world.html`](quest/world.html) | 3부 제작 공방. 만들고 싶은 것부터 고르는 공방 일곱 곳 | 54장 |
+| [`quest/world.html`](quest/world.html) | 3부 제작 공방. 만들고 싶은 것부터 고르는 공방 일곱 곳 | 69장 |
 | [`quest/presenter.html`](quest/presenter.html), [`quest/presenter-orca.html`](quest/presenter-orca.html), [`quest/presenter-world.html`](quest/presenter-world.html) | 1부, 2부, 3부의 발표자 창 | |
-| [`quest/glossary.html`](quest/glossary.html) | 나눠 줄 용어집 | 용어 32개 |
+| [`quest/glossary.html`](quest/glossary.html) | 나눠 줄 모험가 도감 | 용어 32개 |
+| [`quest/terms.html`](quest/terms.html) | 분야별 용어 사전. 찾기, 움직이는 그림, 문장 복사 | 전문 용어 235개 |
 
 ## 조작
 
@@ -31,4 +32,5 @@ AI를 함께 공부하는 친구들에게 개념과 용어를 설명하는 웹 �
 
 - 1부 내용은 `quest/js/content-v3/`, 2부는 `quest/js/content-orca/`, 3부는 `quest/js/content-world/`에 단계별로 있습니다.
 - 1부와 3부에서 화면을 덮는 큰 글자는 `quest/js/loud-v3.js`, `quest/js/loud-world.js`에 있습니다.
+- 분야별 전문 용어는 `quest/js/field-terms.js`, `terms-video.js`, `terms-app.js`, `terms-work.js`에, 움직이는 그림은 `quest/js/demos.js`, `demos-work.js`, `demos-play.js`에 있습니다.
 - 도구의 요금과 조건은 2026년 12월 22일에 확인했습니다.

@@ -4,7 +4,7 @@
   'use strict';
   var node = typeof module !== 'undefined' && module.exports && typeof require === 'function';
   var R = root.QuestRender || (node && require('./render.js'));
-  var READ = { shop: 7000, need: 7000, roles: 6500, finder: 7000 };   // tables and lists need reading time
+  var READ = { shop: 7000, need: 7000, roles: 6500, finder: 7000, field: 5200, jargon: 6600 };   // tables and lists need reading time
   var timer = 0, playing = false, button = null;
 
   // How long a beat stays: its own hold in part 2, otherwise the time it takes to read the line aloud.

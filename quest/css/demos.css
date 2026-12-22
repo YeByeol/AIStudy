@@ -1,0 +1,8 @@
+/* Moving pictures for trade words (demos.js). A 480 x 300 sheet, centred and scaled by --k. */
+.dm { position: relative; overflow: hidden; background: #EDF2F1; }
+.dm-in { position: absolute; left: calc(50% - 240px * var(--k)); top: calc(50% - 150px * var(--k)); width: 480px; height: 300px; transform: scale(var(--k)); transform-origin: 0 0; }
+.dm-in div, .dm-in svg { position: absolute; box-sizing: border-box; }
+.dm-in svg { display: block; overflow: visible; }
+.dm-in .t { white-space: nowrap; font-family: var(--font-body); font-weight: 800; line-height: 1.4; letter-spacing: -.02em; color: var(--ink); }
+.dm-in .lay { inset: 0; }
+.dm-in .lay, .dm-in .lay > * { transform-origin: 0 0; }
