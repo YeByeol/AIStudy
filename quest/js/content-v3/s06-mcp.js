@@ -3,23 +3,23 @@
   'use strict';
   var node = typeof module !== 'undefined' && module.exports;
   var K = root.QuestKit || require('../kit.js');
-  var SHOPS = root.QuestShops || require('./shops.js');
+  var SHOPS = root.QuestShops || require('./shops.js'), it = SHOPS.item;
 
   var TABS = [
     { name: '문서·파일', items: [
-      { id: 'drive', icon: 'weapon-drive', name: 'Google Drive', one: '내 드라이브의 파일을 **찾고 읽어요**.', use: '지난달 회의록에서 정한 일만 뽑아 줘', free: 'Claude 무료에서도 연결돼요', care: '문서 속 그림은 못 읽고 글자만 읽어요' },
-      { id: 'notion', icon: 'weapon-notion', name: 'Notion', one: '노션 페이지를 **찾고 고쳐요**.', use: '할 일 페이지에서 마감 지난 것만 골라 줘', free: 'Claude 무료에서도 연결돼요', care: '팀 페이지는 고칠 내용을 먼저 보여 달라고 해요' },
-      { id: 'office', icon: 'weapon-office', name: 'Microsoft 365', one: '원드라이브와 아웃룩을 **함께 열어요**.', use: '원드라이브에서 발표 자료 최신본 찾아 줘', free: 'Claude 무료에서도 연결돼요', care: '회사와 학교 계정은 관리자가 먼저 허락해야 해요' }
+      it('drive', 'weapon-drive', 'Google Drive', '내 드라이브의 파일을 **찾고 읽어요**.', '지난달 회의록에서 정한 일만 뽑아 줘', '문서 속 그림은 못 읽고 글자만 읽어요'),
+      it('notion', 'weapon-notion', 'Notion', '노션 페이지를 **찾고 고쳐요**.', '할 일 페이지에서 마감 지난 것만 골라 줘', '팀 페이지는 고칠 내용을 먼저 보여 달라고 해요'),
+      it('office', 'weapon-office', 'Microsoft 365', '원드라이브와 아웃룩을 **함께 열어요**.', '원드라이브에서 발표 자료 최신본 찾아 줘', '회사와 학교 계정은 관리자가 먼저 허락해야 해요')
     ] },
     { name: '메일·일정·대화', items: [
-      { id: 'mail', icon: 'weapon-mail', name: 'Gmail', one: '메일을 찾고 **답장 초안**을 써요.', use: '교수님 메일에 답장 초안만 써 줘', free: 'Claude 무료에서도 연결돼요', care: '보내기 전에 받는 사람을 직접 확인해요' },
-      { id: 'calendar', icon: 'weapon-calendar', name: 'Google Calendar', one: '일정을 보고 **빈 시간**을 찾아요.', use: '다음 주에 셋이 다 되는 한 시간 찾아 줘', free: 'Claude 무료에서도 연결돼요', care: '초대와 삭제는 다른 사람 일정도 바꿔요' },
-      { id: 'slack', icon: 'weapon-slack', name: 'Slack', one: '긴 대화방에서 **필요한 말만** 찾아요.', use: '어제 팀 채널에서 내가 할 일만 뽑아 줘', free: 'Claude 무료에서도 연결돼요', care: '팀 관리자의 승인이 필요할 수 있어요' }
+      it('mail', 'weapon-mail', 'Gmail', '메일을 찾고 **답장 초안**을 써요.', '교수님 메일에 답장 초안만 써 줘', '보내기 전에 받는 사람을 직접 확인해요'),
+      it('calendar', 'weapon-calendar', 'Google Calendar', '일정을 보고 **빈 시간**을 찾아요.', '다음 주에 셋이 다 되는 한 시간 찾아 줘', '초대와 삭제는 다른 사람 일정도 바꿔요'),
+      it('slack', 'weapon-slack', 'Slack', '긴 대화방에서 **필요한 말만** 찾아요.', '어제 팀 채널에서 내가 할 일만 뽑아 줘', '팀 관리자가 먼저 켜 줘야 해요')
     ] },
     { name: '디자인·발표', items: [
-      { id: 'canva', icon: 'weapon-poster', name: 'Canva', one: '포스터와 카드의 **시안**을 만들어요.', use: '동아리 모집 포스터 시안 만들어 줘', free: 'Canva 무료에서도 기본 기능은 돼요', care: '날짜와 글자는 내보내기 전에 확인해요' },
-      { id: 'gamma', icon: 'weapon-stage', name: 'Gamma', one: '글을 **발표 자료**로 바꿔요.', use: '이 보고서로 8장짜리 발표 자료 만들어 줘', free: '무료로 받은 크레딧 안에서 써요', care: '만들 때마다 크레딧이 줄어요. 목차부터 정해요' },
-      { id: 'figma', icon: 'weapon-figma', name: 'Figma', one: '화면 디자인을 읽고 **흐름도**를 그려요.', use: '과제 진행 순서를 흐름도로 그려 줘', free: '무료 좌석은 읽는 횟수가 정해져 있어요', care: '디자이너용이라 필요할 때만 켜요' }
+      it('canva', 'weapon-poster', 'Canva', '포스터와 카드의 **시안**을 만들어요.', '동아리 모집 포스터 시안 만들어 줘', '날짜와 글자는 내보내기 전에 확인해요'),
+      it('gamma', 'weapon-stage', 'Gamma', '글을 **발표 자료**로 바꿔요.', '이 보고서로 8장짜리 발표 자료 만들어 줘', '만들 때마다 크레딧이 줄어요. 목차부터 정해요'),
+      it('figma', 'weapon-figma', 'Figma', '화면 디자인을 읽고 **흐름도**를 그려요.', '과제 진행 순서를 흐름도로 그려 줘', '디자이너용이라 필요할 때만 켜요')
     ] }
   ];
   var ALL = ['drive', 'mail', 'calendar', 'notion', 'slack', 'canva', 'gamma'];
@@ -32,12 +32,12 @@
     rack.push(K.chip(h[1], x + 108, 565, { on: [3, 4], cls: 'mid', at: i ? { 4: { o: 0.35 } } : { 4: { o: 0 } } }));
   });
 
-  // One column of the pair slide: gear on top, the result paper under it.
-  function column(x, name, gear, lines, tone, on) {
-    var out = [K.box(x, 40, 540, 590, { on: on, cls: 'col', still: true })];
-    gear.forEach(function (g, i) { out.push(K.item(g, x + 270 - gear.length * 80 + i * 160, 56, 6.5, { on: on })); });
-    out.push(K.card('**' + name + '**', x + 20, 218, 500, { on: on, cls: 'bare center big' }));
-    out.push(K.card(lines, x + 40, 314, 460, { on: on, tone: tone }));
+  // One column: gear on top, a paper under it. A lower top leaves room for the slide title.
+  function column(x, name, gear, lines, tone, on, top) {
+    var y = top || 40, out = [K.box(x, y, 540, 630 - y, { on: on, cls: 'col', still: true })];
+    gear.forEach(function (g, i) { out.push(K.item(g, x + 270 - gear.length * 80 + i * 160, y + 16, 6.5, { on: on })); });
+    out.push(K.card('**' + name + '**', x + 20, y + 178, 500, { on: on, cls: 'bare center big' }));
+    out.push(K.card(lines, x + 40, y + 274, 460, { on: on, tone: tone }));
     return out;
   }
 
@@ -112,7 +112,7 @@
         { say: '답을 받으면 **도구를 쓴 기록**이 있는지 보세요.', note: '기록이 없으면 열어 본 것이 아니다. 기록의 모양과 문구는 단순하게 그린 예시다.' }
       ],
       actors: [
-        K.item('weapon-drive', 80, 150, 8, { at: { 2: { x: 330, y: 440 } } }), K.item('weapon-notion', 310, 150, 8, { at: { 2: { o: 0.35 } } }), K.item('weapon-slack', 540, 150, 8, { at: { 2: { o: 0.35 } } }),
+        K.item('weapon-drive', 80, 150, 8, { at: { 2: { x: 330, y: 440 } } }), K.item('weapon-notion', 310, 150, 8, { at: { 2: { o: 0.35 } } }), K.item('weapon-mail', 540, 150, 8, { at: { 2: { o: 0.35 } } }),
         K.pin(1, 740, 130, { on: [1, 1] }), K.pin(2, 520, 420, { on: [2, 2] }),
         K.who('scribe', 220, 9), K.tag('AI 동료', 220, { tone: 'ai' }),
         K.item('lock', 600, 430, 9, { on: [3, 3] }), K.pin(3, 760, 400, { on: [3, 3] }),
@@ -126,10 +126,25 @@
           ],
           pops: [
             { x: 40, y: 110, w: 330, on: [1, 2], pin: 1, items: [{ k: 'row', t: '커넥터 ▸' }] },
-            { x: 400, y: 90, w: 540, on: [1, 2], pin: 2, items: [{ k: 'row', t: 'Google Drive', tog: 2 }, { k: 'row', t: 'Notion', tog: false }, { k: 'row', t: 'Slack', tog: false }] },
+            { x: 400, y: 90, w: 540, on: [1, 2], pin: 2, items: [{ k: 'row', t: 'Google Drive', tog: 2 }, { k: 'row', t: 'Notion', tog: false }, { k: 'row', t: 'Gmail', tog: false }] },
             { x: 170, y: 90, w: 780, on: [3, 3], pin: 3, t: 'Google Drive 도구 권한', items: [{ k: 'row', t: '파일 찾기', val: '항상 허용', tone: 'ok' }, { k: 'row', t: '파일 만들기', val: '항상 묻기' }, { k: 'row', t: '파일 지우기', val: '차단됨', tone: 'bad' }] }
           ] })
       ]
+    },
+    // What costs money. Facts: docs/brainstorm/2026-12-22-price-check.md
+    {
+      id: 's06-cost', chapter: 6, place: 5, kind: 'play', title: 'MCP는 공짜예요?', equipped: 0, bag: 3,
+      beats: [
+        { say: 'MCP라는 **손잡이는 무료**예요. 누구나 쓰는 공개 규격이에요.', note: '“MCP는 유료예요?”라는 질문에는 셋으로 나눠 답한다. 손잡이, 이은 앱, AI 요금제다. 첫째, 규격은 공개되어 있어 돈이 들지 않는다.' },
+        { say: '돈은 **이은 앱**에서 달라져요. 앱마다 무료 한도가 있어요.', note: '드라이브, Gmail, 캘린더, Microsoft 365는 연결에 따로 돈이 들지 않는다. 피그마 무료는 한 달에 스무 번까지 읽는다. 감마의 무료 크레딧은 가입할 때 한 번만 준다. Higgsfield는 연결해서 만들 때마다 크레딧이 든다. 2026년 12월 22일에 공식 문서로 확인했다.' },
+        { say: '**내 AI 요금제**도 봐요. 무료로는 못 잇는 앱도 있어요.', note: 'Claude 기준이다. 목록에 있는 커넥터는 대부분 무료 요금제에서도 연결된다. Slack은 팀과 기업 요금제에서만 된다. 목록에 없는 것을 직접 넣는 일은 무료에서 하나까지다. ChatGPT는 앱과 요금제, 지역마다 달라서 앱에서 확인한다.' },
+        { say: '잇기 전에 **앱 요금과 AI 요금제**, 이 둘만 확인해요.', note: '연결이 무료여도 AI가 읽은 만큼 내 사용량은 준다. 상점의 이름 아래 표시는 이 둘을 함께 본 결과다. 요금은 자주 바뀌니 돈을 내기 전에 앱에서 다시 본다.' }
+      ],
+      actors: [].concat(
+        column(80, '손잡이(MCP)', ['weapon-handle'], '무료로 공개된 규격|쥐는 값은 없어요', 'ok', 1, 110),
+        column(690, '이은 앱', ['weapon-drive', 'weapon-figma'], '**무료**  드라이브, Gmail|**한도**  노션, 피그마|**크레딧**  감마', 'me', 2, 110),
+        column(1300, 'AI 요금제', ['coin'], '**대부분**  무료도 돼요|**Slack**  팀·기업만|**직접 넣기**  무료는 하나', 'ai', 3, 110)
+      )
     },
     {
       id: 's06-pair', chapter: 6, place: 5, kind: 'play', title: '', equipped: 0, bag: 3,

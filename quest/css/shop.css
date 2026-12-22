@@ -42,6 +42,8 @@
 .rack[hidden], .info[hidden] { display: none; }
 .rack button { position: relative; height: 172px; padding: 0 20px; display: flex; align-items: center; gap: 20px; border: 4px solid #A9B7BF; background: #F4F7F6; text-align: left; font-size: 38px; font-weight: 800; line-height: 1.2; }
 .rack button[aria-pressed="true"] { border: 6px solid var(--ink); background: var(--t-me); padding: 0 18px; }
+.rack small { display: block; width: fit-content; margin-top: 6px; padding: 0 12px 2px; border: 3px solid var(--ink); font-size: 30px; font-weight: 700; line-height: 1.25; }
+.rack [data-fee="free"] { background: var(--t-ok); } .rack [data-fee="some"] { background: #fff; } .rack [data-fee="paid"] { background: var(--t-bad); }
 .rack em { display: none; position: absolute; right: -6px; top: -6px; padding: 0 12px 2px; line-height: 1.3; background: #1F5E2A; color: #fff; font-style: normal; font-size: 30px; font-weight: 700; }
 .rack button[data-on] em { display: block; }
 .info { position: absolute; left: 508px; right: 36px; top: 118px; bottom: 28px; }

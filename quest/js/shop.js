@@ -2,7 +2,7 @@
    Clicks change only this slide's state: the next arrow key returns to the script.
    data.look (optional): mate = companion sprite,
    single = one item at a time, weight = bag cells per item (negative lightens the bag), base, load = gauge name (null hides it), on/off/badge = button words.
-   data: { tabs: [{ name, items: [{ id, icon, name, one, use, free, care }] }] }
+   data: { tabs: [{ name, items: [{ id, icon, name, one, use, fee, free, care }] }] }
    beats[n].shop: { tab, pick, on: [ids] } */
 (function (root) {
   'use strict';
@@ -12,6 +12,8 @@
   var LOOK = { mate: 'scribe', load: '가방', weight: 1, base: 2, on: '장착하기', off: '빼기', badge: '장착 중' };
   // How hard it is to start, easiest first. Shown beside the name so nobody feels they must install everything.
   var LEVELS = ['바로 써요', '설치가 필요해요', '개발자용'];
+  // What it costs to start, readable from the list without opening each item.
+  var FEES = { free: '무료', some: '무료 한도', paid: '유료' };
   function look(slide) { return Object.assign({}, LOOK, slide.data.look); }
 
   function items(slide) { return [].concat.apply([], slide.data.tabs.map(function (t) { return t.items; })); }
@@ -49,12 +51,12 @@
       }).join('') + '</div>' +
       s.data.tabs.map(function (t, i) {
         return '<div class="rack" data-rack="' + i + '">' + t.items.map(function (it) {
-          return '<button type="button" data-pick="' + it.id + '">' + R.sprite(it.icon, 5) + '<span>' + R.esc(it.name) + '</span><em>' + R.esc(lk.badge) + '</em></button>';
+          return '<button type="button" data-pick="' + it.id + '">' + R.sprite(it.icon, 5) + '<span>' + R.esc(it.name) + '<small data-fee="' + it.fee + '">' + FEES[it.fee] + '</small></span><em>' + R.esc(lk.badge) + '</em></button>';
         }).join('') + '</div>';
       }).join('') +
       all.map(function (it) {
         return '<section class="info" data-info="' + it.id + '"><h3>' + R.esc(it.name) + (it.lv ? '<small data-lv="' + LEVELS.indexOf(it.lv) + '">' + R.esc(it.lv) + '</small>' : '') + '</h3><p class="one">' + (it.kind ? '<i>' + R.esc(it.kind) + '</i>' : '') + R.rich(it.one) + '</p>' +
-          '<dl><dt>이런 일에</dt><dd>' + R.rich(it.use) + '</dd><dt>무료로</dt><dd>' + R.rich(it.free) + '</dd><dt>조심할 점</dt><dd>' + R.rich(it.care) + '</dd></dl>' +
+          '<dl><dt>이런 일에</dt><dd>' + R.rich(it.use) + '</dd><dt>요금</dt><dd>' + R.rich(it.free) + '</dd><dt>조심할 점</dt><dd>' + R.rich(it.care) + '</dd></dl>' +
           '<button type="button" class="equip-btn" data-toggle="' + it.id + '"></button></section>';
       }).join('') + '</div></div></div>' + R.dialog(s);
   }
@@ -101,7 +103,7 @@
     };
   }
 
-  var api = { act: act, items: items, level: level, look: look, LEVELS: LEVELS, spot: spot };
+  var api = { act: act, items: items, level: level, look: look, LEVELS: LEVELS, FEES: FEES, spot: spot };
   root.QuestShop = api;
   if (root.QuestRender && root.document) root.QuestRender.addKind('shop', html, onBeat);
   if (node) module.exports = api;

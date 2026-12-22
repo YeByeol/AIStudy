@@ -32,26 +32,26 @@
       ] }),
     SHOPS.make({ ch: 7, place: 1, title: 'AI 브라우저 고르기', look: { mate: 'player', load: null, weight: 0, single: true, on: '고르기', off: '그만두기', badge: '쓰는 중' }, tabs: [
         { name: '쓰던 크롬에', items: [
-          lv(EASY, it('claudechrome', 'healer', 'Claude in Chrome', '크롬에서 **읽고 눌러 줘요**.', '이 사이트에서 빈 날짜만 찾아 줘', '유료에서만 쓸 수 있어요', '“건너뛰기” 설정은 쓰지 않아요'), '앱'),
-          lv(EASY, it('geminichrome', 'scout', 'Gemini in Chrome', '보고 있는 화면을 **설명하고 비교해요**.', '열어 둔 숙소 세 곳을 비교해 줘', '기본 기능의 요금은 앱에서 확인해요', '대신 누르기는 아직 한국이 목록에 없어요'), '앱')
+          lv(EASY, it('claudechrome', 'healer', 'Claude in Chrome', '크롬에서 **읽고 눌러 줘요**.', '이 사이트에서 빈 날짜만 찾아 줘', '“건너뛰기” 설정은 쓰지 않아요'), '앱'),
+          lv(EASY, it('geminichrome', 'scout', 'Gemini in Chrome', '보고 있는 화면을 **설명하고 비교해요**.', '열어 둔 숙소 세 곳을 비교해 줘', '대신 누르기는 아직 한국이 목록에 없어요'), '앱')
         ] },
         { name: 'AI 브라우저', items: [
-          lv(SETUP, it('dia', 'diary', 'Dia', '일하며 **글과 메일 초안**을 도와줘요.', '열어 둔 자료로 답장 초안 써 줘', 'AI를 쓰려면 유료예요', '윈도우에서는 되는 기능을 확인해요'), '앱'),
-          lv(SETUP, it('comet', 'flame', 'Comet', 'Perplexity가 만든 **찾고 비교하는** 브라우저예요.', '이 물건을 더 싸게 파는 곳 찾아 줘', '무료로 쓸 수 있어요', '“항상 허용”은 켜지 않아요'), '앱'),
-          lv(SETUP, it('aside', 'weapon-browser', 'Aside', '로그인한 사이트에서 **일을 이어 가요**.', '지난달 영수증을 모아 줘', '무료로 써요. 더 쓰면 유료예요', '“먼저 묻기” 설정을 꼭 켜요'), '앱')
+          lv(SETUP, it('dia', 'diary', 'Dia', '일하며 **글과 메일 초안**을 도와줘요.', '열어 둔 자료로 답장 초안 써 줘', '윈도우에서는 되는 기능을 확인해요'), '앱'),
+          lv(SETUP, it('comet', 'flame', 'Comet', 'Perplexity가 만든 **찾고 비교하는** 브라우저예요.', '이 물건을 더 싸게 파는 곳 찾아 줘', '“항상 허용”은 켜지 않아요'), '앱'),
+          lv(SETUP, it('aside', 'weapon-browser', 'Aside', '로그인한 사이트에서 **일을 이어 가요**.', '지난달 영수증을 모아 줘', '“먼저 묻기” 설정을 꼭 켜요'), '앱')
         ] },
         { name: '에이전트 전용', items: [
-          lv(DEV, it('ego', 'footprint', 'ego lite', '내 AI에게 **따로 방을 준** 브라우저예요.', '내가 일하는 동안 옆 방에서 찾아 줘', '무료예요. AI 사용료는 따로예요', '내 로그인을 함께 써요. 계정을 골라요'), '스킬')
+          lv(DEV, it('ego', 'footprint', 'ego lite', '내 AI에게 **따로 방을 준** 브라우저예요.', '내가 일하는 동안 옆 방에서 찾아 줘', '내 로그인을 함께 써요. 계정을 골라요'), '스킬')
         ] },
         { name: '컴퓨터 전체', items: [
-          lv(SETUP, it('skydive', 'bot', 'Skydive', 'ChatGPT가 **컴퓨터 프로그램**까지 다뤄요.', '이 폴더 사진을 발표에 넣어 줘', '유료예요. 되는 요금제를 앱에서 확인해요', '보내기 전에 화면을 지켜봐요'), '앱'),
-          lv(DEV, it('opensky', 'flag', 'Opensky', '비슷한 일을 하는 **공개 프로그램**이에요.', '창 두 개를 오가며 표를 채워 줘', '프로그램은 무료, AI 사용료는 따로예요', 'OpenAI 제품이 아니에요'), '앱'),
-          lv(DEV, it('freefall', 'token', 'Freefall', '**목소리로 시키는** 공개 프로그램이에요.', '말로 할게. 이 창을 정리해 줘', '프로그램은 무료, AI 사용료는 따로예요', '내 화면과 목소리가 AI 회사로 갈 수 있어요'), '앱')
+          lv(SETUP, it('skydive', 'bot', 'Skydive', 'ChatGPT가 **컴퓨터 프로그램**까지 다뤄요.', '이 폴더 사진을 발표에 넣어 줘', '보내기 전에 화면을 지켜봐요'), '앱'),
+          lv(DEV, it('opensky', 'flag', 'Opensky', '비슷한 일을 하는 **공개 프로그램**이에요.', '창 두 개를 오가며 표를 채워 줘', 'OpenAI 제품이 아니에요'), '앱'),
+          lv(DEV, it('freefall', 'token', 'Freefall', '**목소리로 시키는** 공개 프로그램이에요.', '말로 할게. 이 창을 정리해 줘', '내 화면과 목소리가 AI 회사로 갈 수 있어요'), '앱')
         ] }],
       beats: [
         ['새로 깔기 전에 **지금 쓰는 것부터** 살펴봐요.', '2026년 12월 22일에 공식 문서를 확인했다. OpenAI의 브라우저였던 아틀라스는 끝나서 넣지 않았다.', 0, 'claudechrome', []],
         ['처음이라면 **읽고 비교하기**만 맡겨요.', 'Gemini in Chrome의 기본 기능은 한국이 목록에 있고, 대신 누르는 기능은 미국과 인도만 적혀 있다.', 0, 'geminichrome', ['geminichrome']],
-        ['AI 브라우저는 **묻기 설정**부터 켜요.', 'Aside에는 보내기, 결제, 삭제 전에 멈추는 “Ask first”가 있다. Dia는 AI 없이 쓰는 것만 무료다.', 1, 'aside', ['aside']],
+        ['AI 브라우저는 **묻기 설정**부터 켜요.', 'Aside에는 보내기, 결제, 삭제 전에 멈추는 “Ask first”가 있다. Dia는 새로 쓰는 맥 사용자부터 AI 기능이 유료이고, 윈도우는 아직 그대로다.', 1, 'aside', ['aside']],
         ['**내 AI에게 빌려주는** 브라우저도 있어요.', 'ego lite는 Claude Code나 Codex 같은 바깥 AI가 따로 마련된 공간에서 브라우저를 쓰게 한다.', 2, 'ego', ['ego']],
         ['컴퓨터 전체를 맡기는 일은 **가장 나중에** 해요.', 'Skydive는 2026년 12월에 나왔다. Opensky와 Freefall은 다른 사람들이 만든 공개 프로그램이고 OpenAI와 관계없다.', 3, 'skydive', ['skydive']]
       ] }),

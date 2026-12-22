@@ -8,7 +8,7 @@ AI를 함께 공부하는 친구들에게 개념과 용어를 설명하는 웹 �
 
 | 파일 | 내용 | 분량 |
 | --- | --- | --- |
-| [`quest/index.html`](quest/index.html) | 1부 AI 장비 익히기. 용어 열 개 | 85장 |
+| [`quest/index.html`](quest/index.html) | 1부 AI 장비 익히기. 용어 열 개 | 86장 |
 | [`quest/orca.html`](quest/orca.html) | 2부 오르카 본부. AI 여럿에게 한 번에 맡기는 여덟 걸음 | 86장면 |
 | [`quest/world.html`](quest/world.html) | 3부 제작 공방. 만들고 싶은 것부터 고르는 공방 일곱 곳 | 72장 |
 | [`quest/presenter.html`](quest/presenter.html), [`quest/presenter-orca.html`](quest/presenter-orca.html), [`quest/presenter-world.html`](quest/presenter-world.html) | 1부, 2부, 3부의 발표자 창 | |
@@ -34,4 +34,4 @@ AI를 함께 공부하는 친구들에게 개념과 용어를 설명하는 웹 �
 - 1부와 3부에서 화면을 덮는 큰 글자는 `quest/js/loud-v3.js`, `quest/js/loud-world.js`에 있습니다.
 - 분야별 전문 용어는 `quest/js/field-terms.js`, `terms-video.js`, `terms-app.js`, `terms-work.js`에, 움직이는 그림은 `quest/js/demos.js`, `demos-work.js`, `demos-play.js`, `demos-motion.js`, `demos-edit.js`, `demos-ui.js`에 있습니다.
 - 촬영 용어의 3D 그림은 `quest/js/cine.js`, `cine-set.js`, `cine-cast.js`에 있습니다. 3D 도구 [three.js](https://threejs.org)(MIT 라이선스)를 `quest/vendor/`에 넣어 두어 인터넷 없이도 움직입니다.
-- 도구의 요금과 조건은 2026년 12월 22일에 확인했습니다.
+- 도구의 요금과 조건은 2026년 12월 22일에 확인했습니다. 요금 문구는 `quest/js/prices.js` 한 파일에서 고칩니다.
