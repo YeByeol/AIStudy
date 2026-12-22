@@ -8,7 +8,7 @@ AI를 함께 공부하는 친구들에게 개념과 용어를 설명하는 웹 �
 
 | 파일 | 내용 | 분량 |
 | --- | --- | --- |
-| [`quest/index.html`](quest/index.html) | 1부 AI 장비 익히기. 용어 열 개 | 84장 |
+| [`quest/index.html`](quest/index.html) | 1부 AI 장비 익히기. 용어 열 개 | 85장 |
 | [`quest/orca.html`](quest/orca.html) | 2부 오르카 본부. AI 여럿에게 한 번에 맡기는 여덟 걸음 | 86장면 |
 | [`quest/world.html`](quest/world.html) | 3부 제작 공방. 만들고 싶은 것부터 고르는 공방 일곱 곳 | 72장 |
 | [`quest/presenter.html`](quest/presenter.html), [`quest/presenter-orca.html`](quest/presenter-orca.html), [`quest/presenter-world.html`](quest/presenter-world.html) | 1부, 2부, 3부의 발표자 창 | |

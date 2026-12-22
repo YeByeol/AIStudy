@@ -89,6 +89,12 @@
 .finder.wide .gear > span { width: 193px; }
 .finder.wide li strong { font-size: 46px; }
 .finder.wide li .do { grid-column: 3; font-size: 38px; color: var(--ink); }
+.finder.how li { grid-template-columns: 330px 230px 1fr auto; grid-template-rows: 1fr; align-items: center; padding-right: 32px; }
+.finder.how li strong { font-size: 46px; }
+.finder.how .gear { grid-row: 1; }
+.finder.how li .do { grid-column: 3; justify-self: start; margin-left: 24px; font-size: 42px; color: var(--ink); }
+.finder.how li .said { padding: 8px 22px 10px; background: var(--t-me); font-weight: 700; }
+.finder.how li small { grid-column: 4; font-size: 32px; font-weight: 600; color: var(--ink-2); }
 .need .cast { position: absolute; left: 96px; right: 96px; bottom: 60px; display: flex; justify-content: center; gap: 120px; border-bottom: 6px solid var(--ink); }
 .a-card.on-night { color: #fff; }
 .info h3 { display: flex; align-items: center; gap: 20px; }

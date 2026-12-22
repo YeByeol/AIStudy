@@ -107,7 +107,8 @@
     return '<div class="world road"><div class="floor"></div><p class="scene-title">' + esc(s.title) + '</p>' +
       '<div class="pv pv-' + s.data.preview + '">' + PREVIEW[s.data.preview]() + '</div>' +
       S.map(function (p, i) {
-        return '<div class="gearcard" data-only="' + i + '"><h3>AI의 장비</h3>' + R.sprite(p.icon, 6) + '<b>' + esc(p.gear) + '</b><i>' + esc(p.kind) + '</i><p>' + esc(p.does) + '</p></div>' +
+        var mine = p.kind === '내가 확인';   // a check I do with my own eyes is not the AI's gear
+        return '<div class="gearcard' + (mine ? ' mine' : '') + '" data-only="' + i + '"><h3>' + (mine ? '확인하는 법' : 'AI의 장비') + '</h3>' + R.sprite(p.icon, 6) + '<b>' + esc(p.gear) + '</b><i>' + esc(p.kind) + '</i><p>' + esc(p.does) + '</p></div>' +
           '<div class="mecard" data-only="' + i + '"><h3>내가 정할 것</h3>' + R.sprite('player', 6) + '<p>' + R.rich(p.me) + '</p></div>';
       }).join('') +
       '<ol class="stops">' + S.map(function (p, i) { return '<li><span>' + (i + 1) + '</span>' + esc(p.name) + '</li>'; }).join('') + '</ol>' +

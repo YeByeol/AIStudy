@@ -14,13 +14,14 @@
       '<div class="tips" data-from="2"><h3>고수의 공략</h3><dl>' + d.tips.map(function (t) { return '<dt>' + R.esc(t[0]) + '</dt><dd>' + R.rich(t[1]) + '</dd>'; }).join('') + '</dl></div></div>';
   });
 
-  // Closing sheets. rows: [situation, [step numbers], what to do]; `per` rows appear on each beat.
+  // List sheets. rows: [situation, [gear], what to do, later?]; gear is a step number or [icon, label, scale]; `per` rows appear on each beat.
   R.addKind('finder', function (s) {
     var d = s.data, STEPS = root.QuestSteps;
-    return '<div class="sheet finder' + (d.wide ? ' wide' : '') + '"><h2>' + R.esc(s.title) + '</h2><ol>' + d.rows.map(function (r, i) {
+    return '<div class="sheet finder' + (d.wide ? ' wide' : '') + (d.how ? ' how' : '') + '"><h2>' + R.esc(s.title) + '</h2><ol>' + d.rows.map(function (r, i) {
       return '<li data-from="' + Math.floor(i / d.per) + '"><strong>' + R.esc(r[0]) + '</strong><span class="gear">' + r[1].map(function (n) {
-        return '<span>' + R.sprite(STEPS[n - 1].icon, 3) + '<em>' + R.esc(STEPS[n - 1].tool || STEPS[n - 1].short || STEPS[n - 1].term) + '</em></span>';
-      }).join('') + '</span><span class="do">' + R.esc(r[2]) + '</span></li>';
+        var t = STEPS[n - 1], g = t ? [t.icon, t.tool || t.short || t.term] : n;
+        return '<span>' + R.sprite(g[0], g[2] || 3) + '<em>' + R.esc(g[1]) + '</em></span>';
+      }).join('') + '</span><span class="do' + (/^“/.test(r[2]) ? ' said' : '') + '">' + R.esc(r[2]) + '</span>' + (r[3] ? '<small>' + R.esc(r[3]) + '</small>' : '') + '</li>';
     }).join('') + '</ol></div>';
   });
   // One app, several jobs. cols: [step number, name]; rows: [app, [word per column]]; focus per beat: { rows: [i] } or { heads: true }.

@@ -20,7 +20,7 @@
         { name: '기획', icon: 'sheet', gear: '차례 주문서', kind: '프롬프트', does: '이야기 순서를 잡아요', me: '**누가 왜** 보는지' },
         { name: '재료', icon: 'weapon-notion', gear: 'Notion', kind: 'MCP', does: '적어 둔 메모를 읽어 와요', me: '써도 되는 **자료**' },
         { name: '제작', icon: 'book-ginger', gear: '발표 스킬', kind: '스킬', does: '장마다 모양을 잡아요', me: '**몇 장**에 담을지' },
-        { name: '검사', icon: 'lens', gear: '돋보기', kind: '확인', does: '숫자를 다시 더해 보여 줘요', me: '**합계와 날짜**가 맞는지' },
+        { name: '검사', icon: 'sheet', gear: '검산 부탁', kind: '프롬프트', does: '“원본 숫자와 다시 맞춰 봐 줘”', me: '**합계와 날짜**가 맞는지' },
         { name: '공개', icon: 'flag', gear: '파일', kind: '결과물', does: '발표용과 문서로 뽑아요', me: '**누구에게** 보낼지' }] } }),
     SHOPS.make({ ch: 1, place: 4, title: '문서 장비점', look: { mate: 'scribe' }, tabs: [
         { name: '파일 만들기', items: [

@@ -20,7 +20,7 @@
         { name: '기획', icon: 'sheet', gear: '그림 주문서', kind: '프롬프트', does: '자리와 크기를 잡아요', me: '**무엇이 먼저** 보일지' },
         { name: '재료', icon: 'weapon-figma', gear: 'Figma', kind: 'MCP', does: '쓰던 색과 글자를 읽어요', me: '**분위기** 하나' },
         { name: '제작', icon: 'weapon-poster', gear: '그림 도구', kind: '앱', does: '여러 장을 그려 줘요', me: '**가장 나은 한 장**' },
-        { name: '검사', icon: 'lens', gear: '돋보기', kind: '확인', does: '글자와 손을 크게 보여 줘요', me: '**글자와 날짜**가 맞는지' },
+        { name: '검사', icon: 'lens', gear: '확대해서 보기', kind: '내가 확인', does: '글자와 손을 크게 키워 봐요', me: '**글자와 날짜**가 맞는지' },
         { name: '공개', icon: 'weapon-poster', gear: 'Canva', kind: 'MCP', does: '크기를 바꿔 줘요', me: 'AI 그림이라고 **밝힐지**' }] } }),
     SHOPS.make({ ch: 2, place: 2, title: '이미지 장비점', look: { mate: 'painter' }, tabs: [
         { name: '바로 그리기', items: [

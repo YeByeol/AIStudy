@@ -21,7 +21,7 @@
         { name: '기획', icon: 'sheet', gear: '대본 주문서', kind: '프롬프트', does: '이야기를 장면으로 나눠요', me: '**누가 어디서** 볼지' },
         { name: '재료', icon: 'weapon-stage', gear: 'ElevenLabs', kind: 'MCP', does: '글을 읽는 목소리를 만들어요', me: '쓸 **사진과 목소리**' },
         { name: '제작', icon: 'book-navy', gear: 'HyperFrames', kind: '스킬', does: '글자와 장면을 움직여요', me: '**길이와 분위기**' },
-        { name: '검사', icon: 'lens', gear: '돋보기', kind: '확인', does: '장면을 하나씩 멈춰 보여 줘요', me: '**날짜와 이름**이 맞는지' },
+        { name: '검사', icon: 'lens', gear: '멈춰서 보기', kind: '내가 확인', does: '장면마다 멈추고 글자를 읽어요', me: '**날짜와 이름**이 맞는지' },
         { name: '공개', icon: 'flag', gear: '영상 파일', kind: '결과물', does: '가로와 세로로 뽑아요', me: '**언제 누구에게** 올릴지' }] } }),
     SHOPS.make({ ch: 3, place: 7, title: '영상 장비점', look: { mate: 'painter' }, tabs: [
         { name: '움직이는 그래픽', items: [

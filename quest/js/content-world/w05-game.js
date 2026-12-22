@@ -20,7 +20,7 @@
         { name: '기획', icon: 'sheet', gear: '규칙 세 줄', kind: '프롬프트', does: '규칙의 빈틈을 물어봐요', me: '**언제 끝나는지**' },
         { name: '재료', icon: 'token-mine', gear: 'PixelLab', kind: 'MCP', does: '도트 그림을 만들어요', me: '주인공의 **모습**' },
         { name: '제작', icon: 'book-green', gear: 'Phaser', kind: '스킬', does: '뛰고 부딪히게 해요', me: '**쉬운지 어려운지**' },
-        { name: '검사', icon: 'lens', gear: '직접 해 보기', kind: '확인', does: '이상한 곳을 고쳐요', me: '**재미있는지**' },
+        { name: '검사', icon: 'lens', gear: '직접 해 보기', kind: '내가 확인', does: '이상한 곳을 본 그대로 말해요', me: '**재미있는지**' },
         { name: '공개', icon: 'flag', gear: '게임 주소', kind: '결과물', does: '휴대폰에서도 되게 해요', me: '**누구와** 할지' }] } }),
     SHOPS.make({ ch: 5, place: 8, title: '게임 장비점', look: { mate: 'player' }, tabs: [
         { name: '채팅에서 바로', items: [
