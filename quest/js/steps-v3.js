@@ -8,7 +8,7 @@
     { name: '사실 확인', term: '할루시네이션', tool: '사실 확인', plain: '그럴듯하게 틀리는 것', icon: 'lens' },
     { name: '스킬 상점', term: '스킬', plain: '내 방식을 적어 둔 설명서', icon: 'skillbook' },
     { name: '무기 상점', term: 'MCP', plain: 'AI와 내 앱을 잇는 공통 규격', icon: 'weapon-drive' },
-    { name: '직업 선택', term: '에이전트', plain: '목표를 주면 여러 단계를 스스로', icon: 'outfit' },
+    { name: '퀘스트 맡기기', term: '에이전트', plain: '목표를 맡기면 도구를 쓰며 스스로', icon: 'map' },
     { name: '자동사냥', term: '자동화와 AI 봇', short: '자동화', plain: '자동화는 약속, AI 봇은 늘 켜져 있는 에이전트', icon: 'clock' },
     { name: '길드와 파티', term: '오케스트레이션', plain: '여러 AI의 역할과 순서 나누기', icon: 'guild-hall' },
     { name: '군단장 사령부', term: '하네스', plain: '도구, 규칙, 권한을 갖춘 작업 환경', icon: 'throne' }
