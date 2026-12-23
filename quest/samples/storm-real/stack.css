@@ -17,4 +17,5 @@ body { margin: 0; min-height: 100vh; display: grid; place-items: center; backgro
 .film p button { min-height: 52px; padding: 4px 20px 7px; border: 0; background: #10151a; color: #fff; font: inherit; cursor: pointer; }
 .film p button[aria-pressed="true"] { background: #f2b33d; color: #10151a; }
 .film :focus-visible { outline: 4px solid #f2c14e; outline-offset: -4px; }
-@media (max-width: 640px) { body { font-size: 16px; } .film p button { min-height: 44px; padding: 2px 12px 4px; } .film input { height: 40px; } }
+/* On a phone the buttons and the handle sit above and below the picture. */
+@media (max-width: 640px) { body { font-size: 16px; } .film { overflow: visible; } .film p { top: -44px; } .film p button { min-height: 44px; padding: 2px 12px 4px; } .film input { height: 44px; bottom: -44px; } .film .stop { bottom: 0; } }
