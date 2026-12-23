@@ -34,7 +34,7 @@
     2: {
       id: 's02-real', chapter: 2, place: 2, equipped: 0, bag: 3, kind: 'play', title: '실제 앱에서는: 입력창',
       beats: [
-        { say: '의뢰서의 조각이 앱에서는 **입력창에 쓴 문장**이에요.', note: '오른쪽은 공식 도움말을 보고 다시 그린 ChatGPT 화면이다. 칸이 따로 있지 않다. 네 조각을 그냥 이어서 쓰면 된다.' },
+        { say: '부탁의 조각이 앱에서는 **입력창에 쓴 문장**이에요.', note: '오른쪽은 공식 도움말을 보고 다시 그린 ChatGPT 화면이다. 칸이 따로 있지 않다. 네 조각을 그냥 이어서 쓰면 된다.' },
         { say: '맞는 줄은 전부 **내가 적어 준 것**에서 나왔어요.', note: '받는 사람, 날짜, 장소가 답의 어느 줄로 갔는지 하나씩 짚는다.' },
         { say: '그런데 회비 줄은요? **내가 말한 적이 없어요.**', note: '회비 이야기는 부탁 어디에도 없다. AI가 그럴듯하게 채워 넣은 것이다. 왜 그런지는 4단계에서 다룬다. 부탁을 잘 써도 사실 확인은 내가 한다.' }
       ],
@@ -108,7 +108,7 @@
       beats: [
         { say: '앱의 **스킬 목록**이 책장이에요. 한 줄이 책 한 권이죠.', note: '오른쪽은 공식 도움말을 보고 다시 그린 Claude 화면이다. 무료 요금제에서도 쓸 수 있고, 설정에서 코드 실행을 켜 두어야 한다. 들어가는 메뉴 이름은 계정에 따라 플러그인 또는 사용자 정의로 다르다.' },
         { say: '**스위치**를 켜면 책장에 꽂혀요. 끄면 빠지고요.', note: '안 쓰는 책은 꺼 두는 편이 낫다. 켜 둔 책의 이름과 설명은 늘 가방 한쪽을 차지한다.' },
-        { say: '책을 펼치면 **글 한 장**이에요. 파일 이름은 SKILL.md.', note: '메모장으로도 열 수 있는 평범한 글이다. 같은 형식을 Claude, Codex, Gemini CLI, Cursor 같은 여러 도구가 함께 쓴다.' },
+        { say: '책을 펼치면 **글 한 장**이에요. 파일 이름은 SKILL.md.', note: '메모장으로도 열 수 있는 평범한 글이다. 같은 형식을 Claude, Codex, Antigravity 같은 여러 도구가 함께 쓴다.' },
         { say: '평소엔 **이름과 설명만** 읽고, 부탁이 오면 절차를 펼쳐요.', note: '설명에는 언제 쓰는 책인지를 적는다. AI가 이 줄을 보고 꺼낼지 정한다. 이것을 점진적 공개라고 부른다.' }
       ],
       actors: [
@@ -184,43 +184,12 @@
       ]
     },
     9: {
-      id: 's09-real', chapter: 9, place: 7, equipped: 0, bag: 3, kind: 'play', title: '실제 앱에서는: 창 세 개',
-      beats: [
-        { say: '창 세 개만 열어도 파티예요. **AI마다 하나씩** 맡겨요.', note: '특별한 도구 없이 복사와 붙여 넣기만으로 된다. 어떤 AI가 어느 역할을 맡아도 괜찮다.' },
-        { say: '검토 창에는 **초안과 원본을 함께** 붙여 넣어요.', note: '원본과 다른 곳만 찾아 달라고 부탁한다. 만든 AI와 다른 AI에게 맡기면 같은 실수를 덜 반복한다.' },
-        { say: 'AI가 스스로 나눠 맡기기도 해요. **서브에이전트**예요.', note: 'Claude 데스크톱의 Code 탭에서는 Background tasks 칸에 서브에이전트가 보인다. 공식 문서를 보고 다시 그렸고 상태 문구는 예시다.' },
-        { say: '셋이 일을 마쳐도 **마지막 결정은 내가** 해요.', note: '이 발표 자료도 같은 방식으로 만들었다. Claude가 조율하고, 서브에이전트들이 앱 화면 조사와 도트 그림을 나눠 맡았다. 방향을 정하고 받아들일지 결정한 것은 사람이다.' }
-      ],
-      actors: [
-        K.who('tank', 330, 8), K.tag('조사', 330, { tone: 'ai' }), K.who('dealer', 530, 8), K.tag('쓰기', 530, { tone: 'ai' }), K.who('healer', 730, 8), K.tag('검토', 730, { tone: 'ai' }),
-        K.pin(1, 505, 380, { on: [1, 1] }),
-        K.item('sheet', 460, 260, 6, { on: [2, 2] }), K.item('sheet', 600, 260, 6, { on: [2, 2] }), K.pin(2, 750, 260, { on: [2, 2] }),
-        K.who('strategist', 120, 8, { on: [3, 3] }), K.tag('파티장', 120, { tone: 'ai', on: [3, 3] }),
-        K.line(230, 400, 640, 400, { on: [3, 3], tone: 'ai' }), K.pin(3, 390, 320, { on: [3, 3] }),
-        K.who('player', 120, 8, { on: 4 }), K.tag('나', 120, { tone: 'me', on: 4 }), K.say('좋아요, 이걸로 갈게요!', 60, 440, 460, { on: 4, tone: 'me' }), K.pin(4, 490, 320, { on: 4 }),
-        K.app({ bars: [{ app: '브라우저', path: '창 세 개', on: [1, 2] }, { app: 'Claude 데스크톱', path: 'Code 탭', on: 3 }], body: [
-            { k: 'row', icon: '1', t: 'ChatGPT 창', sub: '강릉 맛집 다섯 곳 조사해 줘', on: [1, 2], pin: 1, swap: true },
-            { k: 'row', icon: '2', t: 'Claude 창', sub: '이 조사로 안내문 써 줘', on: [1, 2], hot: 1, swap: true },
-            { k: 'row', icon: '3', t: 'Gemini 창', sub: '원본과 다른 곳만 찾아 줘', on: [1, 2], hot: [1, 2], swap: true },
-            { k: 'files', items: ['초안', '조사 원본'], on: [2, 2], pin: 2, swap: true },
-            { k: 'me', t: '세 명에게 나눠 맡겨 줘', on: 3, swap: true },
-            { k: 'h', t: 'Background tasks', on: 3, swap: true },
-            { k: 'row', t: '맛집 조사', val: '완료', tone: 'ok', on: 3, pin: 3, swap: true },
-            { k: 'row', t: '안내문 쓰기', val: '실행 중', on: [3, 3], hot: 3, swap: true },
-            { k: 'row', t: '원본과 대조', val: '기다리는 중', on: [3, 3], hot: 3, swap: true },
-            { k: 'row', t: '안내문 쓰기', val: '완료', tone: 'ok', on: 4, swap: true },
-            { k: 'row', t: '원본과 대조', val: '완료', tone: 'ok', on: 4, swap: true },
-            { k: 'note', t: '마지막에 받아들일지는 내가 정해요.', on: 4, pin: 4 }
-          ] })
-      ]
-    },
-    10: {
-      id: 's10-real', chapter: 10, place: 10, equipped: 0, bag: 4, kind: 'play', title: '실제 앱에서는: 하네스',
+      id: 's09-real', chapter: 9, place: 7, equipped: 0, bag: 4, kind: 'play', title: '실제 앱에서는: 하네스',
       beats: [
         { say: '하네스에 맡길 재료는 **내 폴더**예요. 하나만 골라요.', note: '오른쪽은 공식 문서를 보고 다시 그린 Claude 데스크톱의 Code 탭이다. 파일을 하나씩 올릴 필요가 없다. 처음에는 연습용 폴더를 하나 만들어 고른다.' },
         { say: '폴더 안 **규칙 파일**을 일할 때마다 먼저 읽어요.', note: '도구에 따라 CLAUDE.md나 AGENTS.md라는 이름을 쓴다. 내용은 평범한 글이다.' },
-        { say: '**권한 모드**가 안전장치예요. Manual이면 먼저 물어요.', note: '파일을 고치거나 명령을 실행하기 전에 묻는다. Auto나 Bypass permissions는 처음에 켜지 않는다. 승인 창의 버튼 글자는 단순하게 그렸다.' },
-        { say: '하네스 여럿을 **한꺼번에 지휘하는** 도구도 있어요.', note: 'Orca가 그 예다. 9단계 파티 사냥을 하네스 여러 개로 하는 셈이다. 지금은 이런 것이 있다는 정도면 된다. Orca 화면은 이해를 돕는 예시이고 문구는 실제와 다르다.' }
+        { say: '**권한 모드**가 안전장치예요. Manual이면 먼저 물어요.', note: '파일을 고치거나 명령을 실행하기 전에 묻는다. 요즘은 Auto가 기본이라 덜 묻는다. 처음에는 Manual로 바꿔 두고, Bypass permissions는 켜지 않는다. 승인 창의 버튼 글자는 단순하게 그렸다.' },
+        { say: '하네스 여럿을 **한꺼번에 지휘하는** 도구도 있어요.', note: 'Orca가 그 예다. 다음 10단계에서 볼 오케스트레이션이다. 지금은 이런 것이 있다는 정도면 된다. Orca 화면은 이해를 돕는 예시이고 문구는 실제와 다르다.' }
       ],
       actors: [
         K.who('player', 160, 9), K.tag('나', 160, { tone: 'me' }), K.box(320, 540, 480, 120, { cls: 'bench' }), K.chip('하네스', 490, 570, { on: [1, 3] }), K.chip('하네스 셋', 470, 570, { on: 4 }),
@@ -236,6 +205,37 @@
             { k: 'row', t: 'Codex', val: '예산표 검토 중', on: 4, hot: 4, swap: true },
             { k: 'row', t: 'Antigravity', val: '날씨 조사 중', on: 4, hot: 4, swap: true },
             { k: 'input', t: '안내문 날짜를 4월 10일로 고쳐 줘', chips: [{ t: '강릉여행 폴더', pin: 1 }, 'Local', { t: 'Manual ▾', pin: 3 }], on: [1, 3], swap: true }
+          ] })
+      ]
+    },
+    10: {
+      id: 's10-real', chapter: 10, place: 10, equipped: 0, bag: 3, kind: 'play', title: '실제 앱에서는: 창 세 개',
+      beats: [
+        { say: '창 세 개만 열어도 돼요. **AI마다 하나씩** 맡겨요.', note: '특별한 도구 없이 복사와 붙여 넣기만으로 된다. 어떤 AI가 어느 역할을 맡아도 괜찮다.' },
+        { say: '검토 창에는 **초안과 원본을 함께** 붙여 넣어요.', note: '원본과 다른 곳만 찾아 달라고 부탁한다. 만든 AI와 다른 AI에게 맡기면 같은 실수를 덜 반복한다.' },
+        { say: 'AI가 스스로 나눠 맡기기도 해요. **서브에이전트**예요.', note: 'Claude 데스크톱의 Code 탭에서는 Background tasks 칸에 서브에이전트가 보인다. 공식 문서를 보고 다시 그렸고 상태 문구는 예시다.' },
+        { say: '셋이 일을 마쳐도 **마지막 결정은 내가** 해요.', note: '이 발표 자료도 같은 방식으로 만들었다. Claude가 조율하고, 서브에이전트들이 앱 화면 조사와 도트 그림을 나눠 맡았다. 방향을 정하고 받아들일지 결정한 것은 사람이다.' }
+      ],
+      actors: [
+        K.who('tank', 330, 8), K.tag('조사', 330, { tone: 'ai' }), K.who('dealer', 530, 8), K.tag('쓰기', 530, { tone: 'ai' }), K.who('healer', 730, 8), K.tag('검토', 730, { tone: 'ai' }),
+        K.pin(1, 505, 380, { on: [1, 1] }),
+        K.item('sheet', 460, 260, 6, { on: [2, 2] }), K.item('sheet', 600, 260, 6, { on: [2, 2] }), K.pin(2, 750, 260, { on: [2, 2] }),
+        K.who('strategist', 120, 8, { on: [3, 3] }), K.tag('나누는 AI', 120, { tone: 'ai', on: [3, 3] }),
+        K.line(230, 400, 640, 400, { on: [3, 3], tone: 'ai' }), K.pin(3, 390, 320, { on: [3, 3] }),
+        K.who('player', 120, 8, { on: 4 }), K.tag('나', 120, { tone: 'me', on: 4 }), K.say('좋아요, 이걸로 갈게요!', 60, 440, 460, { on: 4, tone: 'me' }), K.pin(4, 490, 320, { on: 4 }),
+        K.app({ bars: [{ app: '브라우저', path: '창 세 개', on: [1, 2] }, { app: 'Claude 데스크톱', path: 'Code 탭', on: 3 }], body: [
+            { k: 'row', icon: '1', t: 'ChatGPT 창', sub: '강릉 맛집 다섯 곳 조사해 줘', on: [1, 2], pin: 1, swap: true },
+            { k: 'row', icon: '2', t: 'Claude 창', sub: '이 조사로 안내문 써 줘', on: [1, 2], hot: 1, swap: true },
+            { k: 'row', icon: '3', t: 'Gemini 창', sub: '원본과 다른 곳만 찾아 줘', on: [1, 2], hot: [1, 2], swap: true },
+            { k: 'files', items: ['초안', '조사 원본'], on: [2, 2], pin: 2, swap: true },
+            { k: 'me', t: '세 명에게 나눠 맡겨 줘', on: 3, swap: true },
+            { k: 'h', t: 'Background tasks', on: 3, swap: true },
+            { k: 'row', t: '맛집 조사', val: '완료', tone: 'ok', on: 3, pin: 3, swap: true },
+            { k: 'row', t: '안내문 쓰기', val: '실행 중', on: [3, 3], hot: 3, swap: true },
+            { k: 'row', t: '원본과 대조', val: '기다리는 중', on: [3, 3], hot: 3, swap: true },
+            { k: 'row', t: '안내문 쓰기', val: '완료', tone: 'ok', on: 4, swap: true },
+            { k: 'row', t: '원본과 대조', val: '완료', tone: 'ok', on: 4, swap: true },
+            { k: 'note', t: '마지막에 받아들일지는 내가 정해요.', on: 4, pin: 4 }
           ] })
       ]
     }

@@ -13,7 +13,7 @@
     var sprite = root.QuestRender.sprite, esc = root.QuestRender.esc;
     return '<div class="where"><a class="home" href="start.html" aria-label="처음 화면. 1부, 2부, 3부 고르기">처음</a><p class="map-label"></p></div><div class="status"><ol aria-label="장비 칸 ' + STEPS.length + '개">' + STEPS.map(function (s, i) {
       return '<li data-chapter="' + (i + 1) + '"><button type="button" data-go-chapter="' + (i + 1) + '" title="' + (i + 1) + '단계 ' + esc(s.name) + '"><em aria-hidden="true">' + (i + 1) + '</em>' + sprite(s.icon, 2.5) + '<span class="sr-only">' + (i + 1) + '단계 ' + esc(s.name) + ', ' + esc(s.term) + '</span></button></li>';
-    }).join('') + '</ol><div class="bag"><span>가방</span>' + gauge() + '</div></div>';
+    }).join('') + '</ol>' + (root.QuestHud ? root.QuestHud.bar() : '<div class="bag"><span>가방</span>' + gauge() + '</div>') + '</div>';
   }
 
   function bagAt(slide, beat) {
@@ -32,6 +32,7 @@
 
   function update(slide, beat) {
     if (slide.kind !== 'shop') setBag(bagAt(slide, beat));   // the shop drives the bag itself
+    if (root.QuestHud) root.QuestHud.update(slide, beat);    // part 1 only: orbs and quest
     var slot = root.document.querySelector('#map-strip li[data-chapter="' + slide.chapter + '"]');
     if (slot && slide.equipped !== undefined && beat >= slide.equipped) slot.setAttribute('data-state', 'done');
   }

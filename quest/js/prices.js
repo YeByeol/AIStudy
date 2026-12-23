@@ -1,4 +1,4 @@
-/* One price line per product, read by every shop. Checked against official pages on 2026-12-22.
+/* One price line per product, read by the shops of part 3. (Part 1 has its own table: tools-data.js.) Checked against official pages on 2026-12-22.
    Each row: [tag, line on screen, official page]. Tags: free, some (free up to a limit), paid.
    Details and quotes: docs/brainstorm/2026-12-22-price-check.md. When a price changes, edit only this file. */
 (function (root) {
@@ -6,64 +6,19 @@
   var node = typeof module !== 'undefined' && module.exports;
   var CHECKED = '2026-12-22';
 
-  var CLAUDE = 'https://claude.com/pricing', HELP = 'https://support.claude.com/en/articles/', GOOGLE = 'https://support.google.com/', GIT = 'https://github.com/';
+  var HELP = 'https://support.claude.com/en/articles/', GOOGLE = 'https://support.google.com/', GIT = 'https://github.com/';
   var SKILLS = HELP + '12512180-use-skills-in-claude', GPT = 'https://chatgpt.com/pricing/';
   var LIMIT = '무료에서도 돼요. 한도가 있어요', AI_EXTRA = '무료로 써요. AI 요금은 따로예요', APP_FREE = '앱은 무료, AI 사용료는 따로예요', TOOL_FREE = '프로그램은 무료, AI 사용료는 따로예요';
   var DOC = ['some', '코드 실행을 켜면 무료에서도 돼요', HELP + '12111783-create-and-edit-files-with-claude'];
   var EXAMPLE = ['some', 'Claude 무료에서도 켤 수 있어요', SKILLS];
-  var OWN = ['some', 'Claude 무료에서도 직접 올릴 수 있어요', SKILLS];
-  var CONNECT = 'Claude 무료에서도 연결돼요';
 
   var ROWS = {
-    // Apps
-    chatgpt: ['some', '무료예요. 파일과 그림은 한도가 있어요', GPT],
-    claude: ['some', '무료로 써요. 쓰는 양에 한도가 있어요', CLAUDE],
-    gemini: ['some', '무료로 써요. 모델은 자동으로 정해져요', GOOGLE + 'gemini/answer/17004136'],
-    perplexity: ['some', '무료예요. 깊게 찾는 검색은 적게 돼요', 'https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you'],
+    // Apps, skills and connections
     notebook: ['some', '무료예요. 자료 수와 양에 한도가 있어요', GOOGLE + 'gemininotebook/answer/16213268'],
-    // Skills
-    word: DOC, ppt: DOC, excel: DOC, claudedoc: DOC,
-    comms: EXAMPLE, poster: EXAMPLE, theme: EXAMPLE, creator: EXAMPLE, cdesign: EXAMPLE,
-    mine: OWN, mysum: OWN,
-    gemskill: ['some', LIMIT, GOOGLE + 'gemini/answer/16275805'],
+    claudedoc: DOC,
+    cdesign: EXAMPLE,
     front: ['some', 'Claude 무료에서도 넣을 수 있어요', 'https://claude.com/docs/plugins/overview.md'],
-    // Agents
-    gptdr: ['some', '무료는 쓸 수 있는 양이 적어요', GPT],
-    gemdr: ['some', '무료에서도 돼요. 붐비면 제한돼요', GOOGLE + 'gemini/answer/16275805'],
-    cldr: ['paid', '유료에서만 쓸 수 있어요', HELP + '11088861-using-research-on-claude'],
-    work: ['some', '무료는 데스크톱 앱에서만 돼요', 'https://openai.com/index/chatgpt-for-your-most-ambitious-work/'],
-    cowork: ['paid', '유료에서만 쓸 수 있어요', HELP + '13345190-get-started-with-cowork'],
     chrome: ['paid', '유료에서만 쓸 수 있어요', HELP + '12012173-get-started-with-claude-in-chrome'],
-    codex: ['some', LIMIT, 'https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan'],
-    code: ['paid', '유료에서만 쓸 수 있어요', CLAUDE],
-    // Automation and bots
-    gpts: ['some', '무료는 하루 한 번, 세 개까지예요', 'https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt'],
-    zap: ['some', '무료는 한 달에 작업 100개까지예요', 'https://zapier.com/pricing'],
-    n8n: ['free', '직접 설치하면 무료, 맡겨 쓰면 유료예요', 'https://docs.n8n.io/hosting/community-edition-features/'],
-    dots: ['paid', 'ChatGPT Plus 요금제부터 쓸 수 있어요', 'https://help.openai.com/en/articles/20001530-getting-started-with-your-dot'],
-    grokbot: ['paid', 'Premium 요금제부터 쓸 수 있어요', 'https://docs.grok.com/x-subscription/pricing'],
-    pickle: ['some', '무료로 써요. 하루에 쓸 양이 있어요', 'https://pickle.com/help-center'],
-    muse: ['some', '기본은 무료, 더 쓰면 유료예요', 'https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/'],
-    hermes: ['free', TOOL_FREE, GIT + 'NousResearch/hermes-agent'],
-    claw: ['free', TOOL_FREE, GIT + 'openclaw/openclaw'],
-    orcabot: ['free', APP_FREE, 'https://orca.dev/docs/bots'],
-    // Working with several AIs, harnesses
-    second: ['free', '쓰던 요금제 그대로예요', CLAUDE],
-    orca: ['free', APP_FREE, GIT + 'stablyai/orca'],
-    paseo: ['free', APP_FREE, GIT + 'getpaseo/paseo'],
-    herdr: ['free', APP_FREE, 'https://herdr.dev/download'],
-    omh: ['free', '스킬은 무료, AI 사용료는 따로예요', GIT + 'witt3rd/oh-my-hermes'],
-    ag: ['some', '무료로 써요. 더 쓰면 유료예요', 'https://antigravity.google/pricing'],
-    oc: ['some', '무료 두뇌도 있어요. 더 쓰면 유료예요', 'https://opencode.ai/docs/zen/'],
-    kiro: ['some', '무료는 한 달에 50크레딧까지예요', 'https://kiro.dev/pricing/'],
-    pi: ['free', TOOL_FREE, GIT + 'earendil-works/pi'],
-    omp: ['free', TOOL_FREE, GIT + 'can1357/oh-my-pi'],
-    // MCP connections: the line is about the app's own plan and the Claude plan it needs
-    drive: ['free', CONNECT, 'https://claude.com/docs/connectors/google/drive.md'],
-    office: ['free', CONNECT, 'https://claude.com/docs/connectors/microsoft/365.md'],
-    mail: ['free', CONNECT, 'https://claude.com/docs/connectors/google/gmail.md'],
-    calendar: ['free', CONNECT, 'https://claude.com/docs/connectors/google/calendar.md'],
-    slack: ['paid', 'Claude 팀·기업 요금제에서만 연결돼요', 'https://claude.com/docs/connectors/slack.md'],
     notion: ['some', '무료에서도 돼요. 일부 기능은 유료예요', 'https://developers.notion.com/guides/mcp/get-started-with-mcp'],
     canva: ['some', '무료에서도 돼요. 일부 기능은 유료예요', 'https://www.canva.dev/docs/apps/mcp/tools/'],
     gamma: ['some', '무료 크레딧은 처음 한 번만 받아요', 'https://help.gamma.app/en/articles/7834324-how-do-ai-credits-work-in-gamma'],
@@ -80,29 +35,6 @@
     supabase: ['some', '무료는 두 개까지, 일주일 안 쓰면 멈춰요', 'https://supabase.com/pricing'],
     stripe: ['free', '연결은 무료, 결제마다 수수료가 있어요', 'https://docs.stripe.com/mcp'],
     sentry: ['some', LIMIT, 'https://sentry.io/pricing/'],
-    // Keeping the bag light, memory
-    newchat: ['free', '무료에서도 돼요', CLAUDE],
-    room: ['some', '무료는 다섯 개까지 만들어요', HELP + '9517075-what-are-projects'],
-    switchoff: ['free', '요금과 상관없이 돼요', HELP + '10166901-use-google-workspace-connectors'],
-    caveman: ['free', AI_EXTRA, GIT + 'JuliusBrussee/caveman'],
-    ponytail: ['free', AI_EXTRA, GIT + 'DietrichGebert/ponytail'],
-    ctxmode: ['free', AI_EXTRA, GIT + 'mksglu/context-mode'],
-    graft: ['free', '무료로 써요', GIT + 'trailhq/Trail-Code'],
-    rtk: ['free', '무료로 써요. 유료판도 있어요', GIT + 'rtk-ai/rtk'],
-    usage: ['paid', 'Claude는 유료에서 보여요', HELP + '9797557'],
-    ctxcmd: ['paid', '유료인 Claude Code에 들어 있어요', 'https://code.claude.com/docs/en/commands.md'],
-    ccusage: ['free', '무료로 써요', GIT + 'ccusage/ccusage'],
-    appmem: ['free', 'Claude는 무료에서도 돼요', HELP + '11817273'],
-    mindmap: ['some', LIMIT, GOOGLE + 'gemininotebook/answer/16212283'],
-    obsidian: ['free', '무료로 써요. 동기화는 유료예요', 'https://obsidian.md/pricing'],
-    llmwiki: ['free', '방법은 무료, AI 요금은 따로예요', 'https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f'],
-    cmem: ['free', '무료로 써요. 클라우드 동기화는 유료예요', 'https://cmem.ai/pricing'],
-    graphify: ['free', AI_EXTRA, GIT + 'Graphify-Labs/graphify'],
-    pageindex: ['free', AI_EXTRA, GIT + 'VectifyAI/PageIndex'],
-    byterover: ['free', '기본은 무료, AI 요금은 따로예요', 'https://docs.byterover.dev/'],
-    mem0: ['some', '무료로 시작해요. 한 달에 쓸 양이 있어요', 'https://mem0.ai/pricing'],
-    graphiti: ['free', AI_EXTRA, GIT + 'getzep/graphiti'],
-    letta: ['some', '봇 세 개까지 무료, AI 요금은 따로예요', 'https://docs.letta.com/pricing'],
     // Workshops
     fslides: ['free', AI_EXTRA, GIT + 'zarazhangrui/frontend-slides'],
     gptimg: ['some', LIMIT, GPT],
@@ -129,7 +61,7 @@
     freefall: ['free', TOOL_FREE, GIT + 'walidboulanouar/freefall']
   };
   // The same product under another item id.
-  var SAME = { cc: 'code', cx: 'codex', codexsub: 'codex', claudechrome: 'chrome', gnote: 'notebook' };
+  var SAME = { claudechrome: 'chrome', gnote: 'notebook' };
 
   function of(id) {
     var row = ROWS[SAME[id] || id];

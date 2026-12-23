@@ -8,6 +8,7 @@
   function slide(o, id, kind, extra) {
     var s = { id: 's' + String(o.ch).padStart(2, '0') + '-' + id, chapter: o.ch, place: o.place, kind: kind, title: o.title || '', bag: o.bag === undefined ? 2 : o.bag };
     if (o.equipped !== undefined) s.equipped = o.equipped;
+    if (o.use !== undefined) s.use = o.use;
     s.beats = beats(o.say, o.note);
     for (var k in extra) s[k] = extra[k];
     return s;
@@ -67,6 +68,12 @@
         K.card('**' + o.term + '**', 510, 372, 900, { on: [2, 2], cls: 'finale center bare' + (o.place === 9 ? ' on-night' : '') }),
         K.card(o.def, 560, 510, 800, { on: [2, 2], cls: 'big center', tone: 'ai' })
       ].concat(o.extra || []) });
+    },
+    // A game window (window.js). o.win: one state per beat; data: what the window holds.
+    window: function (o, id, kind, data) {
+      var s = slide(o, id, kind, { data: data });
+      s.beats.forEach(function (b, i) { b.win = o.win[i]; });
+      return s;
     },
     // Workshops: a vague request, then three cards that make it clear. o.vague, o.asks, o.cards: [[text, tone] x 3]
     order: function (o) {

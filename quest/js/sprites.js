@@ -1226,6 +1226,24 @@
     put(g, 14, 9, ['VVvv', 'VWWv', 'VWWv', 'vv55', '.v5.']);
   });
 
+  // Castle: two stone towers, a keep, a gate and a gold flag, because the one who gives orders is me.
+  still('castle', function (g) {
+    rect(g, 15, 1, 1, 6, 'c'); put(g, 16, 1, ['GGgg.', 'GGgg1', 'Ggg1.']);
+    rect(g, 11, 9, 10, 9, 'm'); rect(g, 11, 9, 3, 9, 'M'); rect(g, 19, 9, 2, 9, '0');
+    [11, 14, 17, 20].forEach(function (x) { rect(g, x === 20 ? 19 : x, 7, 2, 2, x < 14 ? 'M' : x > 17 ? '0' : 'm'); });
+    rect(g, 9, 17, 14, 11, 'm'); rect(g, 9, 17, 14, 1, 'M');
+    [3, 22].forEach(function (x) {
+      rect(g, x, 13, 7, 15, 'm'); rect(g, x, 13, 2, 15, 'M'); rect(g, x + 5, 13, 2, 15, '0');
+      rect(g, x - 1, 11, 9, 2, 'm'); rect(g, x - 1, 11, 3, 2, 'M'); rect(g, x + 6, 11, 2, 2, '0');
+      [x - 1, x + 2, x + 5].forEach(function (c, i) { rect(g, c, 9, 2 + (i === 2 ? 1 : 0), 2, ['M', 'm', '0'][i]); });
+      put(g, x + 3, 16, ['G', 'g', 'g']);
+    });
+    put(g, 15, 11, ['GG', 'gg', 'gg']);
+    put(g, 13, 20, ['..88..', '.8Cc8.', '8CCcc8', '8CCcc8', '8CCcM8', '8CCcc8', '8CCcc8', '8CCcc8']);
+    [[11, 19], [21, 21], [10, 24], [21, 25], [12, 13], [17, 15]].forEach(function (p) { rect(g, p[0], p[1], 2, 1, '0'); });
+    rect(g, 2, 28, 28, 1, '0');
+  });
+
   // 공동 창고 상자: an open-ready chest.
   still('crate', function (g) {
     put(g, 3, 6, [
