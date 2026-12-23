@@ -54,7 +54,7 @@
       button.addEventListener('click', function () { toggle(); button.blur(); });
       root.document.querySelector('#map-strip .status').appendChild(button); paint();
       root.addEventListener('keydown', function (e) {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.ctrlKey || e.metaKey || e.altKey || root.document.querySelector('dialog[open]')) return;
         if (e.key === 'v' || e.key === 'V') return toggle();
         if (e.key === 'r' || e.key === 'R') { stop(); return replay(); }
         if (playing && e.isTrusted) stop();

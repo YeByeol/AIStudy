@@ -2,11 +2,16 @@
 
 /* ---------- status window ---------- */
 .status { display: flex; align-items: center; gap: 36px; }
-.where { display: flex; align-items: center; gap: 28px; }
-.home { padding: 4px 16px 7px; font-size: 30px; font-weight: 600; color: var(--c-paper); text-decoration: none; border: 3px solid var(--c-line); }
-.home:hover, .home:focus-visible { color: var(--ink); background: var(--c-gold); border-color: var(--c-gold); outline: none; }
+.gear-deck .status { gap: 24px; }   /* ten slots, the bag gauge and the longest step name share one row */
+.where { display: flex; align-items: center; gap: 22px; }
+.home, .toc-open { padding: 4px 16px 7px; font-size: 30px; font-weight: 600; color: var(--c-paper); text-decoration: none; border: 3px solid var(--c-line); }
+.toc-open { margin-left: -10px; font-family: inherit; line-height: inherit; background: none; cursor: pointer; }
+.home:hover, .home:focus-visible, .toc-open:hover, .toc-open:focus-visible { color: var(--ink); background: var(--c-gold); border-color: var(--c-gold); outline: none; }
 #map-strip .status ol { gap: 8px; }
 #map-strip .status li { position: relative; width: 68px; height: 68px; margin: 0; display: grid; place-items: center; background: none; border: 3px dashed #6A8294; }
+#map-strip .status li button { position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+#map-strip .status li[data-chapter]:hover { opacity: 1; border-style: solid; border-color: var(--c-gold); }
+#map-strip .status li button:focus-visible { outline: 4px solid var(--c-mana); outline-offset: 4px; }
 #map-strip .status li em { font-family: var(--font-pixel); font-style: normal; font-size: 33px; color: #A9BAC6; }
 #map-strip .status li svg { display: none; }
 #map-strip .status li[data-state="done"] { background: #fff; border: 3px solid #fff; }

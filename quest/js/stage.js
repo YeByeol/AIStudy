@@ -202,7 +202,11 @@
       return st;
     }
 
+    // An open dialog (the contents panel) owns the keyboard.
+    function dialogOpen() { return !!(doc.querySelector && doc.querySelector('dialog[open]')); }
+
     function onKey(e) {
+      if (dialogOpen()) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (isTypingTarget(e.target)) return;
       if (controlOwnsKey(e.target, e.key)) return;
