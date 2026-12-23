@@ -29,7 +29,7 @@
 
 .toc-scenes { overflow-y: auto; padding: calc(20 * var(--u)) calc(28 * var(--u)); background: var(--sheet); color: var(--ink); }
 .toc-scenes p { padding: 0 calc(16 * var(--u)) calc(10 * var(--u)); font-weight: 500; color: var(--ink-2); }
-.toc-scenes a { display: grid; grid-template-columns: calc(52 * var(--u)) 1fr auto; align-items: center; gap: calc(20 * var(--u)); min-height: calc(54 * var(--u)); padding: calc(4 * var(--u)) calc(16 * var(--u)); color: inherit; text-decoration: none; }
+.toc-scenes a { display: grid; grid-template-columns: calc(52 * var(--u)) 1fr auto; align-items: center; gap: calc(20 * var(--u)); min-height: calc(50 * var(--u)); padding: calc(4 * var(--u)) calc(16 * var(--u)); color: inherit; text-decoration: none; }
 .toc-scenes i { color: var(--ink-2); text-align: right; }
 .toc-scenes b { font-weight: 800; }
 .toc-scenes a:hover { background: var(--t-me); }

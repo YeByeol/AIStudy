@@ -40,7 +40,7 @@
     },
 
     /* Three rooms that follow the list in the window.
-       o.lit / o.empty / o.gone: beats per room, o.d: delays, o.chips: [[text, tone, beats], ...] per room */
+       o.lit / o.empty / o.gone: beats per room, o.d: delays, o.chips: [[text, tone, beats, delay], ...] per room */
     rooms: function (crew, o) {
       return '<div class="rooms">' + crew.map(function (c, i) {
         var d = (o.d || [0, 120, 240])[i], lit = [].concat(o.lit)[i] || o.lit, plate = [].concat(o.plate || o.lit)[i] || o.plate || o.lit;
@@ -48,7 +48,7 @@
           '<span class="desk">' + R.sprite('sheet', 4) + '</span><span class="crew" data-at="' + lit + '" data-busy="' + ((o.busy || [])[i] || o.busy || '') + '" style="--d:' + (d + 120) + 'ms">' + R.sprite(c.sprite, 6) + '</span></div>' +
           (o.empty ? '<p class="empty" data-at="' + ([].concat(o.empty)[i] || o.empty) + '" style="--d:' + d + 'ms">빈방</p>' : '') +
           '<p class="plate" data-at="' + plate + '" style="--d:' + (d + 160) + 'ms"><b>' + c.name + '</b>' + c.who + '</p>' +
-          ((o.chips || [])[i] || []).map(function (k) { return '<p class="r-chip tone-' + k[1] + '" data-at="' + k[2] + '" style="--d:' + i * 120 + 'ms">' + k[0] + '</p>'; }).join('') + '</div>';
+          ((o.chips || [])[i] || []).map(function (k) { return '<p class="r-chip tone-' + k[1] + '" data-at="' + k[2] + '" style="--d:' + (k[3] || i * 120) + 'ms">' + k[0] + '</p>'; }).join('') + '</div>';
       }).join('') + '</div>';
     },
     // Slots that fill up as the step goes on: [sprite, name, small line, beats when filled, tone]

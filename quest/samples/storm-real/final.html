@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>폭풍의 바다, 실사</title>
+<!-- Made for the deck: only shows the film the AI made, over the Blender film and the grey model it was made from. -->
+<link rel="stylesheet" href="stack.css">
+<style>@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }</style>
+</head>
+<body>
+<div class="film">
+  <video class="real" src="real.mp4" muted playsinline preload="auto"></video>
+  <video class="blend" src="blender.mp4" muted playsinline preload="auto"></video>
+  <video class="grey" src="grey.mp4" muted playsinline preload="auto"></video>
+  <i></i><i></i>
+  <button class="stop" type="button" aria-label="영상 재생하거나 멈추기"></button>
+  <p role="group" aria-label="보여 줄 화면"><button type="button">실사</button><button type="button">블렌더</button><button type="button">회색 모형</button></p>
+  <input type="range" min="0" max="100" value="0" aria-label="실사 밑에 있는 화면을 얼마나 보여 줄지">
+</div>
+<script src="stack.js"></script>
+<script src="../frame.js"></script>
+</body>
+</html>

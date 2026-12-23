@@ -44,7 +44,7 @@
           return '<li>' + (drawn ? scene(b[0]) : '<em>' + (i + 1) + '</em>') + '<b>' + b[1] + '</b></li>';
         }).join('') + '</ol>' + (drawn ? '<div class="voice">' + new Array(43).join('<i></i>') + '</div>' : '');
       }
-      function film(caption, live) { return '<div class="film">' + scene('go', live) + '<h4>강릉, 봄 바다</h4><p>' + caption + '</p><u><s></s></u></div>'; }
+      function film(caption, live) { return '<div class="reel">' + scene('go', live) + '<h4>강릉, 봄 바다</h4><p>' + caption + '</p><u><s></s></u></div>'; }
       return layer(0, board(false)) + layer(1, board(true)) + layer(2, film('4월 11일에 떠나요', true)) +
         layer(3, film('<del>4월 11일</del> <ins>4월 10일</ins>에 떠나요', false), 'fix') +
         layer(4, '<div class="wide">' + film('4월 10일에 떠나요', true) + '</div><div class="tall">' + film('4월 10일', true) + '</div>', 'out');

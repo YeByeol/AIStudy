@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회색 모형에서 영상으로</title>
+<!-- Made for the deck: only shows cuts 1 and 2 of the film before anything was fixed, with the grey model drawn from the AI's own 3D scene. -->
+<link rel="stylesheet" href="wipe.css">
+<style>@media (prefers-reduced-motion: reduce) { * { transition: none; } }</style>
+</head>
+<body>
+<div class="film" data-play="sweep">
+  <video class="done" src="first.mp4" muted playsinline preload="auto"></video>
+  <video class="grey" src="grey.mp4" muted playsinline preload="auto"></video>
+  <i></i>
+  <button type="button" aria-label="영상 재생하거나 멈추기"></button>
+  <input type="range" min="0" max="100" value="0" aria-label="회색 모형을 얼마나 보여 줄지">
+</div>
+<script src="wipe.js"></script>
+<script src="../frame.js"></script>
+</body>
+</html>

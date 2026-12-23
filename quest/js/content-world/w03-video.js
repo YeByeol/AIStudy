@@ -5,6 +5,7 @@
   var K = root.QuestKit || require('../kit.js');
   var P = root.QuestParts || require('../content-v3/parts.js');
   var SHOPS = root.QuestShops || require('../content-v3/shops.js');
+  var TRY = node ? { video: require('../tries/video.js'), action: require('../tries/action.js'), real: require('../tries/real.js') } : root.QuestTries;
   var it = SHOPS.item, lv = SHOPS.lv, EASY = '바로 써요', SETUP = '설치가 필요해요', DEV = '개발자용';
 
   var C = { ch: 3, place: 7, bag: 3 };
@@ -61,6 +62,9 @@
         K.card('**장면** 1 바다  2 모이는 친구  3 맛집', 470, 220, 960, { on: 3, tone: 'ai', cls: 'big' }),
         K.card('**그대로** “4월 10일 토요일, 강릉”', 470, 380, 960, { on: 4, tone: 'ok', cls: 'big' })
       ] }),
+    TRY.video,
+    TRY.action,
+    TRY.real,
     P.need(o({ title: '나에게 필요할까?', yes: ['행사나 제품을 짧게 알린다', '같은 틀의 영상을 자주 만든다', '글보다 화면이 빠르다'], no: ['휴대폰으로 찍으면 충분하다', '보여 줄 내용이 아직 없다', '실제 사람이 말해야 믿는다'],
       tips: ['15초, 세 장면으로 먼저 만들고 마음에 들면 늘려요', '그림을 많이 만들기 전에 대본부터 끝내요'],
       say: ['이럴 때 필요해요', '이러면 없어도 돼요', '고수의 공략'], note: ['모임 안내, 제품 소개, 발표 첫 화면을 예로 든다.', '축하 인사는 직접 찍은 영상이 더 좋다.', '대본을 고치는 일이 영상을 다시 만드는 일보다 훨씬 싸다.'] })),

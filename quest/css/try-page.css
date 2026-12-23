@@ -1,0 +1,49 @@
+/* The take-home page. Page frame, heading and print base come from glossary.css. */
+main { max-width: 860px; margin: 0 auto; padding: 0 24px 48px; }
+.g-head { max-width: 860px; }
+main h2 { margin: 40px 0 16px; font-size: 32px; font-weight: 800; }
+main p { margin: 8px 0; }
+main :is(a, button, summary, input):focus-visible { outline: 4px solid #1D6FA5; outline-offset: 3px; }
+
+.p-tabs { max-width: 860px; margin: 20px auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.p-tabs a { min-height: 48px; padding: 6px 14px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; }
+.p-tabs a span { font: 400 26px/1 var(--font-pixel); }
+.p-tabs a:hover { background: #DCE5E3; }
+.p-tabs a[aria-current] { background: var(--c-gold); }
+.p-tabs a:focus-visible { outline: 4px solid #1D6FA5; outline-offset: 3px; }
+main section[hidden] { display: none; }
+.p-file a { min-height: 48px; padding: 0 20px; display: inline-flex; align-items: center; background: var(--ink); color: #fff; font-weight: 800; text-decoration: none; }
+.p-file a:hover { background: var(--c-gold); color: var(--ink); }
+
+.p-live iframe { display: block; width: 100%; height: 720px; border: 3px solid var(--ink); background: #fff; }
+/* These three are wide screens: no empty bands above and below. */
+:is(#doc, #video, #game) .p-live iframe { height: auto; aspect-ratio: 16 / 9; }
+.p-live a { color: #1D5F8E; font-weight: 700; display: inline-block; padding: 10px 4px; }
+
+.p-steps { margin: 32px 0 0; padding: 0; list-style: none; }
+.p-steps > li { margin-top: 40px; }
+.p-steps h3 { margin: 0; display: flex; align-items: center; gap: 16px; font-size: 28px; font-weight: 800; }
+.p-steps h3 span { width: 52px; height: 52px; display: grid; place-items: center; font: 400 33px/1 var(--font-pixel); color: var(--ink); border: 3px solid var(--ink); background: linear-gradient(var(--c-gold), var(--c-gold)) 0 100% / 100% 0 no-repeat; transition: background-size 320ms cubic-bezier(.2, .8, .2, 1); }
+.p-steps .done h3 span { background-size: 100% 100%; }
+
+.p-say { position: relative; margin: 12px 0; background: #fff; border: 2px solid var(--ink); }
+.p-say pre { margin: 0; padding: 18px 20px 72px; font: inherit; font-size: 18px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.p-say button { position: absolute; right: 12px; bottom: 12px; min-width: 104px; min-height: 48px; font: inherit; font-weight: 800; color: var(--ink); background: var(--c-gold); border: 0; cursor: pointer; transition: transform 120ms ease-out; }
+.p-say button:hover { background: var(--ink); color: #fff; }
+.p-say button:active { transform: scale(.96); }
+.p-look { margin: 12px 0 0; padding: 0; list-style: none; }
+.p-look label { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; }
+.p-look input { flex: none; width: 24px; height: 24px; accent-color: #1D6FA5; }
+
+details { margin-top: 24px; border-top: 1px solid #A9B7BE; }
+summary { min-height: 56px; display: list-item; align-content: center; font-weight: 700; cursor: pointer; }
+.p-date { margin-top: 32px; color: var(--ink-2); font-size: 17px; }
+.p-status { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 720px) { .p-live iframe { height: 560px; } #video .p-live iframe { aspect-ratio: 2 / 3; } .p-tabs { grid-template-columns: 1fr 1fr; } .p-tabs a { padding: 6px 10px; gap: 8px; } }
+@media (prefers-reduced-motion: reduce) { main * { transition: none !important; } }
+@media print {
+  .p-say button, .p-live, .p-tabs, .p-file { display: none; }
+  .p-say { break-inside: avoid; }
+  .p-say pre { padding: 3mm; font-size: 9.5pt; }
+}

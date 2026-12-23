@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파도컵</title>
+<meta name="description" content="옆면이 파도처럼 굽이치는 머그컵">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 19q7-10 14 0t14 0' fill='none' stroke='%231552b0' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: "Jua"; src: url(jua.woff2) format("woff2"); }
+  @font-face { font-family: "Gowun Dodum"; src: url(gowundodum.woff2) format("woff2"); }
+  :root{
+    --sky:#d8f0f1;
+    --foam:#f6fcfb;
+    --sea:#1c6fc4;
+    --deep:#0d3a73;
+    --ink:#0a2748;
+    --sun:#ffd45c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--sky);
+    color:var(--ink);
+    font-family:"Gowun Dodum",system-ui,sans-serif;
+    word-break:keep-all;
+    overflow-x:hidden;
+  }
+  h1,.good,button{font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400}
+
+  /* 첫 화면 */
+  .hero{
+    min-height:100vh;
+    min-height:100svh;
+    max-width:1120px;
+    margin:0 auto;
+    padding:48px 32px 24px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:24px;
+  }
+  h1{font-size:clamp(4.5rem,12vw,9rem);line-height:1;color:var(--deep)}
+  .lead{font-size:clamp(1.6rem,3.2vw,2.4rem);margin-top:20px}
+  .desc{font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.7;margin-top:12px}
+
+  .stage{justify-self:center;width:min(100%,500px)}
+  .stage svg{display:block;width:100%;height:auto;overflow:visible}
+  .cup{animation:float 4.8s ease-in-out infinite;transform-origin:200px 220px}
+  .shadow{animation:shadow 4.8s ease-in-out infinite;transform-origin:200px 372px}
+  .steam path{animation:steam 3.6s ease-in-out infinite}
+  .steam path:nth-child(2){animation-delay:-1.2s}
+  .steam path:nth-child(3){animation-delay:-2.4s}
+  @keyframes float{
+    0%,100%{transform:translateY(8px) rotate(-3deg)}
+    50%{transform:translateY(-18px) rotate(3deg)}
+  }
+  @keyframes shadow{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(.82)}
+  }
+  @keyframes steam{
+    0%{opacity:0;transform:translateY(12px)}
+    50%{opacity:.9}
+    100%{opacity:0;transform:translateY(-18px)}
+  }
+
+  /* 바다 */
+  .wave{display:block;width:100%;height:clamp(48px,9vw,120px);margin-bottom:-1px}
+  .sea{
+    color:var(--foam);
+    background:linear-gradient(var(--sea),var(--deep) 75%);
+    padding:0 32px;
+  }
+  .goods{list-style:none;max-width:880px;margin:0 auto}
+  .good{
+    min-height:55vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    font-size:clamp(2.8rem,8vw,6rem);
+    line-height:1.15;
+  }
+  .good span{display:block}
+  .good svg{width:2.4em;height:.4em;margin-top:.2em;color:var(--sun)}
+  .good:nth-child(1){align-items:flex-start}
+  .good:nth-child(2){align-items:flex-end}
+  .good:nth-child(3){align-items:flex-start}
+  .js .good > *{opacity:0;transform:translateY(48px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.3,1.3)}
+  .js .good.in > *{opacity:1;transform:none}
+
+  .order{min-height:60vh;display:grid;place-items:center}
+  button{
+    font-size:clamp(1.8rem,3.5vw,2.4rem);
+    color:var(--ink);
+    background:var(--sun);
+    border:0;
+    border-radius:999px;
+    padding:22px 64px;
+    cursor:pointer;
+    transition:transform .15s ease;
+  }
+  button:hover{transform:translateY(-3px)}
+  button:active{transform:scale(.96)}
+  button:focus-visible{outline:4px solid var(--foam);outline-offset:6px}
+
+  .ripple{
+    position:fixed;
+    z-index:10;
+    width:120px;
+    height:120px;
+    margin:-60px 0 0 -60px;
+    border:4px solid var(--foam);
+    border-radius:50%;
+    pointer-events:none;
+    animation:ripple 1.6s cubic-bezier(.15,.6,.35,1) forwards;
+    opacity:0;
+  }
+  @keyframes ripple{
+    0%{transform:scale(.2);opacity:1}
+    100%{transform:scale(var(--size));opacity:0}
+  }
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;align-content:center;text-align:center;padding:32px 24px 8px;gap:8px}
+    .stage{width:min(92%,380px,52svh)}
+    .sea{padding:0 24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cup,.shadow,.steam path{animation:none}
+    .js .good > *{transform:none;transition:opacity .4s}
+    .ripple{animation:fade .8s forwards;transform:scale(1.4)}
+    @keyframes fade{from{opacity:1}to{opacity:0}}
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<main>
+  <header class="hero">
+    <div>
+      <h1>파도컵</h1>
+      <p class="lead">파도를 담은 컵</p>
+      <p class="desc">옆면이 파도처럼 굽이치는 머그컵</p>
+    </div>
+
+    <div class="stage">
+      <svg viewBox="0 0 400 400" role="img" aria-label="옆면이 파도처럼 굽이치는 머그컵">
+        <defs>
+          <path id="body" d="M100 120
+            C 122 143, 122 167, 100 190
+            C 78 213, 78 237, 100 260
+            C 122 283, 118 310, 118 318
+            C 130 352, 270 352, 282 318
+            C 282 310, 278 283, 300 260
+            C 322 237, 322 213, 300 190
+            C 278 167, 278 143, 300 120 Z"/>
+          <clipPath id="inside"><use href="#body"/></clipPath>
+        </defs>
+
+        <g class="shadow" fill="none" stroke="#1c6fc4" stroke-width="4" stroke-linecap="round">
+          <ellipse cx="200" cy="372" rx="92" ry="11" fill="#1c6fc4" fill-opacity=".25" stroke="none"/>
+          <path d="M52 372q18-9 36 0t36 0"/>
+          <path d="M276 372q18-9 36 0t36 0"/>
+        </g>
+
+        <g class="cup">
+          <g class="steam" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round">
+            <path d="M160 92c-16-18 16-28 0-50"/>
+            <path d="M202 86c-16-18 16-32 0-56"/>
+            <path d="M244 92c-16-18 16-28 0-50"/>
+          </g>
+
+          <!-- 손잡이 -->
+          <path d="M292 160C368 142 376 270 290 274" fill="none" stroke="#0d3a73" stroke-width="28" stroke-linecap="round"/>
+
+          <use href="#body" fill="#f6fcfb"/>
+          <g clip-path="url(#inside)">
+            <path d="M60 228q35-34 70 0t70 0 70 0 70 0V360H60Z" fill="#1c6fc4"/>
+            <path d="M60 272q35-30 70 0t70 0 70 0 70 0V360H60Z" fill="#0d3a73"/>
+            <path d="M126 134c14 22 12 38-4 56" fill="none" stroke="#d8f0f1" stroke-width="10" stroke-linecap="round"/>
+          </g>
+          <use href="#body" fill="none" stroke="#0d3a73" stroke-width="6" stroke-linejoin="round"/>
+
+          <!-- 입구 -->
+          <ellipse cx="200" cy="120" rx="100" ry="22" fill="#f6fcfb" stroke="#0d3a73" stroke-width="6"/>
+          <ellipse cx="200" cy="121" rx="84" ry="13" fill="#7a4a2c"/>
+          <path d="M150 121q14-7 28 0t28 0" fill="none" stroke="#c99a72" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 64C120 0 240 0 360 64S600 128 720 64 960 0 1080 64s240 64 360 0V120H0Z" fill="#1c6fc4"/>
+  </svg>
+
+  <div class="sea">
+    <ul class="goods">
+      <li class="good">
+        <span>가벼워요</span>
+        <svg viewBox="0 0 120 20" aria-hidden="true"><path d="M4 10q14-12 28 0t28 0 28 0 28 0" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+      </li>
+      <li class="good">
+        <span>오래 따뜻해요</span>
+        <svg viewBox="0 0 120 20" aria-hidden="true"><path d="M4 10q14-12 28 0t28 0 28 0 28 0" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+      </li>
+      <li class="good">
+        <span>안 새요</span>
+        <svg viewBox="0 0 120 20" aria-hidden="true"><path d="M4 10q14-12 28 0t28 0 28 0 28 0" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+      </li>
+    </ul>
+
+    <div class="order">
+      <button type="button">주문하기</button>
+    </div>
+  </div>
+</main>
+
+<script>
+  // 내리면 좋은 점이 하나씩 나타난다
+  const goods = document.querySelectorAll('.good');
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        seen.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -30% 0px' });
+    goods.forEach(g => seen.observe(g));
+  } else {
+    goods.forEach(g => g.classList.add('in'));
+  }
+
+  // 버튼을 누르면 물결이 퍼진다
+  const button = document.querySelector('button');
+  button.addEventListener('click', () => {
+    const box = button.getBoundingClientRect();
+    const size = Math.hypot(innerWidth, innerHeight) / 60;
+    for (let i = 0; i < 3; i++) {
+      const ring = document.createElement('div');
+      ring.className = 'ripple';
+      ring.style.left = box.left + box.width / 2 + 'px';
+      ring.style.top = box.top + box.height / 2 + 'px';
+      ring.style.setProperty('--size', size);
+      ring.style.animationDelay = i * 0.22 + 's';
+      ring.addEventListener('animationend', () => ring.remove());
+      document.body.append(ring);
+    }
+  });
+</script>
+<script src="../frame.js"></script>
+</body>
+</html>

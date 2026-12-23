@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블렌더에서 첫 번째 결과로</title>
+<!-- Made for the deck: only shows the film the AI made, over the Blender film it was made from. -->
+<link rel="stylesheet" href="stack.css">
+<style>@media (prefers-reduced-motion: reduce) { * { transition: none; } }</style>
+</head>
+<body>
+<div class="film" data-play="sweep">
+  <video class="real" src="first.mp4" muted playsinline preload="auto"></video>
+  <video class="blend" src="first-blender.mp4" muted playsinline preload="auto"></video>
+  <i></i>
+  <button class="stop" type="button" aria-label="영상 재생하거나 멈추기"></button>
+</div>
+<script src="stack.js"></script>
+<script src="../frame.js"></script>
+</body>
+</html>

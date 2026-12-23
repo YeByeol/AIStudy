@@ -20,10 +20,11 @@
   };
   function deckInfo() { return DECKS[root.QuestDeck || 'ai-quest']; }
 
-  // Part 2 packs a whole step into one long slide, so its film scenes are listed instead.
+  // Part 2 packs a whole step into one long film, so its scenes are listed. A film among other slides stays one row.
   function list(slides) {
     var names = deckInfo().names, steps = root.QuestSteps, out = [];
     function row(slide, beat, no, name) { return { slide: slide, beat: beat, no: no, name: name, hash: root.QuestEngine.formatHash({ slide: slide, beat: beat }) }; }
+    function alone(s, i) { return [slides[i - 1], slides[i + 1]].every(function (n) { return !n || n.chapter !== s.chapter; }); }
     slides.forEach(function (s, i) {
       var g = out[out.length - 1];
       if (!g || g.chapter !== s.chapter) {
@@ -31,7 +32,7 @@
         g = { chapter: s.chapter, step: step || null, name: step ? step.name : s.chapter ? '마무리' : '오프닝', scenes: [] };
         out.push(g);
       }
-      if (s.shots) s.beats.forEach(function (b, j) { g.scenes.push(row(i, j, j + 1, b.caption)); });
+      if (s.shots && alone(s, i)) s.beats.forEach(function (b, j) { g.scenes.push(row(i, j, j + 1, b.caption)); });
       else g.scenes.push(row(i, 0, i + 1, s.title || names[s.id]));
     });
     return out;

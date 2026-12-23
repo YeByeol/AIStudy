@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강릉 여행 영상</title>
+<!-- Made for the deck: only shows the two videos the AI made. Footage: Mixkit, Stock Video Free License. -->
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 2.4vw; background: #0b0d10; }
+  button { position: relative; padding: 0; border: 0; background: none; cursor: pointer; }
+  button:focus-visible { outline: 4px solid #f2c14e; outline-offset: 4px; }
+  video { display: block; }
+  .wide video { width: 66vw; }
+  .tall video { width: 25vw; }
+  .off::after { content: ""; position: absolute; left: 50%; top: 50%; border: solid transparent; border-width: 34px 0 34px 56px; border-left-color: #fff; transform: translate(-40%, -50%); filter: drop-shadow(0 2px 8px #000); }
+  @media (max-width: 640px) { body { flex-direction: column; } .wide video { width: 100vw; } .tall video { width: 60vw; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none; } }
+</style>
+</head>
+<body>
+<button type="button" class="wide off" aria-label="가로 영상 재생하거나 멈추기"><video src="trip.mp4" muted loop playsinline preload="auto"></video></button>
+<button type="button" class="tall off" aria-label="세로 영상 재생하거나 멈추기"><video src="trip-phone.mp4" muted loop playsinline preload="auto"></video></button>
+<script>
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('button').forEach(function (b) {
+    var v = b.firstChild;
+    v.addEventListener('play', function () { b.classList.remove('off'); });
+    v.addEventListener('pause', function () { b.classList.add('off'); });
+    b.addEventListener('click', function () { v.paused ? v.play() : v.pause(); });
+    if (calm) v.currentTime = 2.5; else v.play();
+  });
+</script>
+<script src="../frame.js"></script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f4a3a">
+<title>강릉 봄 소풍 신청</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f6f9f'/%3E%3Cpath d='M0 5h16M0 11h16M5 0v16M11 0v16' stroke='%23fff' stroke-opacity='.45' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Jua"; src: url(jua.woff2) format("woff2"); }
+
+  :root {
+    --pine: #0f4a3a;
+    --pine-deep: #093528;
+    --sand: #eee3c8;
+    --sea: #1f6f9f;
+    --sun: #ffd23f;
+    --ink: #14231e;
+    --ink-soft: #3f524b;
+    --white: #fff;
+    --error: #a3241b;
+    --sign: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --body: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body { background: var(--sand); color: var(--ink); font: 16px/1.5 var(--body); word-break: keep-all; overflow-wrap: anywhere; }
+  ::selection { background: var(--sun); color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+
+  header { background: var(--pine); color: var(--white); padding: calc(16px + env(safe-area-inset-top)) 16px 16px; }
+  .sign { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  header :focus-visible { outline-color: var(--sun); }
+  h1, h2 { font-family: var(--sign); font-weight: 400; line-height: 1.2; text-wrap: balance; }
+  h1 { font-size: 2rem; }
+  .date { color: #cfe6da; }
+  .left { flex: none; min-width: 92px; text-align: center; background: var(--sun); color: var(--ink); border-radius: 12px; padding: 8px 10px; font-family: var(--sign); line-height: 1.1; }
+  .left b { display: block; font-size: 2rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .left.full { background: var(--white); }
+  .left.full b { padding: 6px 0; }
+
+  main { max-width: 920px; margin: 0 auto; padding: 16px 12px calc(32px + env(safe-area-inset-bottom)); display: grid; gap: 24px; }
+
+  .mat {
+    list-style: none;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 4px solid var(--white);
+    background-color: var(--sea);
+    background-image:
+      repeating-linear-gradient(0deg, rgb(255 255 255 / .16) 0 18px, transparent 18px 36px),
+      repeating-linear-gradient(90deg, rgb(255 255 255 / .16) 0 18px, transparent 18px 36px);
+    box-shadow: 0 10px 22px -10px rgb(9 53 40 / .55);
+    scroll-margin: 12px;
+  }
+  .spot { min-width: 0; min-height: 78px; display: grid; }
+  .empty {
+    border: 2px dashed rgb(255 255 255 / .9); border-radius: 10px; background: rgb(9 53 40 / .5);
+    color: var(--white); font: 1rem var(--sign); cursor: pointer; min-height: 78px;
+  }
+  .empty:hover { background: rgb(9 53 40 / .7); }
+  .tag {
+    background: var(--white); border-radius: 10px; padding: 8px 8px 10px; text-align: center;
+    display: flex; flex-direction: column; justify-content: center; min-width: 0;
+    box-shadow: 0 4px 10px -4px rgb(9 53 40 / .5);
+  }
+  .tag strong { font: 400 1.3rem/1.25 var(--sign); }
+  .tag span { font-size: .875rem; line-height: 1.35; color: var(--ink-soft); }
+  .spot:nth-child(odd) .tag { rotate: -1.5deg; }
+  .spot:nth-child(even) .tag { rotate: 1.5deg; }
+  .spot.waiting .tag { visibility: hidden; }
+  .flyer { position: fixed; z-index: 10; pointer-events: none; margin: 0; }
+
+  .panel { background: var(--white); border-radius: 14px; padding: 20px 16px; scroll-margin: 12px; }
+  h2 { font-size: 1.4rem; margin-bottom: 12px; }
+  label { display: block; font-weight: 600; margin-bottom: 4px; }
+  .field { margin-bottom: 14px; }
+  input {
+    width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; color: var(--ink);
+    background: var(--white); border: 2px solid #8a9a93; border-radius: 10px; caret-color: var(--sea);
+  }
+  input::placeholder { color: #5c6b65; }
+  input[aria-invalid="true"] { border-color: var(--error); }
+  .hint { font-size: .875rem; color: var(--ink-soft); margin-top: 4px; }
+  .error { font-size: .875rem; color: var(--error); font-weight: 600; margin-top: 4px; }
+  .submit {
+    width: 100%; min-height: 54px; border: 0; border-radius: 12px; cursor: pointer;
+    background: var(--pine); color: var(--white); font: 1.25rem var(--sign);
+  }
+  .submit:hover { background: var(--pine-deep); }
+  .closed p { color: var(--ink-soft); }
+
+  .list { list-style: none; }
+  .list li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; padding: 10px 0; border-top: 1px solid #dbe3df; }
+  .list b { font-weight: 700; }
+  .note { font-size: .875rem; color: var(--ink-soft); margin-top: 12px; }
+  .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  @media (min-width: 720px) {
+    main { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; padding-top: 24px; }
+    .mat { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 18px; }
+    .spot, .empty { min-height: 110px; }
+  }
+</style>
+</head>
+<body>
+<script>if (parent !== window) { window.confirm = function () { return true; }; try { localStorage.removeItem('gangneung-picnic-2027'); } catch (e) {} }  // inside the deck: starts empty, and skips the question a browser will not show in a frame</script>
+<header>
+  <div class="sign">
+    <div>
+      <h1>강릉 봄 소풍</h1>
+      <p class="date">4월 10일 토요일, 여덟 자리</p>
+    </div>
+    <p class="left" id="left">남은 자리<b>8</b></p>
+  </div>
+</header>
+
+<main>
+  <ul class="mat" id="mat" aria-label="돗자리 여덟 자리"></ul>
+
+  <section class="panel" id="formPanel">
+    <h2>자리 신청</h2>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="name">이름</label>
+        <input id="name" name="name" maxlength="12" autocomplete="name" enterkeyhint="next" required aria-describedby="nameError">
+        <p class="error" id="nameError" hidden>이름을 적어 주세요.</p>
+      </div>
+      <div class="field">
+        <label for="contact">연락처</label>
+        <input id="contact" name="contact" type="tel" maxlength="20" autocomplete="tel" enterkeyhint="next" placeholder="010-0000-0000" required aria-describedby="contactHint contactError">
+        <p class="hint" id="contactHint">목록에는 보이지 않아요.</p>
+        <p class="error" id="contactError" hidden>연락처를 숫자 9자리 이상으로 적어 주세요.</p>
+      </div>
+      <div class="field">
+        <label for="item">가져올 것</label>
+        <input id="item" name="item" maxlength="30" autocomplete="off" enterkeyhint="send" placeholder="김밥, 돗자리, 과일" required aria-describedby="itemError">
+        <p class="error" id="itemError" hidden>가져올 것을 적어 주세요.</p>
+      </div>
+      <p class="error" id="saveError" role="alert" hidden>이 브라우저에 저장할 수 없어 신청하지 못했어요. 시크릿 모드를 끄고 다시 해 주세요.</p>
+      <button class="submit" type="submit">신청하고 앉기</button>
+    </form>
+  </section>
+
+  <section class="panel closed" id="closedPanel" tabindex="-1" hidden>
+    <h2>여덟 자리가 다 찼어요</h2>
+    <p>이번 소풍 신청은 마감했어요.</p>
+  </section>
+
+  <section class="panel">
+    <h2>누가 뭘 가져오나</h2>
+    <ul class="list" id="list"></ul>
+    <p id="none">아직 신청한 사람이 없어요. 첫 자리에 앉아 보세요.</p>
+    <p class="note">신청 내용은 이 브라우저 안에만 저장돼요.</p>
+  </section>
+</main>
+<p class="status" id="status" role="status"></p>
+
+<script>
+(() => {
+  const KEY = 'gangneung-picnic-2027';
+  const SEATS = 8;
+  const $ = id => document.getElementById(id);
+  const mat = $('mat'), form = $('form');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function load() {
+    try {
+      const data = JSON.parse(localStorage.getItem(KEY));
+      if (!Array.isArray(data)) return [];
+      return data.filter(p => p && typeof p.name === 'string' && typeof p.item === 'string').slice(0, SEATS);
+    } catch { return []; }
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  // 연락처는 저장만 하고 화면 어디에도 그리지 않는다.
+  function render(waiting = -1) {
+    const people = load();
+    mat.replaceChildren(...Array.from({ length: SEATS }, (_, i) => {
+      const li = el('li', 'spot' + (i === waiting ? ' waiting' : ''));
+      const person = people[i];
+      if (person) {
+        const tag = el('div', 'tag');
+        tag.append(el('strong', '', person.name), el('span', '', person.item));
+        li.append(tag);
+      } else {
+        const button = el('button', 'empty', '빈자리');
+        button.type = 'button';
+        button.setAttribute('aria-label', `${i + 1}번 빈자리, 신청하러 가기`);
+        button.addEventListener('click', () => $('name').focus());
+        li.append(button);
+      }
+      return li;
+    }));
+
+    $('list').replaceChildren(...people.map(p => {
+      const li = el('li');
+      li.append(el('b', '', p.name), el('span', '', p.item));
+      return li;
+    }));
+    $('none').hidden = people.length > 0;
+
+    const left = SEATS - people.length;
+    $('left').className = 'left' + (left ? '' : ' full');
+    $('left').replaceChildren(...(left ? ['남은 자리', el('b', '', left)] : [el('b', '', '마감')]));
+    $('formPanel').hidden = !left;
+    $('closedPanel').hidden = !!left;
+  }
+
+  function setError(input, bad) {
+    input.setAttribute('aria-invalid', bad);
+    $(input.id + 'Error').hidden = !bad;
+  }
+
+  function scrollToMat() {
+    const box = mat.getBoundingClientRect();
+    if (box.top >= 0 && box.bottom <= innerHeight) return Promise.resolve();
+    mat.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+    return new Promise(done => setTimeout(done, reduced.matches ? 0 : 500));
+  }
+
+  async function fly(index, from) {
+    await scrollToMat();
+    const spot = mat.children[index];
+    const tag = spot && spot.querySelector('.tag');
+    if (!tag) return;
+    if (!reduced.matches && tag.animate) {
+      const to = spot.getBoundingClientRect();
+      const flyer = tag.cloneNode(true);
+      flyer.classList.add('flyer');
+      flyer.setAttribute('aria-hidden', 'true');
+      Object.assign(flyer.style, { left: to.left + 'px', top: to.top + 'px', width: to.width + 'px', height: to.height + 'px', visibility: 'visible' });
+      document.body.append(flyer);
+      const dx = from.x - (to.left + to.width / 2);
+      const dy = Math.min(from.y, innerHeight - 40) - (to.top + to.height / 2);
+      try {
+        await flyer.animate([
+          { transform: `translate(${dx}px, ${dy}px) scale(.7) rotate(-14deg)` },
+          { transform: `translate(${dx * .4}px, ${dy * .4 - 70}px) scale(1.15) rotate(8deg)`, offset: .5 },
+          { transform: 'translate(0, 0) scale(1) rotate(0deg)' }
+        ], { duration: 850, easing: 'cubic-bezier(.3, .7, .2, 1)' }).finished;
+      } catch {}
+      flyer.remove();
+    }
+    const landed = mat.children[index];
+    landed.classList.remove('waiting');
+    if (!reduced.matches) landed.firstElementChild.animate?.([{ scale: '1.08' }, { scale: '1' }], { duration: 260, easing: 'ease-out' });
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const inputs = [form.elements.name, $('contact'), $('item')];
+    const [name, contact, item] = inputs.map(i => i.value.trim());
+    const bad = [!name, contact.replace(/\D/g, '').length < 9, !item];
+    inputs.forEach((input, i) => setError(input, bad[i]));
+    $('saveError').hidden = true;
+    const first = bad.indexOf(true);
+    if (first >= 0) { inputs[first].focus(); return; }
+
+    // 다른 탭에서 먼저 찼을 수 있으므로 저장 직전에 다시 읽는다.
+    const people = load();
+    if (people.length >= SEATS) { render(); $('closedPanel').focus(); return; }
+    people.push({ name, contact, item });
+    try { localStorage.setItem(KEY, JSON.stringify(people)); }
+    catch { $('saveError').hidden = false; return; }
+
+    const button = form.querySelector('.submit').getBoundingClientRect();
+    const index = people.length - 1;
+    document.activeElement.blur();
+    form.reset();
+    render(index);
+    $('status').textContent = `${name}님, ${index + 1}번 자리에 앉았어요.` + (people.length === SEATS ? ' 신청이 마감됐어요.' : '');
+    fly(index, { x: button.left + button.width / 2, y: button.top });
+  });
+
+  form.addEventListener('input', event => setError(event.target, false));
+  addEventListener('storage', event => { if (event.key === KEY || event.key === null) render(); });
+  render();
+})();
+</script>
+<script src="../frame.js"></script>
+</body>
+</html>

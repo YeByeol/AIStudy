@@ -93,29 +93,29 @@
 .sc .sand { left: 0; right: 0; bottom: 0; height: 24%; background: #F0D9A4; }
 .sc .table { left: 22%; right: 22%; bottom: 0; height: 26%; background: #A86E48; border-top: 10px solid #C98F66; z-index: 1; }
 .folk { position: absolute; left: 0; right: 0; bottom: 8%; display: flex; justify-content: center; gap: 10px; }
-.film { position: absolute; inset: 0; }
-.film h4 { position: absolute; left: 0; right: 0; top: 44px; margin: 0; text-align: center; font-size: 84px; font-weight: 900; letter-spacing: -0.04em; color: #17242F; }
-.film p { position: absolute; left: 0; right: 0; bottom: 46px; margin: 0 auto; width: max-content; padding: 4px 24px 10px; font-size: 42px; font-weight: 700; background: #17242F; color: #fff; }
-.film u { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: #17242F; } .film u s { display: block; width: 100%; height: 100%; background: var(--c-ember); transform-origin: 0 50%; transform: scaleX(.5); }
-.film .folk { bottom: 25%; } .film .folk svg { width: 130px; height: auto; }
-.film .live .sun { animation: sunup 6s ease-out infinite; }
-.film .live .sea-f { animation: tide 1.6s steps(4) infinite; }
-.film .live .folk { animation: walkin 6s steps(18) infinite; }
-.film:has(.live) h4 { animation: pop 6s cubic-bezier(.16, 1, .3, 1) infinite; }
-.film:has(.live) p { animation: cap 6s linear infinite; }
-.film:has(.live) u s { animation: play 6s linear infinite; }
+.reel { position: absolute; inset: 0; }
+.reel h4 { position: absolute; left: 0; right: 0; top: 44px; margin: 0; text-align: center; font-size: 84px; font-weight: 900; letter-spacing: -0.04em; color: #17242F; }
+.reel p { position: absolute; left: 0; right: 0; bottom: 46px; margin: 0 auto; width: max-content; padding: 4px 24px 10px; font-size: 42px; font-weight: 700; background: #17242F; color: #fff; }
+.reel u { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: #17242F; } .reel u s { display: block; width: 100%; height: 100%; background: var(--c-ember); transform-origin: 0 50%; transform: scaleX(.5); }
+.reel .folk { bottom: 25%; } .reel .folk svg { width: 130px; height: auto; }
+.reel .live .sun { animation: sunup 6s ease-out infinite; }
+.reel .live .sea-f { animation: tide 1.6s steps(4) infinite; }
+.reel .live .folk { animation: walkin 6s steps(18) infinite; }
+.reel:has(.live) h4 { animation: pop 6s cubic-bezier(.16, 1, .3, 1) infinite; }
+.reel:has(.live) p { animation: cap 6s linear infinite; }
+.reel:has(.live) u s { animation: play 6s linear infinite; }
 @keyframes sunup { from { transform: translateY(190px); } 30%, to { transform: none; } }
 @keyframes tide { to { transform: translateX(84px); } }
 @keyframes walkin { 0%, 14% { transform: translateX(-640px); } 44%, 100% { transform: none; } }
 @keyframes pop { 0%, 20% { transform: translateY(-170px); } 34%, 100% { transform: none; } }
 @keyframes cap { 0%, 46% { opacity: 0; } 50%, 100% { opacity: 1; } }
 @keyframes play { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.film del { color: #FFB3A3; } .film ins { padding: 0 8px; text-decoration: none; background: var(--c-herb); color: #17242F; }
+.reel del { color: #FFB3A3; } .reel ins { padding: 0 8px; text-decoration: none; background: var(--c-herb); color: #17242F; }
 .layer.out { background: #EEF2F3; }
 .wide, .tall { position: absolute; overflow: hidden; outline: 8px solid var(--ink); }
-.wide { left: 36px; top: 96px; width: 504px; height: 283px; } .wide .film { width: 840px; height: 472px; transform: scale(.6); transform-origin: 0 0; inset: auto; left: 0; top: 0; }
-.tall { left: 604px; top: 36px; width: 210px; height: 400px; } .tall .film { width: 420px; height: 800px; transform: scale(.5); transform-origin: 0 0; inset: auto; left: 0; top: 0; }
-.tall .film h4 { top: 90px; font-size: 100px; line-height: 1.1; padding: 0 20px; word-break: keep-all; } .tall .film p { bottom: 80px; font-size: 64px; }
+.wide { left: 36px; top: 96px; width: 504px; height: 283px; } .wide .reel { width: 840px; height: 472px; transform: scale(.6); transform-origin: 0 0; inset: auto; left: 0; top: 0; }
+.tall { left: 604px; top: 36px; width: 210px; height: 400px; } .tall .reel { width: 420px; height: 800px; transform: scale(.5); transform-origin: 0 0; inset: auto; left: 0; top: 0; }
+.tall .reel h4 { top: 90px; font-size: 100px; line-height: 1.1; padding: 0 20px; word-break: keep-all; } .tall .reel p { bottom: 80px; font-size: 64px; }
 
 /* ---------- movement dictionary ---------- */
 .motion { background: #DCE9EE; }

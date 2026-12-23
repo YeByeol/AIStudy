@@ -63,6 +63,6 @@
     });
   }
 
-  root.QuestAutoplay = { hold: hold };
+  root.QuestAutoplay = { hold: hold, stop: function () { if (playing) stop(); } };
   if (node) module.exports = root.QuestAutoplay;
 })(typeof window !== 'undefined' ? window : globalThis);

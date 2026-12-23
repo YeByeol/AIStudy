@@ -93,39 +93,10 @@
     root.scrollBy(0, b.getBoundingClientRect().top - y);
   }
 
-  // Clipboard needs https or a local page; the text box way covers the rest.
-  function copy(text) {
-    if (root.navigator.clipboard && root.isSecureContext) return root.navigator.clipboard.writeText(text).catch(function () { return oldCopy(text); });
-    return oldCopy(text);
-  }
-  function oldCopy(text) {
-    var back = doc.activeElement, box = doc.createElement('textarea'), ok = false;
-    box.value = text;
-    box.style.cssText = 'position:fixed;top:0;opacity:0';
-    doc.body.appendChild(box);
-    box.select();
-    try { ok = doc.execCommand('copy'); } catch (e) { /* reported below */ }
-    box.remove();
-    if (back && back.focus) back.focus({ preventScroll: true });
-    return ok ? Promise.resolve() : Promise.reject(new Error('copy'));
-  }
-  function onCopy(b) {
-    function show(short, long) {
-      b.textContent = short;
-      $('t-status').textContent = long;
-      clearTimeout(b.timer);
-      b.timer = setTimeout(function () { b.textContent = '복사'; $('t-status').textContent = ''; }, 2000);
-    }
-    copy(b.dataset.copy).then(function () { show('복사됨', '문장을 복사했어요.'); }, function () {
-      root.getSelection().selectAllChildren(b.previousElementSibling);
-      show('직접 복사', '자동으로 복사하지 못했어요. 문장을 선택해 두었으니 직접 복사해 주세요.');
-    });
-  }
-
   $('t-list').addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.copy) onCopy(b);
+    if (b.dataset.copy) root.QuestCopy(b, $('t-status'));
     else if (b.dataset.demo) see(b);
     else if (open) root.QuestDemos.mount(b.previousElementSibling, open.dataset.demo, 0);
   });

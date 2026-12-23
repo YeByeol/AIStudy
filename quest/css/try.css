@@ -1,0 +1,89 @@
+/* "진짜로 만들어 보기": a short film slide in part 3. The window and the moving words come from film.css and loud.css. */
+
+/* ---------- a request, as it was sent ---------- */
+.t-term { background: #10151A; }
+.cam .t-head { position: absolute; inset: 0 0 auto; height: 58px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; background: #1F252C; }
+.t-head b { font-size: 32px; font-weight: 800; }
+.t-head em { font-style: normal; font-weight: 500; color: #A4ABB3; }
+.t-term > .t-mine { position: absolute; padding: 16px 26px 18px; background: #262D35; }
+.cam .t-mine p { font-size: 32px; line-height: 1.36; white-space: normal; }
+.t-mine p + p { margin-top: 4px; }
+/* A long request stays inside the window. */
+.cam .t-mine:has(:nth-child(7)) p { font-size: 31px; line-height: 1.3; }
+.t-mine:has(:nth-child(7)) p + p { margin-top: 3px; }
+/* Ten lines need the whole window. */
+.cam .t-mine:has(:nth-child(10)) { left: 0 !important; right: 0; top: 58px !important; bottom: 0; width: auto !important; padding: 12px 30px 0; }
+.cam .t-mine:has(:nth-child(10)) p { font-size: 30px; line-height: 1.24; }
+.cam .t-mine:has(:nth-child(10)) p + p { margin-top: 7px; }
+/* A short request gets big words. */
+.cam .t-mine:not(:has(:nth-child(4))) { padding: 34px 38px; }
+.cam .t-mine:not(:has(:nth-child(4))) p { font-size: 42px; line-height: 1.5; }
+.film .t-mine p[data-at][data-on] { animation: typing 520ms steps(14) var(--d, 0ms) both; }
+.cam .t-done { position: absolute; left: 28px; bottom: 36px; padding: 14px 28px 18px; background: var(--t-ok); color: var(--ink); font-size: 40px; font-weight: 800; }
+.film .t-done[data-on] { animation: fx-tick 300ms var(--ease-quest) var(--d, 0ms) both; }
+
+/* ---------- what the two AIs told each other ---------- */
+.t-talk { position: absolute; left: 28px; right: 28px; top: 74px; margin: 0; }
+.t-talk div { min-height: 102px; margin-bottom: 8px; display: grid; grid-template-columns: 132px 1fr; }
+.t-talk dt, .t-talk dd { margin: 0; display: grid; align-content: center; font-size: 36px; line-height: 1.3; }
+/* Four rows leave room for the line under them. */
+.t-talk:has(div:nth-child(4)) div { min-height: 60px; margin-bottom: 6px; }
+.t-talk:has(div:nth-child(4)) :is(dt, dd) { font-size: 34px; line-height: 1.24; }
+.t-talk dt { justify-items: center; background: #3A4550; font-weight: 800; }
+.t-talk dd { padding: 8px 26px; background: #262D35; white-space: normal; }
+.t-talk .catch dt, .t-talk .catch dd { background: var(--c-ember); color: var(--ink); font-weight: 800; }
+.film .t-talk div[data-on] { animation: fx-tick 300ms var(--ease-quest) var(--d, 0ms) both; }
+
+/* ---------- the page it made ---------- */
+.t-web { overflow: hidden; background: #fff; }
+.t-web iframe { position: absolute; left: 0; top: 50px; border: 0; transform-origin: 0 0; background: #fff; pointer-events: none; }
+.t-web[data-on] iframe.touch { pointer-events: auto; }
+.t-bar { position: absolute; inset: 0 0 auto; height: 50px; padding: 0 20px; display: flex; align-items: center; gap: 12px; background: #DCE4E6; color: var(--ink); }
+.t-bar i { width: 18px; height: 18px; background: #8FA3B0; }
+.t-bar b { margin-left: 16px; font-size: 30px; font-weight: 700; }
+.t-floor { background: #C9D8DC; }
+.film .t-web[data-on], .film .t-floor[data-on] { transition: opacity 200ms linear var(--d, 0ms); }
+
+/* Words next to it: what is being tried there, and what came of it. */
+.cam .t-tag { padding: 10px 22px 14px; background: #fff; color: var(--ink); font-size: 34px; font-weight: 800; line-height: 1.35; white-space: normal; }
+.cam .t-tag.catch { background: var(--c-ember); }
+.cam .t-tag.ok { background: var(--t-ok); }
+.film .t-tag[data-on] { animation: fx-tick 300ms var(--ease-quest) var(--d, 0ms) both; }
+.cam .t-sheet { padding: 0; background: #fff; color: var(--ink); }
+.t-sheet table { width: 100%; border-collapse: collapse; font-size: 32px; }
+.t-sheet caption { padding: 8px 18px 12px; background: #1E6B45; color: #fff; font-size: 32px; font-weight: 800; text-align: left; }
+.t-sheet td { padding: 13px 18px; border-bottom: 2px solid #C9D8DC; }
+.t-sheet td + td { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.film .t-sheet tr[data-on] { animation: t-same 420ms steps(4) var(--d, 0ms) both; }
+@keyframes t-same { from { background: #fff; } to { background: #CDEBD6; } }
+
+/* ---------- the file, from one AI to the other ---------- */
+.t-pass { position: absolute; left: 440px; top: 768px; display: grid; justify-items: center; gap: 4px; }
+.t-pass b { padding: 2px 14px 6px; background: #fff; color: var(--ink); font-size: 32px; font-weight: 800; }
+.film .t-pass[data-on] { transform: translateX(250px); animation: t-pass 900ms steps(14) 1500ms both; }
+@keyframes t-pass { 0% { opacity: 0; transform: none; } 15% { opacity: 1; transform: none; } 55% { transform: translate(125px, -46px); } 100% { opacity: 1; transform: translateX(250px); } }
+
+/* ---------- three requests along the bottom; each one is a way back to its scene ---------- */
+.t-rail { position: absolute; left: 56px; top: 764px; width: 1180px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.t-rail:not([data-on]) { visibility: hidden; }
+.t-rail button, .t-rail u { width: 100%; height: 132px; padding: 0; display: flex; align-items: center; justify-content: center; gap: 20px; border: 0; font: inherit; font-size: 48px; font-weight: 800; text-decoration: none; }
+.t-rail button { position: relative; background: #DCE5E3; color: var(--ink-2); cursor: pointer; }
+.t-rail button:hover { box-shadow: 0 0 0 5px var(--ink); }
+.t-rail button:focus-visible { outline: 6px solid #1D6FA5; outline-offset: 5px; }
+.t-rail button:active { transform: translateY(4px); }
+.t-rail span { font: 400 44px/1 var(--font-pixel); }
+.t-rail u { position: absolute; inset: 0; background: var(--c-gold); color: var(--ink); clip-path: inset(0 100% 0 0); transition: clip-path 320ms var(--ease-quest); }
+.film .t-rail u[data-on] { clip-path: inset(0); }
+
+.t-clock p { position: absolute; right: 56px; top: 748px; width: 560px; text-align: right; color: var(--ink); }
+.t-clock em { display: block; font-style: normal; font-size: 34px; font-weight: 600; }
+.t-clock b { font-size: 88px; font-weight: 900; letter-spacing: -.03em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+[data-mode="loud"] .t-clock p { color: var(--c-paper); }
+
+/* The take-home address on the last beat. */
+.t-end { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; }
+.t-end:not([data-on]) { visibility: hidden; }
+.t-end a { display: inline-block; padding: 18px 48px 24px; background: var(--ink); color: #fff; font-size: 40px; font-weight: 800; text-decoration: none; }
+.t-end a:hover { background: var(--c-gold); color: var(--ink); }
+.t-end a:focus-visible { outline: 6px solid #1D6FA5; outline-offset: 5px; }
+[data-scene="try"][data-mode="light"] .words { grid-template-columns: repeat(3, 1fr); }

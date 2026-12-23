@@ -5,6 +5,7 @@
   var K = root.QuestKit || require('../kit.js');
   var P = root.QuestParts || require('../content-v3/parts.js');
   var SHOPS = root.QuestShops || require('../content-v3/shops.js');
+  var TRY = node ? { page: require('../tries/page.js') } : root.QuestTries;
   var it = SHOPS.item, lv = SHOPS.lv, EASY = '바로 써요', SETUP = '설치가 필요해요', DEV = '개발자용';
 
   var C = { ch: 4, place: 5, bag: 3 };
@@ -64,6 +65,7 @@
         K.card('**움직임** 제목은 올라오고, 컵은 떠 있게', 470, 220, 980, { on: 3, tone: 'ai', cls: 'big' }),
         K.card('**하지 말 것** 없는 후기와 숫자 넣기', 470, 380, 980, { on: 4, tone: 'bad', cls: 'big' })
       ] }),
+    TRY.page,
     P.need(o({ title: '나에게 필요할까?', yes: ['제품이나 행사를 알릴 주소가 필요하다', '사진과 보여 줄 말이 있다', '받고 싶은 행동이 하나다'], no: ['단톡방 글 하나면 충분하다', '결제와 회원 가입까지 필요하다', '소개할 내용이 자주 바뀐다'],
       tips: ['움직임 없이 먼저 완성하고, 마지막에 한 곳만 살려요', '다시 만들기보다 “첫 화면 제목만”처럼 한 곳씩 고쳐요'],
       say: ['이럴 때 필요해요', '이러면 없어도 돼요', '고수의 공략'], note: ['행사 안내, 새 제품, 작품 모음이 좋은 예다.', '결제나 가입은 웹과 앱 공방에서 다룬다.', '한 곳씩 고치면 잘된 부분이 망가지지 않는다.'] })),

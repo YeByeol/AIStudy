@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여행 영상, 확인하는 중</title>
+<!-- Made for the deck: plays the video and rests where the checking AI really paused it. -->
+<style>
+  body { margin: 0; height: 100vh; background: #0b0d10; overflow: hidden; }
+  video { display: block; width: 100%; height: 100%; object-fit: contain; }
+  p { position: fixed; right: 24px; top: 20px; margin: 0; padding: 8px 20px 12px; background: #fff; color: #10151a; font: 800 32px/1.3 "Malgun Gothic", sans-serif; opacity: 0; }
+  p.on { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) { p { transition: opacity 160ms linear; } }
+</style>
+</head>
+<body>
+<video src="trip.mp4" muted playsinline preload="auto"></video>
+<p role="status"></p>
+<script>
+  var v = document.querySelector('video'), p = document.querySelector('p'), stops = [2.5, 6.5, 10, 14], i = 0;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) v.currentTime = stops[0];
+  else {
+    v.addEventListener('timeupdate', function () {
+      if (i >= stops.length || v.currentTime < stops[i] || v.paused) return;
+      v.pause(); p.textContent = stops[i] + '초에서 멈춤'; p.className = 'on'; i++;
+      setTimeout(function () { p.className = ''; v.currentTime = Math.max(v.currentTime, i < stops.length ? stops[i] - 1.7 : 14); if (i < stops.length) v.play(); }, 1300);
+    });
+    v.currentTime = .6; setTimeout(function () { v.play(); }, 2400);
+  }
+</script>
+<script src="../frame.js"></script>
+</body>
+</html>
