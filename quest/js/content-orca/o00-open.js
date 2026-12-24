@@ -16,7 +16,7 @@
       [['하나씩 시키던 일을', 'lead'], ['여럿에게', 'key'], ['**한 번에**', 'key']]),
     F.light('모두 여덟 걸음이에요.', '숫자 키 1부터 8까지가 단계 번호다. 네 번째가 가장 중요하다.', [['여덟 걸음이면 돼요', 'lead']], { hold: 4800 })
   ];
-  var slides = [F.slide(0, 'open', '2부. 오르카 본부', shots, back)];
+  var slides = [F.slide(0, 'open', '2부. 오르카 본부', shots, back, '', { bag: 1 })];
   P.register(0, slides);
   if (node) module.exports = slides;
 })(typeof window !== 'undefined' ? window : globalThis);

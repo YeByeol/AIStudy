@@ -1,10 +1,11 @@
-/* Part 1 game screen around every scene: two glass orbs beside the dialogue line and the quest in the top bar.
+/* The game screen of parts 1 and 2 around every scene: two glass orbs beside the dialogue line and the quest in the top bar.
    The orbs are pictures, not measurements, so they never show a number.
    slide.bag (status.js) fills the blue orb = context in use. slide.use fills the gold orb = usage limit still left, 0..10. */
 (function (root) {
   'use strict';
   var node = typeof module !== 'undefined' && module.exports && typeof require === 'function';
   var STEPS = root.QuestSteps || (node && require('./steps-v3.js'));
+  var TRIP = STEPS.trip || ['강릉 여행 준비', '강릉 여행 준비 끝!'];
   var N = 26, R = 13, LEFT = 8;   // glass on a 26 x 26 pixel grid; LEFT = usage level when a slide says nothing
 
   // Rows of a pixel circle: "x y w" runs of the given radius.
@@ -33,9 +34,9 @@
     return Array.isArray(u) ? u[Math.min(beat, u.length - 1)] : u;
   }
   function goal(slide, beat) {
-    if (slide.chapter > STEPS.length) return { text: '강릉 여행 준비 끝!', done: true };
+    if (slide.chapter > STEPS.length) return { text: TRIP[1], done: true };
     var s = STEPS[slide.chapter - 1];
-    return s ? { text: s.quest, done: slide.equipped !== undefined && beat >= slide.equipped } : { text: '강릉 여행 준비', done: false };
+    return s ? { text: s.quest, done: slide.equipped !== undefined && beat >= slide.equipped } : { text: TRIP[0], done: false };
   }
 
   // level 0..10 -> how far the liquid has sunk, in glass pixels.
@@ -45,15 +46,16 @@
     el.querySelector('.liquid').style.transform = 'translateY(' + Math.round((10 - level) * 2.2 + 1) + 'px)';
     el.toggleAttribute('data-warn', warn);
   }
+  function setUse(level) { pour('use', level, level <= 2); }
   function setContext(level) { pour('ctx', level, level >= root.QuestStatus.HEAVY); }
   function update(slide, beat) {
     var use = useAt(slide, beat), g = goal(slide, beat), el = root.document.querySelector('#map-strip .goal');
     setContext(root.QuestStatus.bagAt(slide, beat));
-    pour('use', use, use <= 2);
+    setUse(use);
     if (el) { el.querySelector('b').textContent = g.text; el.toggleAttribute('data-done', g.done); }
   }
 
-  root.QuestHud = { bar: bar, update: update, html: html, useAt: useAt, goal: goal, setContext: setContext, LEFT: LEFT };
+  root.QuestHud = { bar: bar, update: update, html: html, useAt: useAt, goal: goal, setContext: setContext, setUse: setUse, LEFT: LEFT };
   if (root.document && root.document.getElementById) {
     var stage = root.document.getElementById('stage'), box = root.document.createElement('div');
     box.id = 'hud'; box.setAttribute('aria-hidden', 'true'); box.innerHTML = html();

@@ -26,7 +26,6 @@
 [data-mode="loud"] .words .w-lead { font-size: 62px; color: var(--c-paper-dim); }
 [data-mode="loud"] .words .w-key { font-size: 226px; }
 [data-mode="loud"] .words .w-key.under { margin-top: 290px; }
-[data-mode="loud"][data-low] .words { top: 116px; }
 [data-mode="loud"][data-bare] .words { top: 0; height: 930px; }
 [data-mode="light"][data-bare] .words { height: 930px; }
 [data-bare] .aside { top: 330px; }
@@ -57,7 +56,7 @@
 
 /* ---------- the loud card over an ordinary slide (parts 1 and 3) ----------
    It covers the scene, not the line below it. A definition stays for its beat; a punch leaves by itself. */
-.loudbox { position: absolute; inset: 0 0 auto; height: 752px; overflow: hidden; visibility: hidden; pointer-events: none; }
+.loudbox { z-index: 6; position: absolute; inset: 0 0 auto; height: 752px; overflow: hidden; visibility: hidden; pointer-events: none; }
 .loudbox .in { position: absolute; inset: 0; }
 .loudbox[data-state] { visibility: visible; }
 .loudbox[data-state="in"] .in { animation: loud-in 240ms var(--ease-quest) both; }

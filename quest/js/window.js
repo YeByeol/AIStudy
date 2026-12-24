@@ -1,6 +1,6 @@
-/* The game windows of part 1.
+/* The game windows of part 1. Part 2 uses the tools window too, and base.js builds on the same frame.
    tools: one window per kind of tool (bag, skill, gear, agent, harness, orch), filled from tools-data.js.
-     data: { win, jobs: [[text, [ids]]], hint }
+     data: { win, jobs: [[text, [ids]]], hint, mate, jobsTitle, roomy: nine tools at most, shown with their sentence }
      beats[n].win: { tab, all, at: id under the pointer, on: [equipped ids], cmp: [ids side by side] }
      The pointer shows the description above it; once the tool is on, the description leaves.
    pack: the bag as a grid. data: { cols, rows, things: [{ id, w, h, text, pic, tone, big }] }, beats[n].win: { in: { id: [col, row] }, say, tone }
@@ -44,14 +44,15 @@
   }
   // Every connection brought along takes room in the bag, so the blue orb follows what the presenter equips.
   function load(bag, extra) { return Math.max(0, Math.min(10, bag + extra * .8)); }
-  function done(job, on) { return job[1].every(function (id) { return on.indexOf(id) >= 0; }); }
+  // A job needs every entry of its list. An entry that is a list itself is met by any one of its tools.
+  function done(job, on) { return job[1].every(function (id) { return [].concat(id).some(function (x) { return on.indexOf(x) >= 0; }); }); }
 
   // ---------- pieces ----------
   function card(item, color, mark) {
     return '<button type="button" data-id="' + item.id + '" data-mark="' + mark + '">' + tile(item, color, 88) + '<b>' + esc(brief(item.name)) + '</b>' + fee(item) + '<p>' + esc(item.one) + '</p></button>';
   }
-  function cell(item, color, mark) {
-    return '<button type="button" data-id="' + item.id + '" data-mark="' + mark + '">' + tile(item, color, 60) + '<span><b>' + esc(brief(item.name)) + '</b>' + fee(item) + '</span></button>';
+  function cell(item, color, mark, roomy) {
+    return '<button type="button" data-id="' + item.id + '" data-mark="' + mark + '">' + tile(item, color, roomy ? 80 : 60) + '<span><b>' + esc(brief(item.name)) + '</b>' + fee(item) + (roomy ? '<small>' + esc(item.one) + '</small>' : '') + '</span></button>';
   }
   function tip(item) {
     return '<div class="marks"><h4>' + esc(item.name) + '</h4>' + fee(item) + (item.kind ? '<span>' + esc(item.kind) + '</span>' : '') + (item.own ? '<span class="own">공식</span>' : '') + (item.up ? '<span class="up">요즘 뜨는</span>' : '') + (item.star ? '<span>GitHub 별 ' + esc(item.star) + '</span>' : '') + '</div>' +
@@ -74,8 +75,8 @@
     var d = s.data, t = TOOLS[d.win];
     return frame('tools', d.win, t.name, t.term, '<button type="button" class="more" data-all></button>' +
       '<div class="tabs2" role="group" aria-label="분야">' + t.tabs.map(function (x, i) { return '<button type="button" data-tab="' + i + '">' + esc(x.name) + '</button>'; }).join('') + '</div>' +
-      '<div class="desk">' + (compares(d.win) ? '' : '<div class="mate2">' + R.sprite('scribe', 10) + '</div><div class="belt"><h3>장착한 것</h3><ol>' + new Array(SLOTS + 1).join('<li></li>') + '</ol><p></p></div>' +
-        '<div class="jobs"><h3>여행 준비</h3><ol>' + d.jobs.map(function (j) { return '<li><span>' + esc(j[0]) + '</span><em></em></li>'; }).join('') + '</ol></div>') + '</div>' +
+      '<div class="desk">' + (compares(d.win) ? '' : '<div class="mate2">' + R.sprite(d.mate || 'scribe', 10) + '</div><div class="belt"><h3>장착한 것</h3><ol>' + new Array(SLOTS + 1).join('<li></li>') + '</ol><p></p></div>' +
+        '<div class="jobs"><h3>' + (d.jobsTitle || '여행 준비') + '</h3><ol>' + d.jobs.map(function (j) { return '<li><span>' + esc(j[0]) + '</span><em></em></li>'; }).join('') + '</ol></div>') + '</div>' +
       '<div class="shelf"></div><div class="wall"></div><div class="tip" role="status"></div><div class="pointer" aria-hidden="true">' + G.svg('hand', 84) + '</div>') + R.dialog(s);
   }
 
@@ -95,12 +96,14 @@
   }
 
   // A tool in the middle of the wall leaves less room on either side, so the description gets narrower there.
-  function settle(tipEl, b) {
+  // cards: the target is one card, so the description must fit beside it. Large targets are handled in panel.js.
+  function settle(tipEl, b, cards) {
     tipEl.style.width = '';
     var p = spot(b, tipEl.offsetWidth, tipEl.offsetHeight);
     if (p.x >= 0 && p.x + tipEl.offsetWidth <= W) return p;
-    tipEl.style.width = NARROW + 'px';
-    return spot(b, NARROW, tipEl.offsetHeight);
+    var w = cards ? Math.min(NARROW, Math.max(b.x, W - b.x - b.w) - 32) : NARROW;
+    tipEl.style.width = w + 'px';
+    return spot(b, w, tipEl.offsetHeight);
   }
 
   function paint(box, slide, st, prev, move) {
@@ -109,7 +112,8 @@
     if (box.dataset.tab !== String(st.tab)) {
       box.dataset.tab = st.tab;
       box.querySelector('.shelf').innerHTML = t.items.slice(0, 3).map(function (i) { return card(i, t.color, mark); }).join('');
-      box.querySelector('.wall').innerHTML = t.items.map(function (i) { return cell(i, t.color, mark); }).join('');
+      box.querySelector('.wall').toggleAttribute('data-roomy', !!d.roomy);
+      box.querySelector('.wall').innerHTML = t.items.map(function (i) { return cell(i, t.color, mark, d.roomy); }).join('');
     }
     box.toggleAttribute('data-all', !!st.all);
     each('[data-tab]', function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.tab) === st.tab)); });
@@ -138,7 +142,7 @@
     var at = st.at && box.querySelector((st.all ? '.wall' : '.shelf') + ' [data-id="' + st.at + '"]');
     var show = !!at && (box.hasAttribute('data-mouse') || mine.indexOf(st.at) < 0);
     if (at) tipEl.innerHTML = tip(find(d.win, st.at).item);
-    var b = at && place(at, box), p = show && settle(tipEl, b);
+    var b = at && place(at, box), p = show && settle(tipEl, b, true);
     var fresh = move && !cmp && prev ? st.on.filter(function (id) { return prev.on.indexOf(id) < 0; }) : [];
     var from = fresh.length === 1 && fresh[0] === st.at && !st.all && b, slot = from && place(box.querySelectorAll('.belt li')[st.on.indexOf(fresh[0])], box);
     if (p) tipEl.style.transform = 'translate(' + Math.round(p.x) + 'px,' + Math.round(p.y) + 'px)';
@@ -163,11 +167,13 @@
 
   function toolsBeat(el, slide, beat, prev) {
     var box = el.querySelector('.win'), st = norm(slide.beats[beat].win), was = prev === undefined ? null : norm(slide.beats[prev].win);
-    var script = st.on.length;
+    // In part 3 a window holds apps and skills too, and only connections (MCP) stay in the bag.
+    function links(on) { return !slide.data.heavy ? on.length : on.filter(function (id) { return /MCP/.test(find(slide.data.win, id).item.kind); }).length; }
+    var script = links(st.on);
     function go(next) {
       var old = st; st = next;
       paint(box, slide, st, old, true);
-      if (slide.data.win === 'gear') root.QuestHud.setContext(load(root.QuestStatus.bagAt(slide, beat), st.on.length - script));
+      if (slide.data.win === 'gear' || slide.data.heavy) root.QuestHud.setContext(load(root.QuestStatus.bagAt(slide, beat), links(st.on) - script));
     }
     box.removeAttribute('data-mouse');
     paint(box, slide, st, was, was && beat === prev + 1);
@@ -248,7 +254,7 @@
     };
   }
 
-  var api = { act: act, find: find, compares: compares, spot: spot, settle: settle, load: load, done: done, versus: versus, tip: tip, SLOTS: SLOTS, FEE: FEE, W: W, TOP: TOP, BOTTOM: BOTTOM };
+  var api = { frame: frame, place: place, backToStage: backToStage, act: act, find: find, compares: compares, spot: spot, settle: settle, load: load, done: done, versus: versus, tip: tip, SLOTS: SLOTS, FEE: FEE, W: W, TOP: TOP, BOTTOM: BOTTOM };
   root.QuestWindow = api;
   R.addKind('tools', toolsHtml, toolsBeat);
   R.addKind('pack', packHtml, packBeat);

@@ -142,7 +142,7 @@
         else stripItems[i].removeAttribute('data-state');
       }
       var step = root.QuestSteps && root.QuestSteps[st.chapter - 1];
-      var name = step ? step.name : CHAPTER_NAMES[st.chapter] || '';
+      var name = step ? step.name : st.chapter ? '마무리' : '오프닝';
       var label = step ? '<span class="no">' + st.chapter + '</span>' + escapeHtml(name) + '<span class="tm">' + escapeHtml(step.term) + '</span>' : escapeHtml(name);
       if (mapLabel.innerHTML !== label) mapLabel.innerHTML = label;
       if (status) status.update(slide, st.beat);
@@ -195,7 +195,7 @@
         case 'chapter': return deck.goToChapter(cmd.chapter);
         case 'home': root.location.href = 'start.html'; return st;
         case 'grid': {
-          var m = findSlide(function (s) { return s.kind === 'map' || s.id === 's11-map'; });
+          var m = findSlide(function (s) { return s.kind === 'map' || s.id === 's10-map'; });
           return m >= 0 ? deck.goTo(m, 0) : deck.goToChapter(0);
         }
       }

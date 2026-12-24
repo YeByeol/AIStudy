@@ -61,7 +61,8 @@
       talk('5', c.talkTitle, d.talk, s[1].got) + ask('6', 'Claude Code', s[2].text, s[2].got) +
       (c.final.length > 1 ? A.el('7', 't-floor', [0, 0, 1174, 640], '') : '') +
       c.final.map(function (v) { return web(Object.assign({ at: '7', src: d.files.final }, v)); }).join('');
-    return F.slide(ch, c.id || 'try', c.title || '진짜로 만들어 보기', c.shots.map(function (x, i) { return F[kinds[i]](x[0], x[1], x[2], x[3]); }), back, app);
+    return F.slide(ch, c.id || 'try', c.title || '진짜로 만들어 보기', c.shots.map(function (x, i) { return F[kinds[i]](x[0], x[1], x[2], x[3]); }), back, app,
+      { bag: [1, 3, 3, 5, 6, 2, 2, 1], use: [8, 8, 7, 5, 4, 4, 4, 4], equipped: c.id ? 0 : 6 });   // a second sample comes after the quest is done
   }
 
   var timer = 0, tick = 0, plays = 0, held = [];

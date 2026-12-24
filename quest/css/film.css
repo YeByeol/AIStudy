@@ -1,6 +1,5 @@
 /* Part 2. Moving type over a working window. The words themselves are in loud.css.
    Loud beats: night field, centred, heavy. Quiet beats: day field, one word beside the app. */
-.film-deck #map-strip .bag { display: none; }
 
 .film { position: absolute; inset: 0; height: 992px; overflow: hidden; background: var(--sheet); }
 .film [data-at] { opacity: 0; transition: opacity 140ms linear; }
@@ -19,8 +18,6 @@
 .crowd { position: absolute; left: 0; right: 0; bottom: 30px; display: flex; justify-content: center; gap: 130px; }
 .crowd span { display: block; transition: transform 420ms var(--ease-quest); }
 .crowd[data-on] span { animation: fx-tick 300ms var(--ease-quest) var(--d) both; }
-[data-scene="crew"][data-beat="2"] .crowd span:first-child { transform: translateX(150px); }
-[data-scene="crew"][data-beat="2"] .crowd span:last-child { transform: translateX(-150px); }
 .clash b { position: absolute; left: 510px; top: 150px; width: 900px; text-align: center; font-size: 230px; line-height: 1.1; font-weight: 900; letter-spacing: -.04em; color: var(--c-mana); transform-origin: 50% 50%; }
 .clash b[data-n="1"] { color: var(--t-ai); }
 .clash b[data-n="2"] { color: #3E8FBD; }

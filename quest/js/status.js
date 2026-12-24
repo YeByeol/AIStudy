@@ -5,7 +5,7 @@
   'use strict';
   var node = typeof module !== 'undefined' && module.exports && typeof require === 'function';
   var STEPS = root.QuestSteps || (node && require('./steps-v3.js'));
-  var CELLS = 10, HEAVY = 8;
+  var CELLS = 10, HEAVY = 8, made = {};   // made: workshops of part 3 whose sample was shown
 
   function gauge() { return '<span class="cells">' + new Array(CELLS + 1).join('<i></i>') + '</span>'; }
 
@@ -31,10 +31,13 @@
   }
 
   function update(slide, beat) {
-    if (slide.kind !== 'shop') setBag(bagAt(slide, beat));   // the shop drives the bag itself
-    if (root.QuestHud) root.QuestHud.update(slide, beat);    // part 1 only: orbs and quest
+    setBag(bagAt(slide, beat));
+    if (root.QuestHud) root.QuestHud.update(slide, beat);    // parts 1 and 2: orbs and quest
     var slot = root.document.querySelector('#map-strip li[data-chapter="' + slide.chapter + '"]');
-    if (slot && slide.equipped !== undefined && beat >= slide.equipped) slot.setAttribute('data-state', 'done');
+    if (slot && slide.equipped !== undefined && beat >= slide.equipped) { slot.setAttribute('data-state', 'done'); made[slide.chapter] = true; }
+    if (STEPS.anyOrder) [].forEach.call(root.document.querySelectorAll('#map-strip li[data-chapter]'), function (li) {
+      if (made[li.dataset.chapter]) li.setAttribute('data-state', 'done'); else li.removeAttribute('data-state');
+    });
   }
 
   var api = { markup: markup, update: update, setBag: setBag, fill: fill, gauge: gauge, bagAt: bagAt, CELLS: CELLS, HEAVY: HEAVY };

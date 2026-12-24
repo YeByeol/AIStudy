@@ -4,14 +4,15 @@
   'use strict';
   var node = typeof module !== 'undefined' && module.exports && typeof require === 'function';
   var R = root.QuestRender || (node && require('./render.js'));
-  var READ = { shop: 7000, need: 7000, roles: 6500, finder: 7000, field: 5200, jargon: 6600, memo: 5600 };   // tables and lists need reading time
+  var READ = { need: 7000, roles: 6500, finder: 7000, field: 5200, jargon: 6600, memo: 5600,
+    street: 6500, road: 5600, moves: 5600, ask: 5200, locks: 6000, trap: 6000 };   // tables and lists need reading time
   var timer = 0, playing = false, button = null;
 
   // How long a beat stays: its own hold in part 2, otherwise the time it takes to read the line aloud.
   function hold(s, beat) {
     if (s.shots) return s.shots[beat].hold || 3200;
     var loud = ((root.QuestLoudWords || {})[s.id] || {})[beat + 1];
-    return Math.max((s.data && s.data.field === 'camera') || /-kinds$/.test(s.id) ? 8300 : READ[s.kind] || 3400, 1500 + 95 * R.plain(s.beats[beat].say).length) + (loud && !loud.stay ? root.QuestLoud.PUNCH : 0);
+    return Math.max((s.data && s.data.field === 'camera') || /-kinds$/.test(s.id) ? 8300 : READ[s.kind] || (s.data && s.data.roomy ? 5600 : 3400), 1500 + 95 * R.plain(s.beats[beat].say).length) + (loud && !loud.stay ? root.QuestLoud.PUNCH : 0);
   }
   function schedule(s, beat) {
     clearTimeout(timer);

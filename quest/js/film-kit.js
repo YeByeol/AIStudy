@@ -25,7 +25,8 @@
 
     /* shot.aim = [x, y, w, h]: the next thing to press. It gets a ring and the cursor,
        and the following beat opens with the press. */
-    slide: function (ch, id, title, shots, back, app) {
+    // o: { bag, use, equipped } for the orbs and the quest line, as in every other slide.
+    slide: function (ch, id, title, shots, back, app, o) {
       var rings = '';
       shots.forEach(function (s, i) {
         var before = shots[i - 1];
@@ -35,7 +36,7 @@
         s.wait = s.wait || (s.click ? 1300 : 800);
         rings += '<div class="o-light" data-at="' + (i + 1) + '" style="left:' + (s.aim[0] - 5) + 'px;top:' + (s.aim[1] - 5) + 'px;width:' + (s.aim[2] + 10) + 'px;height:' + (s.aim[3] + 10) + 'px;--on:' + (s.wait + 560) + 'ms"></div>';
       });
-      return P.slide({ ch: ch, title: title, bag: 0, say: shots.map(function (s) { return s.say; }), note: shots.map(function (s) { return s.note; }) },
+      return P.slide(Object.assign({ ch: ch, title: title, bag: 0 }, o, { say: shots.map(function (s) { return s.say; }), note: shots.map(function (s) { return s.note; }) }),
         id, 'film', { shots: shots, back: back || '', app: app ? app + rings : '' });
     },
 

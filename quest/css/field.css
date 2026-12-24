@@ -1,41 +1,40 @@
-/* Trade words: the word on the left, the same piece before and after on the right. */
-.field { background: var(--sheet); }
-.field .words { display: none; top: 80px; width: 720px; height: 556px; }
+/* Trade words in the word book window: the word on the left, its moving picture on the right, six names along the bottom. */
+.field .words { display: none; left: 30px; top: 40px; width: 790px; height: 544px; }
 .field .words[data-now] { display: flex; }
-.field .words .w-lead { color: #4A6578; }
-.field .words .w-key { font-size: 256px; }
+.field .words p b { color: var(--amber); }
+.field .words .w-lead { color: var(--bone-2); }
+.field .words .w-key { font-size: 256px; color: #fff; }
 .field .words .w-key.mid { font-size: 132px; }
 .field .words .w-key.sm { font-size: 176px; line-height: 1.16; }
-
-.field .words .w-key.md { font-size: 134px; line-height: 1.16; }
-.field .words .w-key.xs { font-size: 114px; line-height: 1.2; }
+.field .words .w-key.md { font-size: 140px; line-height: 1.14; }
+.field .words .w-key.xs { font-size: 122px; line-height: 1.18; }
 
 /* professional terms: one large picture, or two to compare */
-.jg-art { position: absolute; left: 796px; top: 20px; width: 1068px; height: 604px; display: flex; align-items: flex-end; justify-content: flex-end; gap: 28px; }
+.jg-art { position: absolute; left: 844px; top: 44px; width: 960px; height: 540px; display: flex; align-items: flex-end; justify-content: flex-end; gap: 28px; }
 .jg-art figure { margin: 0; }
-.jg-art .dm { width: 968px; height: 604px; border: 4px solid var(--ink); --k: 2.02; }
-.jg-art[data-count="2"] .dm { width: 520px; height: 546px; --k: 1.84; }
-.jg-art figcaption { height: 58px; font-size: 38px; font-weight: 800; text-align: center; }
-.jg-art[data-count="2"] figure:first-child figcaption { color: #4A6578; }
+.jg-art .dm { width: 960px; height: 540px; outline: 5px solid var(--slab-2); --k: 1.8; }
+.jg-art[data-count="2"] .dm { width: 466px; height: 482px; --k: 1.62; }
+.jg-art figcaption { height: 58px; font-size: 38px; font-weight: 800; text-align: center; color: var(--amber); }
+.jg-art[data-count="2"] figure:first-child figcaption { color: var(--bone-2); }
 
-.fd-art { position: absolute; left: 800px; top: 14px; width: 1060px; height: 610px; display: flex; align-items: flex-end; justify-content: center; gap: 48px; }
+.fd-art { position: absolute; left: 744px; top: 42px; width: 1060px; height: 610px; display: flex; align-items: flex-end; justify-content: center; gap: 48px; transform: scale(.89); transform-origin: 100% 0; }
 .fd-art figure { margin: 0; }
-.fd-art figcaption { height: 52px; font-size: 34px; font-weight: 800; text-align: center; }
-.fd-art .old figcaption { color: #4A6578; }
+.fd-art figcaption { height: 56px; font-size: 40px; font-weight: 800; text-align: center; color: var(--amber); }
+.fd-art .old figcaption { color: var(--bone-2); }
 .field[data-view="one"] .old, .field[data-view="one"] .arrow { display: none; }
-.fd-art .arrow { width: 90px; height: 70px; margin-bottom: 235px; background: var(--ink); clip-path: polygon(0 34%, 56% 34%, 56% 0, 100% 50%, 56% 100%, 56% 66%, 0 66%); }
+.fd-art .arrow { width: 90px; height: 70px; margin-bottom: 235px; background: var(--gild); clip-path: polygon(0 34%, 56% 34%, 56% 0, 100% 50%, 56% 100%, 56% 66%, 0 66%); }
 
-.fd-strip { position: absolute; left: 56px; right: 56px; top: 648px; height: 76px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
-.fd-strip li { display: grid; place-items: center; font-size: 36px; font-weight: 800; white-space: nowrap; background: #fff; box-shadow: 0 0 0 4px var(--ink); }
-.fd-strip .long { font-size: 30px; letter-spacing: -.05em; }
-.fd-strip [data-state="later"] { background: #DCE5E3; box-shadow: 0 0 0 4px #A9B7BE; }
-.fd-strip [data-state="later"] span { visibility: hidden; }
-.fd-strip [data-state="now"] { background: var(--c-gold); }
-.field:not([data-still]) .fd-strip [data-state="now"] { animation: fx-tick 260ms var(--ease-quest) 350ms both; }
-.fd-tag { position: absolute; left: 92px; top: 750px; margin: 0; padding: 3px 20px 6px; background: var(--ink); color: #fff; font-size: 30px; font-weight: 700; }
+.fd-strip { position: absolute; left: 24px; right: 24px; top: 604px; height: 70px; margin: 0; padding: 0; list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; }
+.base .fd-strip button { display: grid; place-items: center; width: 100%; height: 70px; padding: 0 4px 4px; background: var(--slab); border: 4px solid #54452F; font-size: 34px; font-weight: 800; white-space: nowrap; color: #fff; }
+.base .fd-strip .long { font-size: 30px; letter-spacing: -.06em; }
+.base .fd-strip [data-state="later"] { color: var(--bone-2); }
+.base .fd-strip [data-state="done"] { border-color: var(--gild); background: var(--slab-2); }
+.base .fd-strip button[aria-pressed="true"] { background: var(--c-gold); border-color: var(--c-gold); color: var(--ink); }
+.base .fd-strip button:hover { border-color: var(--bone); }
+.fd-tag { position: absolute; left: 306px; top: 757px; margin: 0; padding: 2px 18px 6px; background: var(--gild); color: var(--ink); font-size: 30px; font-weight: 800; line-height: 1.25; }
 
 /* ---------- workshop 2: one picnic poster, six words ---------- */
-.fp { position: relative; width: 390px; height: 548px; overflow: hidden; border: 4px solid var(--ink); background: #B9C4C8; --dur: 620ms; }
+.fp { position: relative; width: 390px; height: 548px; overflow: hidden; border: 4px solid var(--ink); color: var(--ink); background: #B9C4C8; --dur: 620ms; }
 .fp * { transition: transform var(--dur) var(--ease-quest) var(--go), opacity 260ms linear var(--go), color 360ms linear var(--go), fill 520ms linear var(--go); }
 .field[data-still] .fp *, .old .fp * { transition: none; }
 .fp .pic { position: absolute; inset: -12px; }

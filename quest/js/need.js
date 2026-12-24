@@ -5,23 +5,23 @@
   if (!R) return;
   function list(a) { return '<ul>' + a.map(function (t) { return '<li>' + R.rich(t) + '</li>'; }).join('') + '</ul>'; }
   R.addKind('need', function (s) {
-    var d = s.data, heads = d.heads || ['이럴 때 필요해요', '이러면 없어도 돼요'];
+    var d = s.data, STEPS = root.QuestSteps, heads = d.heads || ['이럴 때 필요해요', '이러면 없어도 돼요'];
     return '<div class="sheet need"><h2>' + R.esc(s.title) + '</h2><div class="cols">' +
       '<div class="yes" data-from="0"><h3>' + R.esc(heads[0]) + '</h3>' + list(d.yes) + '</div>' +
       '<div class="no" data-from="1"><h3>' + R.esc(heads[1]) + '</h3>' + list(d.no) + '</div></div>' +
-      // Friends weigh it up until the tips replace them.
-      '<div class="cast" data-until="1" aria-hidden="true">' + R.sprite('friend', 9) + R.sprite('player', 9) + R.sprite('scribe', 9) + '</div>' +
+      // Until the tips come: this step's own picture. Part 3 has no numbered path, so friends weigh it up there.
+      '<div class="cast" data-until="1" aria-hidden="true">' + (STEPS.anyOrder ? ['friend', 'player', 'scribe'] : [STEPS[s.chapter - 1].icon]).map(function (n) { return R.sprite(n, 9); }).join('') + '</div>' +
       '<div class="tips" data-from="2"><h3>고수의 공략</h3><dl>' + d.tips.map(function (t) { return '<dt>' + R.esc(t[0]) + '</dt><dd>' + R.rich(t[1]) + '</dd>'; }).join('') + '</dl></div></div>';
   });
 
-  // List sheets. rows: [situation, [gear], what to do, later?]; gear is a step number or [icon, label, scale]; `per` rows appear on each beat.
+  // List sheets. rows: [situation, [gear], what to do]; gear is step numbers; `per` rows appear on each beat.
   R.addKind('finder', function (s) {
     var d = s.data, STEPS = root.QuestSteps;
-    return '<div class="sheet finder' + (d.wide ? ' wide' : '') + (d.how ? ' how' : '') + '"><h2>' + R.esc(s.title) + '</h2><ol>' + d.rows.map(function (r, i) {
+    return '<div class="sheet finder' + (d.wide ? ' wide' : '') + '"><h2>' + R.esc(s.title) + '</h2><ol>' + d.rows.map(function (r, i) {
       return '<li data-from="' + Math.floor(i / d.per) + '"><strong>' + R.esc(r[0]) + '</strong><span class="gear">' + r[1].map(function (n) {
-        var t = STEPS[n - 1], g = t ? [t.icon, t.tool || t.short || t.term] : n;
-        return '<span>' + R.sprite(g[0], g[2] || 3) + '<em>' + R.esc(g[1]) + '</em></span>';
-      }).join('') + '</span><span class="do' + (/^“/.test(r[2]) ? ' said' : '') + '">' + R.esc(r[2]) + '</span>' + (r[3] ? '<small>' + R.esc(r[3]) + '</small>' : '') + '</li>';
+        var t = STEPS[n - 1];
+        return '<span>' + R.sprite(t.icon, 3) + '<em>' + R.esc(t.tool || t.short || t.term) + '</em></span>';
+      }).join('') + '</span><span class="do">' + R.esc(r[2]) + '</span></li>';
     }).join('') + '</ol></div>';
   });
   // One app, several jobs. cols: [step number, name]; rows: [app, [word per column]]; focus per beat: { rows: [i] } or { heads: true }.

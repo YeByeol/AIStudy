@@ -5,7 +5,7 @@
   var K = root.QuestKit || require('../kit.js');
   var P = root.QuestParts || require('../content-v3/parts.js');
   var STEPS = root.QuestSteps || require('../steps-world.js');
-  var WAY = [['기획', 'sheet', '무엇을, 누구에게'], ['재료', 'crate', '써도 되는 것만'], ['제작', 'skillbook', '작게 시작하기'], ['검사', 'lens', '원본과 맞추기'], ['공개', 'flag', '마지막은 내가']], way = [];
+  var WAY = [['기획', 'sheet', '무엇을, 누구에게'], ['재료', 'crate', '써도 되는 것만'], ['제작', 'skillbook', '작게 시작하기'], ['검사', 'lens', '직접 보고 고치기'], ['공개', 'flag', '마지막은 내가']], way = [];
   WAY.forEach(function (w, i) {
     var x = 60 + i * 366;
     way.push(K.box(x, 250, 336, 300, { cls: 'slotbox', still: true }), K.item(w[1], x + 108, 270, 5), K.card('**' + w[0] + '**|' + w[2], x + 8, 410, 320, { cls: 'bare center' }));

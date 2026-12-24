@@ -8,22 +8,21 @@
   var DECKS = {
     'ai-quest': { part: '1부', names: {
       's00-words': '요즘 자꾸 들리는 말', 's00-quest': '오늘의 여행 퀘스트', 's01-hero': '앱과 모델 고르기', 's03-game': '가방에 담기는 것', 's03-memory': '대화가 끝나도 남기는 법',
-      's05-window': '분야별 인기 스킬', 's05-pair': '프롬프트와 스킬의 차이', 's06-window': '분야별 인기 MCP와 AI 브라우저', 's06-pair': '스킬과 MCP는 짝', 's06-light': '토큰을 아끼고 오래 기억하는 도구',
-      's07-window': '분야별 에이전트', 's08-window': '늘 켜진 비서와 예약', 's09-seat': '같은 부탁, 다른 하네스', 's09-window': '하네스 종류', 's09-pair': '모델, 에이전트, 하네스의 차이',
-      's10-window': '여러 AI를 함께 쓰는 도구', 's11-end': '1부 마무리' } },
-    'ai-quest-orca': { part: '2부', names: {} },
+      's04-window': '분야별 인기 스킬', 's04-pair': '프롬프트와 스킬의 차이', 's05-window': '분야별 인기 MCP와 AI 브라우저', 's05-pair': '스킬과 MCP는 짝', 's05-light': '토큰을 아끼고 오래 기억하는 도구',
+      's06-window': '분야별 에이전트', 's07-window': '늘 켜진 비서와 예약', 's08-seat': '같은 부탁, 다른 하네스', 's08-window': '하네스 종류', 's08-pair': '모델, 에이전트, 하네스의 차이',
+      's09-window': '여러 AI를 함께 쓰는 도구', 's10-end': '1부 마무리' } },
+    'ai-quest-orca': { part: '2부', films: true, names: {} },
     'ai-quest-world': { part: '3부', names: {
       's01-pair': '문서, 발표, 표 고르기', 's02-pair': '새 그림, 디자인, 내 사진', 's03-pair': '영상을 만드는 세 가지 길',
       's04-pair': '소개 페이지의 순서', 's05-pair': '퀴즈, 2D, 3D 게임', 's06-pair': '소개 페이지, 웹 서비스, 앱의 차이',
-      's06-locks': '남의 정보를 지키는 세 가지', 's07-pair': 'AI가 화면을 다루는 세 가지 방법' } }
+      's07-pair': 'AI가 화면을 다루는 세 가지 방법' } }
   };
   function deckInfo() { return DECKS[root.QuestDeck || 'ai-quest']; }
 
-  // Part 2 packs a whole step into one long film, so its scenes are listed. A film among other slides stays one row.
+  // Part 2 tells most of a step in one long film, so its scenes are listed one by one (films). Every other slide is one row.
   function list(slides) {
-    var names = deckInfo().names, steps = root.QuestSteps, out = [];
+    var films = deckInfo().films, names = deckInfo().names, steps = root.QuestSteps, out = [];
     function row(slide, beat, no, name) { return { slide: slide, beat: beat, no: no, name: name, hash: root.QuestEngine.formatHash({ slide: slide, beat: beat }) }; }
-    function alone(s, i) { return [slides[i - 1], slides[i + 1]].every(function (n) { return !n || n.chapter !== s.chapter; }); }
     slides.forEach(function (s, i) {
       var g = out[out.length - 1];
       if (!g || g.chapter !== s.chapter) {
@@ -31,8 +30,8 @@
         g = { chapter: s.chapter, step: step || null, name: step ? step.name : s.chapter ? '마무리' : '오프닝', scenes: [] };
         out.push(g);
       }
-      if (s.shots && alone(s, i)) s.beats.forEach(function (b, j) { g.scenes.push(row(i, j, j + 1, b.caption)); });
-      else g.scenes.push(row(i, 0, i + 1, s.title || names[s.id]));
+      if (films && s.shots) s.beats.forEach(function (b, j) { g.scenes.push(row(i, j, g.scenes.length + 1, b.caption)); });
+      else g.scenes.push(row(i, 0, films ? g.scenes.length + 1 : i + 1, s.title || names[s.id]));
     });
     return out;
   }

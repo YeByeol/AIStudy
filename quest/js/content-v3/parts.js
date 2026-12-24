@@ -75,12 +75,18 @@
       s.beats.forEach(function (b, i) { b.win = o.win[i]; });
       return s;
     },
-    // Workshops: a vague request, then three cards that make it clear. o.vague, o.asks, o.cards: [[text, tone] x 3]
+    // Workshops: a vague request gets clearer, one part per beat. o.vague, o.parts: [{ id, key, text, q, why, more } x 3]
     order: function (o) {
-      return slide(o, 'words', 'play', { actors: [
-        K.who('player', 240, 12), K.tag('나', 240, { tone: 'me' }), K.say(o.vague, 80, 340, 330, { on: [1, 1], tone: 'me', tail: 130 }),
-        K.card(o.asks, 900, 180, 560, { on: [1, 1], tone: 'bad', cls: 'big' }), K.who('scribe', 1660, 12), K.tag('AI 동료', 1660, { tone: 'ai' })
-      ].concat(o.cards.map(function (c, i) { return K.card(c[0], 470, 60 + i * 160, 980, { on: i + 2, tone: c[1], cls: 'big' }); })) });
+      var on = [], win = [{ on: [] }].concat(o.parts.map(function (x) { on = on.concat(x.id); return { on: on, press: x.id }; }));
+      return P.window(Object.assign({ win: win }, o), 'words', 'ask', { name: '부탁창', term: '프롬프트', vague: o.vague, parts: o.parts });
+    },
+    // Workshops: from an idea to something finished, one step per beat. o.name: the piece, o.preview: its pictures (previews.js), o.stops: five steps
+    road: function (o) {
+      return P.window(Object.assign({ win: o.stops.map(function (x, i) { return i ? { cur: i, press: 's' + i } : { cur: 0 }; }) }, o), 'road', 'road', { name: '제작창', term: o.name, preview: o.preview, stops: o.stops });
+    },
+    // Workshops: the tools of one trade (world-tools.js). o.tools: the window, o.jobs, o.mate, o.hint
+    tools: function (o) {
+      return P.window(o, 'tools', 'tools', { win: o.tools, jobs: o.jobs, jobsTitle: o.jobsTitle || '할 수 있는 일', mate: o.mate, hint: o.hint, roomy: true, heavy: true });
     },
     // Scene 4. Three columns, one per beat. o.cols: [name, gear, lines, tone]
     pair: function (o) {
@@ -89,14 +95,6 @@
     // Scene 5a.
     need: function (o) {
       return slide(o, 'need', 'need', { data: { yes: o.yes, no: o.no, heads: o.heads, tips: [['잘 쓰는 법', o.tips[0]], ['아끼는 법', o.tips[1]]] } });
-    },
-    // Scene 5b. The question from scene 1 comes back and I can answer it.
-    answer: function (o) {
-      return slide(o, 'answer', 'play', { title: '이제 대답할 수 있어요', actors: [
-        K.who('friend', 300, 13), K.tag('친구', 300), K.say(o.q, 90, 320, 540, { on: [1, 1], tail: 170 }), K.say('아, 그거였어?', 130, 320, 380, { on: 2, tail: 130 }),
-        K.who('player', 1000, 13, { flip: true }), K.tag('나', 1000, { tone: 'me' }), K.say(o.reply, 700, 320, 640, { on: 2, tone: 'me', tail: 280 }),
-        K.who('scribe', 1470, 13, { on: 2, hop: 2 }), K.tag('AI 동료', 1470, { on: 2, tone: 'ai' }), K.item(o.icon, 1620, 440, 8, { on: 2 })
-      ] });
     }
   };
 

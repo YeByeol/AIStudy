@@ -30,7 +30,7 @@
   }
 
   var api = {
-    html: html, el: el, text: text, SEND: SEND, PLUS: [316, 196, 44, 44],
+    html: html, el: el, text: text, SEND: SEND, ARROW: ARROW, PLUS: [316, 196, 44, 44],
     // The message box, one typed line per entry: [text, beats, delay]
     ask: function (at, lines) {
       return el(at, 'o-ask', [398, 620 - (92 + lines.length * 45), 752, 92 + lines.length * 45 - 0], lines.map(function (l) { return '<p data-at="' + l[1] + '" style="--d:' + (l[2] || 350) + 'ms">' + R.rich(l[0]) + '</p>'; }).join('')) + el(at, 'o-send', SEND, ARROW);
@@ -44,6 +44,8 @@
     row: function (at, box, t, cls, d) { return el(at, 'o-row ' + (cls || ''), box, R.rich(t), d); },
     field: function (at, box, label, value, d) { return text(at, [box[0], box[1] - 42], label, d, 'dim') + el(at, 'o-row field', box, value, d); },
     button: function (at, box, t, d, cls) { return el(at, 'o-btn ' + (cls || ''), box, t, d); },
+    // How much of each account is used. The lengths are only an example.
+    usage: function (at, box) { return el(at, 'o-usage', box, '<span>사용량</span>' + ['Claude', 'Codex', 'Antigravity'].map(function (n, i) { return '<b>' + n + '</b><i style="--w:' + [.7, .35, .5][i] + '"></i>'; }).join('')); },
     toggle: function (at, x, y, on, d) { return el(at, 'o-toggle' + (on ? ' on' : ''), [x, y, 64, 36], '<i></i>', d); }
   };
   root.QuestOrcaApp = api;

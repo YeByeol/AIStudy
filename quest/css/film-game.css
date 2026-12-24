@@ -1,0 +1,58 @@
+/* The films of part 2 on the game screen of game.css. Loaded after film.css, which part 3 uses as it is.
+   Here the words get the torch-lit colours and everything stays above the panel at 752px.
+   Loud beats: words alone, centred, heavy. Quiet beats: one word beside the app window.
+   What the step has gathered so far lies in the slots between the two orbs. */
+.film { background: none; color: var(--bone); }
+.film::before { content: ''; position: absolute; inset: 0 0 240px; background: repeating-linear-gradient(0deg, #100C08 0 6px, transparent 6px 94px), repeating-linear-gradient(90deg, #100C08 0 6px, #241C14 6px 192px); }
+.film .night { bottom: 240px; background: #0E0B08; }
+.film .words p b { color: var(--amber); }
+.film .words .w-lead { color: var(--bone-2); }
+.film .words .w-key.bad { color: #FF8D73; }
+.film .words .w-key.ok { color: #9ADB95; }
+.film .words .w-key.cross { color: #8F8169; }
+.film[data-mode="split"] .words { top: 18px; }
+.film[data-mode="loud"] .words { top: 34px; }
+.film[data-mode="loud"] .words .w-key { font-size: 168px; }
+.film[data-mode="loud"][data-bare] .words { top: 0; height: 742px; }
+.film[data-mode="loud"][data-bare] .words .w-key { font-size: 216px; }
+.film[data-mode="light"][data-bare] .words { height: 742px; }
+.film[data-slots] + .dialog { visibility: hidden; }
+.film[data-mode="light"] .words .w-lead { color: var(--amber); }
+.words .w-step { background: var(--slab); border: 6px solid var(--gild); }
+.words .w-step small { color: var(--bone); }
+.words .w-step.last { background: var(--c-gold); border-color: var(--c-gold); }
+.crowd { bottom: 258px; }
+.clash b { top: 96px; }
+[data-scene="crew"][data-beat="3"] .clash b { transform: translate(-466px, 498px) scale(.27); }
+[data-scene="crew"][data-beat="3"] .clash b[data-n="1"] { transform: translate(0, 498px) scale(.27); }
+[data-scene="crew"][data-beat="3"] .clash b[data-n="2"] { transform: translate(466px, 498px) scale(.27); }
+.film .rooms { left: 272px; top: 780px; width: 1376px; gap: 20px; transform: none; }
+.film .room { flex: 1; width: auto; height: 190px; box-shadow: 0 0 0 4px var(--gild); background: #0E0B08; }
+.lit .backdrop { left: -60px; width: 600px; height: 235px; }
+.room .desk { left: auto; right: 24px; top: auto; bottom: 14px; height: auto; }
+.crew { left: 176px; bottom: 4px; }
+.empty { color: #A9987A; }
+.room .plate { left: 0; top: 0; translate: none; padding: 3px 14px 6px; border: 0; background: var(--scroll); color: var(--ink); font-size: 31px; }
+.room .plate b { margin-right: 12px; }
+.r-chip { top: auto; bottom: 0; padding: 3px 14px 6px; color: var(--ink); font-size: 31px; }
+.film .f-slot { height: 190px; background: #0E0B08; box-shadow: 0 0 0 4px var(--rim); }
+.f-full { padding: 0 22px; gap: 20px; background: var(--slab-2); box-shadow: 0 0 0 4px var(--gild); font-size: 33px; line-height: 1.3; color: var(--bone); }
+.f-slots:has(:nth-child(4)) .f-full { padding: 0 14px; gap: 14px; }
+.film .f-full.tone-ok { background: #23502B; } .film .f-full.tone-me { background: #5C450F; } .film .f-full.tone-bad { background: #6A2A1A; }
+.f-full b { font-size: 40px; line-height: 1.2; color: #fff; }
+.f-steps { bottom: 268px; gap: 28px; }
+.f-steps li { height: 262px; padding: 26px 30px; background: var(--slab); border: 5px solid var(--gild); box-shadow: none; color: #fff; }
+.f-steps li:nth-child(4) { background: #4A3A1C; border-color: var(--c-gold); }
+.f-steps li:nth-child(4) b { color: var(--c-gold); }
+.f-steps b { font-size: 80px; color: var(--bone-2); }
+.f-steps svg { margin-bottom: 24px; }
+.film[data-scene="open"][data-mode="light"] .words { height: 190px; }
+.f-wins { position: absolute; inset: 0; transform: translateY(-86px) scale(.88); transform-origin: 50% 0; }
+.f-wins div { background: var(--scroll); box-shadow: 0 0 0 5px #5B7D93; }
+.f-fork { left: 330px; top: 408px; transform: scale(.86); transform-origin: 0 0; }
+.f-tags { top: 520px; }
+.appwin { left: 700px; top: 52px; box-shadow: 0 0 0 6px var(--gild), 0 0 0 12px #0B0805; }
+/* Outside the camera, so it stays when the window is shown close up. */
+.redrawn { position: absolute; right: 46px; top: 704px; font-size: 30px; line-height: 1.2; color: var(--bone-2); opacity: 0; transition: opacity 260ms linear; }
+[data-mode="split"] .redrawn { opacity: 1; }
+.film .o-title em { display: none; }

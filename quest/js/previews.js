@@ -1,12 +1,10 @@
-/* Workshop slides.
-   road:   five stations on a path. Left card = what the AI's gear does, right card = what I decide, middle = the work so far.
-           data: { preview: a key of PREVIEW, stops: [{ name, icon, gear, kind, does, me }] }, one stop per beat.
-   motion: one kind of movement per beat, playing on a sample page. data: { words: [{ demo, name, ask, where }] } */
+/* Small pictures that play inside the windows of part 3 (craft.js).
+   work:  how one piece of work looks after each of the five steps. A key per workshop, one layer per step.
+   moves: one kind of movement on a sample page. */
 (function (root) {
   'use strict';
-  var R = root.QuestRender;
-  if (!R) return;
-  var esc = R.esc;
+  var node = typeof module !== 'undefined' && module.exports && typeof require === 'function';
+  var R = root.QuestRender || (node && require('./render.js'));
 
   // ---- sample product page: a cup that holds a wave ----
   function cup() {
@@ -24,7 +22,7 @@
   function hero(live) {
     return '<div class="hero' + (live ? ' live' : '') + '">' + waves() + '<h4><span><b>파도를</b></span><span><b>담은 컵</b></span></h4><p>아침 바다를 책상 위로</p>' + cup() + '</div>';
   }
-  function layer(n, body, cls) { return '<div class="layer ' + (cls || '') + '" data-only="' + n + '">' + body + '</div>'; }
+  function layer(n, body, cls) { return '<div class="layer ' + (cls || '') + '" data-layer="' + n + '">' + body + '</div>'; }
 
   var PREVIEW = {
     page: function () {
@@ -45,11 +43,11 @@
         }).join('') + '</ol>' + (drawn ? '<div class="voice">' + new Array(43).join('<i></i>') + '</div>' : '');
       }
       function film(caption, live) { return '<div class="reel">' + scene('go', live) + '<h4>강릉, 봄 바다</h4><p>' + caption + '</p><u><s></s></u></div>'; }
-      return layer(0, board(false)) + layer(1, board(true)) + layer(2, film('4월 11일에 떠나요', true)) +
-        layer(3, film('<del>4월 11일</del> <ins>4월 10일</ins>에 떠나요', false), 'fix') +
+      return layer(0, board(false)) + layer(1, board(true)) + layer(2, film('4월 10일에 떠나요', true)) +
+        layer(3, film('4월 10일 <ins>토요일</ins>에 떠나요', false), 'fix') +
         layer(4, '<div class="wide">' + film('4월 10일에 떠나요', true) + '</div><div class="tall">' + film('4월 10일', true) + '</div>', 'out');
     },
-    // Trip briefing: three slides and one sum that has to match.
+    // Trip briefing: three slides and one line added on request.
     doc: function () {
       function page(kind, live) {
         var body = { cover: '<b>강릉 1박 2일</b><p>4월 10일 토요일</p>' + R.sprite('flag', 5), plan: '<b>하루 일정</b><ul><li>오전 바다 산책</li><li>점심 시장 구경</li><li>저녁 숙소 모임</li></ul>', cost: '<b>회비</b><div class="bars"><i style="--h:.92"><em>숙소 40만</em></i><i style="--h:.55"><em>식비 24만</em></i></div>' }[kind];
@@ -58,7 +56,7 @@
       return layer(0, '<ol class="outline"><li><em>1</em>언제 어디로</li><li><em>2</em>무엇을 하나</li><li><em>3</em>얼마가 드나</li></ol>') +
         layer(1, '<div class="mats"><p>' + R.sprite('sheet', 6) + '일정 메모</p><p>' + R.sprite('coin', 6) + '비용 표</p><p>' + R.sprite('book-navy', 6) + '지난 안내문</p></div>') +
         layer(2, '<div class="deck3">' + page('cover', true) + page('plan', true) + page('cost', true) + '</div>') +
-        layer(3, '<div class="sum"><b>회비 합계</b><p>숙소 40만 + 식비 24만</p><p class="big"><del>54만</del> <ins>64만</ins></p></div>') +
+        layer(3, '<div class="sum"><b>회비 합계 64만 원</b><p>숙소 40만 + 식비 24만</p><p class="big">한 사람 <ins>8만</ins></p></div>') +
         layer(4, '<div class="outs"><div class="o-wide">' + page('cover') + '</div><div class="o-tall"><b>강릉 1박 2일</b><i></i><i></i><i></i><i></i><i></i></div><p class="t1">발표용</p><p class="t2">나눠 줄 문서</p></div>');
     },
     // Picnic poster.
@@ -67,7 +65,7 @@
       return layer(0, '<div class="sketch"><i class="s1">제목 자리</i><i class="s2">바다 그림</i><i class="s3">날짜</i></div>') +
         layer(1, '<div class="moods"><p class="m1"><i></i><i></i><i></i>맑은 아침</p><p class="m2"><i></i><i></i><i></i>노을</p><p class="m3"><i></i><i></i><i></i>색종이</p></div>') +
         layer(2, '<div class="trio">' + poster('p-day') + poster('p-dusk') + poster('p-paper') + '</div>', 'grow') +
-        layer(3, '<div class="solo">' + poster('p-day', '<del>강능</del><ins>강릉</ins> 봄 소풍') + '<ul><li>글자</li><li>손과 얼굴</li><li>날짜</li></ul></div>') +
+        layer(3, '<div class="solo">' + poster('p-day', '<ins>강릉 봄 소풍</ins>') + '<ul><li>글자 크게</li><li>하늘 밝게</li><li>날짜 아래로</li></ul></div>') +
         layer(4, '<div class="sizes"><div class="z1">' + poster('p-day') + '</div><div class="z2">' + poster('p-day') + '</div><div class="z3">' + poster('p-day') + '</div><p class="k1">벽 포스터</p><p class="k2">단톡방</p><p class="k3">휴대폰</p></div>');
     },
     // Tiny runner: jump the wave, pick the coin.
@@ -102,22 +100,6 @@
     }
   };
 
-  R.addKind('road', function (s) {
-    var S = s.data.stops;
-    return '<div class="world road"><div class="floor"></div><p class="scene-title">' + esc(s.title) + '</p>' +
-      '<div class="pv pv-' + s.data.preview + '">' + PREVIEW[s.data.preview]() + '</div>' +
-      S.map(function (p, i) {
-        var mine = p.kind === '내가 확인';   // a check I do with my own eyes is not the AI's gear
-        return '<div class="gearcard' + (mine ? ' mine' : '') + '" data-only="' + i + '"><h3>' + (mine ? '확인하는 법' : 'AI의 장비') + '</h3>' + R.sprite(p.icon, 6) + '<b>' + esc(p.gear) + '</b><i>' + esc(p.kind) + '</i><p>' + esc(p.does) + '</p></div>' +
-          '<div class="mecard" data-only="' + i + '"><h3>내가 정할 것</h3>' + R.sprite('player', 6) + '<p>' + R.rich(p.me) + '</p></div>';
-      }).join('') +
-      '<ol class="stops">' + S.map(function (p, i) { return '<li><span>' + (i + 1) + '</span>' + esc(p.name) + '</li>'; }).join('') + '</ol>' +
-      '<div class="walker" aria-hidden="true">' + R.sprite('scribe', 6) + '</div></div>' + R.dialog(s);
-  }, function (el, s, beat) {
-    el.querySelector('.walker').style.transform = 'translateX(' + beat * 400 + 'px)';
-    [].forEach.call(el.querySelectorAll('.stops li'), function (n, i) { n.toggleAttribute('data-on', i <= beat); n.toggleAttribute('data-now', i === beat); });
-  });
-
   var DEMO = {
     rise: function () { return hero(true); },
     depth: function () { return '<div class="depth"><i class="d1"></i><i class="d2"></i>' + waves() + cup() + '</div>'; },
@@ -125,10 +107,6 @@
     react: function () { return '<div class="react">' + cup() + '<b>주문하기</b><svg class="mouse" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l7 18 3-7 7-3z" fill="#fff" stroke="#17242F" stroke-width="2"/></svg></div>'; },
     calm: function () { return '<div class="calm"><div class="too"><em>너무 많아요</em>' + cup() + '<b>특가!</b><b>지금!</b><b>클릭!</b></div><div class="fine"><em>한 곳만</em>' + cup() + '<b>주문하기</b></div></div>'; }
   };
-  R.addKind('motion', function (s) {
-    return '<div class="world motion"><p class="scene-title">' + esc(s.title) + '</p>' + s.data.words.map(function (w, i) {
-      return '<div class="demo" data-only="' + i + '"><span class="dots3"></span>' + DEMO[w.demo]() + '<span class="track"' + (w.scroll ? '' : ' hidden') + '><i></i></span></div>' +
-        '<div class="word" data-only="' + i + '"><h3>' + esc(w.name) + '</h3><p class="ask"><b>이렇게 말해요</b>' + esc(w.ask) + '</p><p class="where"><b>어울리는 곳</b>' + esc(w.where) + '</p></div>';
-    }).join('') + '</div>' + R.dialog(s);
-  });
+  root.QuestPreviews = { work: PREVIEW, moves: DEMO };
+  if (node) module.exports = root.QuestPreviews;
 })(typeof window !== 'undefined' ? window : globalThis);

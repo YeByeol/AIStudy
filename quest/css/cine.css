@@ -10,10 +10,10 @@
 .cn-grid { background: linear-gradient(#fff, #fff) 33.333% 0 / 3px 100% no-repeat, linear-gradient(#fff, #fff) 66.666% 0 / 3px 100% no-repeat, linear-gradient(#fff, #fff) 0 33.333% / 100% 3px no-repeat, linear-gradient(#fff, #fff) 0 66.666% / 100% 3px no-repeat; opacity: .8; }
 
 /* On a slide: one picture fills the frame, two stand side by side with the outside view below each. */
-.jg-art .dm.cn { box-sizing: border-box; width: 1068px; height: 604px; }
-.jg-art[data-count="2"] .dm.cn { width: 520px; height: 546px; }
-.jg-art[data-count="2"] .cn-main { inset: 0 0 auto; height: 288px; }
-.jg-art[data-count="2"] .cn-side { inset: auto 0 0; width: 100%; height: 246px; border: 0; border-top: 4px solid var(--ink); box-shadow: none; }
+.jg-art .dm.cn { box-sizing: border-box; width: 960px; height: 540px; }
+.jg-art[data-count="2"] .dm.cn { width: 466px; height: 482px; }
+.jg-art[data-count="2"] .cn-main { inset: 0 0 auto; height: 258px; }
+.jg-art[data-count="2"] .cn-side { inset: auto 0 0; width: 100%; height: 224px; border: 0; border-top: 4px solid var(--ink); box-shadow: none; }
 .jg-art[data-count="2"] .cn-side b { left: 0; top: 0; bottom: auto; }
 
 /* In the word book. */
