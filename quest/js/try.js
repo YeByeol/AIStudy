@@ -41,6 +41,11 @@
   function clock(rows) {
     return '<div class="t-clock">' + rows.map(function (c) { return '<p data-at="' + c[0] + '"><em>실제로 걸린 시간</em><b data-from="' + c[1] + '" data-to="' + c[2] + '" data-ms="' + (c[3] || 1300) + '">' + mmss(c[2]) + '</b></p>'; }).join('') + '</div>';
   }
+  // Who the two are, before their names turn up in the requests. crew: as in film()
+  var MODEL = { '소넷': 'Claude 모델', '솔': 'Codex 모델' };
+  function who(at, crew) {
+    return '<div class="t-crew" data-at="' + at + '">' + crew.map(function (p) { return '<p>' + R.sprite(p.sprite, 7) + '<span><b>' + p.name + '</b>' + MODEL[p.name] + '</span></p>'; }).join('') + '</div>';
+  }
   // What was said, along the bottom. Each one jumps to its scene. steps: [name, beats]
   function rail(at, steps) {
     return '<ol class="t-rail" data-at="' + at + '">' + steps.map(function (s, i) {
@@ -52,7 +57,10 @@
   // d: its record in try-data.js. c: { id and title only for a second sample in the same workshop, crew, chips, file, views: [web frames on beat 4], side: anything else on beat 4, talkTitle, final: [web frames on beat 7], shots: 8 of [say, note, words, opts] }
   function film(ch, d, c) {
     var s = d.says, kinds = ['loud', 'split', 'split', 'split', 'split', 'split', 'split', 'light'];
-    var back = F.rooms(c.crew, { at: '4', lit: '4', d: [300, 1900], busy: '4', chips: c.chips }) +
+    var low = /생각 낮음/.test(s[1].text), shots = c.shots.map(function (x) { return x.slice(); });
+    shots[0][1] += ' 소넷은 Claude에서, 솔은 Codex에서 고를 수 있는 모델의 이름이다.';
+    if (low) shots[2][1] += ' 솔은 확인만 하니 생각을 낮게 두었다. 짧게 생각하는 만큼 사용량을 덜 쓴다.';
+    var back = who('1', c.crew) + (low ? '<p class="t-gloss" data-at="3"><b>생각 낮음</b>짧게 생각하게 하는 설정</p>' : '') + F.rooms(c.crew, { at: '4', lit: '4', d: [300, 1900], busy: '4', chips: c.chips }) +
       pass('4', c.file) + rail('2-3 5-7', [[s[0].name, '2'], [s[1].name, '3-5'], [s[2].name, '6-7']]) +
       clock([['2', 0, s[0].took], ['4-5', 0, s[1].took, 3200], ['6-7', 0, s[2].took]]) +
       '<div class="t-end" data-at="8"><a href="try.html#' + d.id + '" target="_blank">따라 하기 페이지 열기</a></div>';
@@ -61,7 +69,7 @@
       talk('5', c.talkTitle, d.talk, s[1].got) + ask('6', 'Claude Code', s[2].text, s[2].got) +
       (c.final.length > 1 ? A.el('7', 't-floor', [0, 0, 1174, 640], '') : '') +
       c.final.map(function (v) { return web(Object.assign({ at: '7', src: d.files.final }, v)); }).join('');
-    return F.slide(ch, c.id || 'try', c.title || '진짜로 만들어 보기', c.shots.map(function (x, i) { return F[kinds[i]](x[0], x[1], x[2], x[3]); }), back, app,
+    return F.slide(ch, c.id || 'try', c.title || '진짜로 만들어 보기', shots.map(function (x, i) { return F[kinds[i]](x[0], x[1], x[2], x[3]); }), back, app,
       { bag: [1, 3, 3, 5, 6, 2, 2, 1], use: [8, 8, 7, 5, 4, 4, 4, 4], equipped: c.id ? 0 : 6 });   // a second sample comes after the quest is done
   }
 

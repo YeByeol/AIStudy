@@ -9,9 +9,10 @@
     { name: '장비창', term: 'MCP', plain: 'AI와 내 앱을 잇는 공통 규격', icon: 'weapon-drive', quest: '예산표 열기' },
     { name: '퀘스트창', term: '에이전트', plain: '목표를 맡기면 도구를 쓰며 스스로', icon: 'map', quest: '숙소 비교' },
     { name: '자동사냥', term: '자동화와 AI 봇', short: '자동화', plain: '자동화는 약속, AI 봇은 늘 켜져 있는 에이전트', icon: 'clock', quest: '날씨 챙기기' },
-    { name: '길드', term: '하네스', plain: '도구, 규칙, 권한을 갖춘 작업 환경', icon: 'guild-hall', quest: '일할 환경' },
-    { name: '성', term: '오케스트레이션', plain: '여러 AI의 역할과 순서 나누기', icon: 'castle', quest: '나눠서 마무리' }
+    { name: '길드 회관', term: '하네스', plain: '도구, 규칙, 권한을 갖춘 작업 환경', icon: 'guild-hall', quest: '일할 환경' },
+    { name: '성', term: '오케스트레이션', plain: '여러 AI에게 역할과 순서 정해 주기', icon: 'castle', quest: '나눠서 마무리' }
   ];
+  STEPS.bonus = '덤'; // the chapter after the ending
   root.QuestSteps = STEPS;
   if (typeof module !== 'undefined' && module.exports) module.exports = STEPS;
 })(typeof window !== 'undefined' ? window : globalThis);

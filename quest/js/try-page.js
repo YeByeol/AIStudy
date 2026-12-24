@@ -9,7 +9,7 @@
     var f = d.file;
     return '<section id="' + d.id + '" aria-labelledby="h-' + d.id + '"><h2 id="h-' + d.id + '">' + d.name + '</h2>' +
       '<div class="p-live"><iframe data-src="' + d.files.final + '" title="' + d.name + ' 완성본"></iframe><p>' + d.live + ' <a href="' + d.files.final + '" target="_blank">크게 열기</a></p></div>' +
-      '<details class="p-need"><summary>있어야 하는 것</summary><p>오르카, Claude Code(유료 구독), Codex가 있어야 해요. 오르카 설치와 오케스트레이션 스킬은 2부 2단계에 있어요. ' + d.need + ' Codex가 없으면 코덱스와 솔 이야기를 빼고, 확인은 내가 직접 해요.</p></details>' +
+      '<details class="p-need"><summary>있어야 하는 것</summary><p>오르카, Claude Code(유료 구독), Codex가 있어야 해요. 오르카 설치와 오케스트레이션 스킬은 2부 2단계에 있어요. ' + d.need + ' 부탁에 나오는 솔은 Codex의 모델 이름이에요. Codex가 없으면 코덱스와 솔 이야기를 빼고, 확인은 내가 직접 해요.</p></details>' +
       (f ? '<p class="p-file"><a href="' + f[0] + '"' + (f[1] ? ' download="' + f[1] + '"' : ' target="_blank"') + '>' + f[2] + '</a></p>' : '') +
       '<ol class="p-steps">' + d.says.map(function (s, i) {
         return '<li><h3><span>' + (i + 1) + '</span>' + s.name + '</h3><p>' + d.how[i] + '</p>' + say(s.name + ' 부탁', s.text) +

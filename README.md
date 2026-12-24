@@ -9,7 +9,7 @@ AI를 함께 공부하는 친구들에게 개념과 용어를 설명하는 웹 �
 | 파일 | 내용 | 분량 |
 | --- | --- | --- |
 | [`quest/index.html`](quest/index.html) | 1부 AI 장비 익히기. 용어 아홉 개, 도구 334개를 분야별로 고르는 게임 창 | 55장 |
-| [`quest/orca.html`](quest/orca.html) | 2부 오르카 본부. AI 여럿에게 한 번에 맡기는 여덟 걸음, 걸음마다 게임 창 하나 | 114장면 |
+| [`quest/orca.html`](quest/orca.html) | 2부 오르카 본부. AI 여럿에게 한 번에 맡기는 여덟 걸음, 걸음마다 게임 창 하나 | 107장면 |
 | [`quest/world.html`](quest/world.html) | 3부 제작 공방. 만들고 싶은 것부터 고르는 공방 일곱 곳. 공방마다 제작창, 도구창, 용어 사전, 부탁창과 실제로 해 본 작업 하나(영상 공방은 셋) | 74장 |
 | [`quest/presenter.html`](quest/presenter.html), [`quest/presenter-orca.html`](quest/presenter-orca.html), [`quest/presenter-world.html`](quest/presenter-world.html) | 1부, 2부, 3부의 발표자 창 | |
 | [`quest/glossary.html`](quest/glossary.html) | 나눠 줄 모험가 도감 | 용어 35개 |
@@ -35,7 +35,8 @@ AI를 함께 공부하는 친구들에게 개념과 용어를 설명하는 웹 �
 
 - 1부 내용은 `quest/js/content-v3/`, 2부는 `quest/js/content-orca/`, 3부는 `quest/js/content-world/`에 단계별로 있습니다.
 - 1부와 2부에서 캐릭터가 서서 이야기하는 화면은 각 단계의 첫 장에만 있습니다. 그 뒤로는 게임 창, 다시 그린 앱 화면, 비교판으로 보여 줍니다.
-- 1부의 게임 창(가방, 스킬창, 장비창, 퀘스트창, 길드, 성)에 나오는 도구는 `docs/brainstorm/2026-12-24-tool-map.json`에서 고친 뒤 `node docs/brainstorm/build-tools.js`를 실행하면 `quest/js/tools-data.js`에 반영됩니다. 창의 동작은 `quest/js/window.js`, 양쪽 구슬과 퀘스트 줄은 `quest/js/hud.js`, 도구 그림은 `quest/js/glyphs.js`, 화면 색은 `quest/css/game.css`에 있습니다.
+- 1부는 51장에서 끝나고, 52~55장은 시간이 남을 때만 보는 덤(가방을 가볍게 쓰는 법)입니다. 내용은 `quest/js/content-v3/s11-bonus.js`에 있습니다.
+- 1부의 게임 창(가방, 스킬창, 장비창, 퀘스트창, 길드 회관, 성)에 나오는 도구는 `docs/brainstorm/2026-12-24-tool-map.json`에서 고친 뒤 `node docs/brainstorm/build-tools.js`를 실행하면 `quest/js/tools-data.js`에 반영됩니다. 창의 동작은 `quest/js/window.js`, 양쪽 구슬과 퀘스트 줄은 `quest/js/hud.js`, 도구 그림은 `quest/js/glyphs.js`, 화면 색은 `quest/css/game.css`에 있습니다.
 - 2부의 게임 창은 `quest/js/base.js`(둘러보기, 저장 지점, 파티창, 상황판, 비교창, 출입증)에 있고, 창에 나오는 글은 `quest/js/content-orca/`의 단계 파일에 있습니다. 준비물창과 본부 확장창의 목록은 `docs/brainstorm/2026-12-24-orca-map.json`에서 고치고 같은 명령을 실행합니다. 모양은 `quest/css/base.css`, 영상처럼 움직이는 장면의 게임 색은 `quest/css/film-game.css`입니다. 두 파일은 3부도 함께 씁니다.
 - 3부의 게임 창은 `quest/js/craft.js`(공방 거리, 제작창, 움직임 사전, 부탁창, 자물쇠 세 개, 숨은 글 함정)에 있고, 창에 나오는 글은 `quest/js/content-world/`의 공방 파일에 있습니다. 공방별 도구창의 목록은 `docs/brainstorm/2026-12-24-world-map.json`에서 고치고 같은 명령을 실행합니다. 제작창 가운데의 미리보기는 `quest/js/previews.js`, 용어 사전 창은 `quest/js/field.js`, 모양은 `quest/css/craft.css`입니다. 2부와 3부의 창이 함께 쓰는 틀은 `quest/js/panel.js`입니다.
 - 1부와 3부에서 화면을 덮는 큰 글자는 `quest/js/loud-v3.js`, `quest/js/loud-world.js`에 있습니다.

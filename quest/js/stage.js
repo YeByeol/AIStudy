@@ -142,7 +142,7 @@
         else stripItems[i].removeAttribute('data-state');
       }
       var step = root.QuestSteps && root.QuestSteps[st.chapter - 1];
-      var name = step ? step.name : st.chapter ? '마무리' : '오프닝';
+      var name = step ? step.name : st.chapter > 10 && root.QuestSteps.bonus || (st.chapter ? '마무리' : '오프닝');
       var label = step ? '<span class="no">' + st.chapter + '</span>' + escapeHtml(name) + '<span class="tm">' + escapeHtml(step.term) + '</span>' : escapeHtml(name);
       if (mapLabel.innerHTML !== label) mapLabel.innerHTML = label;
       if (status) status.update(slide, st.beat);

@@ -6,11 +6,11 @@
   var A = root.QuestOrcaApp || require('../orca-app.js');
   var P = root.QuestParts || require('../content-v3/parts.js');
 
-  var WINS = ['ChatGPT', 'Claude', 'Gemini', 'Codex', 'Claude Code', 'Antigravity'];
-  var back = '<div class="f-wins" data-at="1-3">' + WINS.map(function (w, i) { return '<div data-n="' + i + '" style="--d:' + (250 + i * 110) + 'ms"><i></i>' + w + '</div>'; }).join('') + '</div>';
+  var WINS = [['Claude', '일정'], ['Codex', '예산표'], ['Antigravity', '사진'], ['Claude', '안내문'], ['Codex', '번역'], ['Antigravity', '지도']];
+  var back = '<div class="f-wins" data-at="1-3">' + WINS.map(function (w, i) { return '<div data-n="' + i + '" style="--d:' + (250 + i * 110) + 'ms"><i></i>' + w[0] + '<small>' + w[1] + '</small></div>'; }).join('') + '</div>';
   var app = A.html({
-    tab: '강릉 여행',
-    cards: [{ name: '강릉 여행', who: 'Claude', at: '1', done: '1', main: true }, { name: '예산표', who: 'Codex', at: '1', busy: '1' }, { name: '사진 정리', who: 'Antigravity', at: '1', done: '1' }],
+    tab: '여행 일정',
+    cards: [{ name: '여행 일정', who: 'Claude', at: '1', done: '1', main: true }, { name: '예산표', who: 'Codex', at: '1', busy: '1' }, { name: '사진 정리', who: 'Antigravity', at: '1', done: '1' }],
     body: [A.mine('1', 122, ['강릉 1박 2일 일정을 짜 줘.']), A.says('1', 214, ['**첫째 날** 점심, 바다, 저녁', '**둘째 날** 시장, 카페, 출발']),
       A.el('1', 'o-ask small', [398, 474, 752, 86], '<p>무엇이든 물어보세요.</p>'), A.el('1', 'o-send', [1086, 492, 50, 50], A.ARROW), A.usage('1', [0, 574, 1174, 66])]
   });
@@ -31,23 +31,23 @@
     win: [{ seen: [] }, { at: 'rooms', seen: ['rooms'] }, { at: 'chat', seen: ['rooms', 'chat'] }, { at: 'mix', seen: ['rooms', 'chat', 'mix'] }, { at: 'usage', seen: ['rooms', 'chat', 'mix', 'usage'] }, { seen: ['rooms', 'chat', 'mix', 'usage'] }]
   }, 'tour', 'tour', { name: '본부 둘러보기', term: '오르카 화면', app: app, spots: spots });
   var shots = [
-    F.loud('AI 앱을 여러 개 쓰다 보면 창이 계속 늘어나요.', '지금 켜 둔 AI 창이 몇 개인지 물어본다. 앱 이름은 1부 첫 단계에서 본 것들이다.',
-      [['AI 앱을 여러 개 쓰다 보면', 'lead'], ['창이 **몇 개야?**', 'key']], { hold: 3200 }),
+    F.loud('AI에게 일을 맡기다 보면 창이 계속 늘어나요.', '지금 켜 둔 AI 창이 몇 개인지 물어본다. 화면의 이름은 1부 8단계에서 본, 내 컴퓨터에서 일하는 AI들이다. Claude Code를 짧게 Claude라고 적었다.',
+      [['AI에게 일을 맡기다 보면', 'lead'], ['창이 **몇 개야?**', 'key']], { hold: 3200 }),
     F.loud('어디에 시켰는지 한참 찾게 돼요.', '창이 겹치면 어느 AI에게 무엇을 시켰는지 잊는다. 끝난 줄도 모르고 지나가기도 한다.',
       [['한참 찾다가', 'lead'], ['어디 시켰더라?', 'key bad', 'crash']], { hold: 3000 }),
-    F.loud('그래서 한곳에 모아요. 그 앱이 오르카예요.', '흩어진 창이 한 줄로 모인다. 오르카는 여러 AI를 한 화면에서 부리는 앱이다.',
+    F.loud('그래서 한곳에 모아요. 그 앱이 오르카예요.', '흩어진 창이 한 줄로 모인다. 오르카는 여러 AI를 한 화면에서 부리는 앱이다. ChatGPT나 Gemini 같은 채팅 앱의 창을 옮겨 오는 것은 아니다.',
       [['그래서', 'lead'], ['**한곳에** 모아요', 'key', 'part']], { hold: 3200 })
   ];
   var why = [
     F.loud('오르카는 두뇌를 만들지 않아요. 불러 모으는 곳이에요.', '1부 1단계의 두뇌와 앱 구분을 다시 떠올린다. 오르카는 앱이고, 두뇌는 각 회사의 것이다.',
       [['두뇌를 만드는 곳이 아니라', 'lead'], ['**불러 모으는** 곳', 'key']], { hold: 3400 }),
-    F.loud('질문 하나뿐이라면 쓰던 앱 하나로 충분해요.', '모두에게 필요한 앱은 아니다. 동시에 두 가지 이상을 맡기고 싶을 때 꺼내면 된다.',
+    F.loud('질문 하나뿐이라면 쓰던 앱으로 충분해요. 둘 이상 맡길 때 꺼내요.', '모두에게 필요한 앱은 아니다. 동시에 두 가지 이상을 맡기고 싶은 일이 있었는지 떠올려 보게 한다.',
       [['질문 하나뿐이라면', 'lead'], ['앱 하나로', 'key'], ['**충분해요**', 'key']])
   ];
   var slides = [
     F.slide(1, 'what', '창이 몇 개야?', shots, back, '', { bag: 1 }),
     tour,
-    F.slide(1, 'why', '오르카가 필요할 때', why, F.aside('1', 'guild-hall', '오르카'), '', { bag: 2, equipped: 0 })
+    F.slide(1, 'why', '오르카, 언제 꺼낼까?', why, F.aside('1', 'guild-hall', '오르카'), '', { bag: 2, equipped: 0 })
   ];
   P.register(1, slides);
   if (node) module.exports = slides;

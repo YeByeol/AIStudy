@@ -125,6 +125,14 @@
 
 /* ---------- films: what was said and how long it took, under the dialogue line ---------- */
 .film:has(.t-rail[data-on], .t-end[data-on]) + .dialog { top: 768px; height: 116px; }
+/* who the two AIs are, on the first beat; what a setting in the request means, next to it */
+.t-crew { position: absolute; left: 0; right: 0; top: 500px; display: flex; justify-content: center; gap: 120px; }
+.t-crew p { display: flex; align-items: center; gap: 20px; }
+.t-crew span { display: grid; font-size: 40px; line-height: 1.25; color: var(--bone-2); }
+.t-crew b { font-size: 56px; color: var(--c-mana); }
+.t-gloss { position: absolute; left: 56px; top: 624px; width: 560px; font-size: 32px; line-height: 1.3; color: var(--bone-2); }
+.t-gloss b { display: block; font-size: 36px; color: var(--bone); }
+.t-crew:not([data-on]), .t-gloss:not([data-on]) { visibility: hidden; }
 .t-rail { left: 272px; top: 900px; width: 880px; gap: 12px; }
 .t-rail button, .t-rail u { height: 72px; gap: 14px; font-size: 38px; padding-bottom: 3px; }
 .t-rail button { background: var(--slab); color: var(--bone-2); border: 4px solid #54452F; }

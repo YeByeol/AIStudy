@@ -105,7 +105,7 @@
     depth: function () { return '<div class="depth"><i class="d1"></i><i class="d2"></i>' + waves() + cup() + '</div>'; },
     pin: function () { return '<div class="pinned">' + cup() + '<b>가벼워요</b><b>따뜻해요</b><b>안 새요</b></div>'; },
     react: function () { return '<div class="react">' + cup() + '<b>주문하기</b><svg class="mouse" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l7 18 3-7 7-3z" fill="#fff" stroke="#17242F" stroke-width="2"/></svg></div>'; },
-    calm: function () { return '<div class="calm"><div class="too"><em>너무 많아요</em>' + cup() + '<b>특가!</b><b>지금!</b><b>클릭!</b></div><div class="fine"><em>한 곳만</em>' + cup() + '<b>주문하기</b></div></div>'; }
+    calm: function () { return '<div class="calm"><div class="too"><em>너무 많아요</em>' + cup() + '<b>특가!</b><b>지금!</b><b>클릭!</b></div><div class="fine"><em>하나만</em>' + cup() + '<b>주문하기</b></div></div>'; }
   };
   root.QuestPreviews = { work: PREVIEW, moves: DEMO };
   if (node) module.exports = root.QuestPreviews;
