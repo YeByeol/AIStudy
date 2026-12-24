@@ -6,7 +6,7 @@
   function turn(lead, key, cls) { return { words: [[lead, 'lead'], [key, 'key' + (cls ? ' ' + cls : '')]] }; }
 
   var WORDS = {
-    's00-open': { 1: answer('1부에서 장비를 익혔으니', '이제 **만들 차례**') },
+    's00-open': { 1: answer('1부와 2부에서 장비를 익혔으니', '이제 **만들 차례**') },
     's01-ask': { 2: answer('워드, 엑셀, 발표까지', '**파일로** 받아요') },
     's01-road': { 4: turn('한 줄 더 넣고 싶으면', '**말로** 고쳐요') },
     's02-ask': { 2: answer('그림을 못 그려도', '**말로** 설명해요', '보고 싶은 장면을 말해요') },
