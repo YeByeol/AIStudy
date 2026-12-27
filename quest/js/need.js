@@ -5,13 +5,14 @@
   if (!R) return;
   function list(a) { return '<ul>' + a.map(function (t) { return '<li>' + R.rich(t) + '</li>'; }).join('') + '</ul>'; }
   R.addKind('need', function (s) {
+    var together = s.beats.length === 1;
     var d = s.data, STEPS = root.QuestSteps, heads = d.heads || ['이럴 때 필요해요', '이러면 없어도 돼요'];
     return '<div class="sheet need"><h2>' + R.esc(s.title) + '</h2><div class="cols">' +
       '<div class="yes" data-from="0"><h3>' + R.esc(heads[0]) + '</h3>' + list(d.yes) + '</div>' +
-      '<div class="no" data-from="1"><h3>' + R.esc(heads[1]) + '</h3>' + list(d.no) + '</div></div>' +
+      '<div class="no" data-from="' + (together ? 0 : 1) + '"><h3>' + R.esc(heads[1]) + '</h3>' + list(d.no) + '</div></div>' +
       // Until the tips come: this step's own picture. Part 3 has no numbered path, so friends weigh it up there.
-      '<div class="cast" data-until="1" aria-hidden="true">' + (STEPS.anyOrder ? ['friend', 'player', 'scribe'] : [STEPS[s.chapter - 1].icon]).map(function (n) { return R.sprite(n, 9); }).join('') + '</div>' +
-      '<div class="tips" data-from="2"><h3>고수의 공략</h3><dl>' + d.tips.map(function (t) { return '<dt>' + R.esc(t[0]) + '</dt><dd>' + R.rich(t[1]) + '</dd>'; }).join('') + '</dl></div></div>';
+      (together ? '' : '<div class="cast" data-until="1" aria-hidden="true">' + (STEPS.anyOrder ? ['friend', 'player', 'scribe'] : [STEPS[s.chapter - 1].icon]).map(function (n) { return R.sprite(n, 9); }).join('') + '</div>') +
+      '<div class="tips" data-from="' + (together ? 0 : 2) + '"><h3>고수의 공략</h3><dl>' + d.tips.map(function (t) { return '<dt>' + R.esc(t[0]) + '</dt><dd>' + R.rich(t[1]) + '</dd>'; }).join('') + '</dl></div></div>';
   });
 
   // List sheets. rows: [situation, [gear], what to do]; gear is step numbers; `per` rows appear on each beat.

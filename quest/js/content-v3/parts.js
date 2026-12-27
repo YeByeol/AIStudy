@@ -61,9 +61,9 @@
     // Scene 1. Beat 1 question, beat 2 one-line answer, then o.extra (on: 3+).
     ask: function (o) {
       return slide(o, 'ask', 'play', { actors: [
-        K.who('friend', 300, 13, { on: [1, 2] }), K.tag('친구', 300, { on: [1, 2] }),
+        K.who(o.ai ? 'scribe' : 'friend', 300, 13, { on: [1, 2] }), K.tag(o.ai ? 'AI 동료' : '친구', 300, { on: [1, 2], tone: o.ai ? 'ai' : undefined }),
         K.who('player', 1620, 13, { on: [1, 2], flip: true }), K.tag('나', 1620, { on: [1, 2], tone: 'me' }),
-        K.say(o.q, 90, 320, 540, { on: [1, 2], tail: 170 }),
+        K.say(o.q, 90, 320, 540, { on: [1, 2], tail: 170, tone: o.ai ? 'ai' : undefined }),
         K.say(o.me, 1390, 320, 420, { on: [1, 1], tone: 'me', tail: 200 }),
         K.card('**' + o.term + '**', 510, 372, 900, { on: [2, 2], cls: 'finale center bare' + (o.place === 9 ? ' on-night' : '') }),
         K.card(o.def, 560, 510, 800, { on: [2, 2], cls: 'big center', tone: 'ai' })

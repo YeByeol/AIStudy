@@ -7,16 +7,14 @@
   // First and last frames always wait. Also hold the one-line definitions,
   // audience questions, decisions and places where the speaker demonstrates a tool.
   var pauses = {
-    's01-hero': [3], 's01-brain': [2],
+    's01-hero': [3],
     's02-real': [2],
-    's03-ask': [4], 's03-game': [4], 's03-memory': [3],
-    's04-window': [3, 5],
-    's05-window': [3, 5, 7], 's05-real': [3],
-    's06-game': [2], 's06-window': [3], 's06-real': [2],
-    's07-window': [3], 's07-trust': [3],
-    's08-seat': [3], 's08-window': [2], 's08-real': [3],
-    's09-board': [3], 's09-roles': [3],
-    's10-combo': [3], 's10-end': [2],
+    's03-ask': [3], 's03-game': [2, 4],
+    's05-real': [3],
+    's06-game': [2], 's06-real': [2],
+    's07-trust': [3],
+    's08-seat': [3],
+    's09-board': [3],
     's11-tree': [3], 's11-light': [3], 's11-ctxmode': [3]
   };
   function isStop(slide, beat) {

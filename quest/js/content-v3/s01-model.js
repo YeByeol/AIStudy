@@ -17,11 +17,11 @@
   var FAMILY = [['GPT', 'strategist', 'ChatGPT', 'Codex'], ['Opus, Sonnet|Haiku', 'scribe', 'Claude', 'Claude Code'], ['Helium, Neon|Carbon', 'scout', 'Gemini', 'Antigravity']];
   var family = [];
   FAMILY.forEach(function (m, i) {
-    var x = 55 + i * 610, from = i ? i + 2 : 1, apps = i ? i + 2 : 2;
-    family.push(K.box(x, 96, 590, 556, { on: from, cls: 'col', still: true }),
-      K.item(m[1], x + 24, 112, 7, { on: from, hop: 5 }), K.card('**' + m[0] + '**', x + 206, m[0].indexOf('|') > 0 ? 130 : 156, 360, { on: from, tone: 'ai', cls: 'center' }),
-      K.item('phone', x + 44, 318, 6, { on: apps }), K.card('**' + m[2] + '**|묻고 대화하는 앱', x + 200, 322, 380, { on: apps, cls: 'bare' }),
-      K.item('map', x + 44, 486, 6, { on: apps }), K.card('**' + m[3] + '**|파일 일을 맡기는 앱', x + 200, 490, 380, { on: apps, cls: 'bare' }));
+    var x = 55 + i * 610;
+    family.push(K.box(x, 96, 590, 556, { on: 1, cls: 'col', still: true }),
+      K.item(m[1], x + 24, 112, 7, { on: 1 }), K.card('**' + m[0] + '**', x + 206, m[0].indexOf('|') > 0 ? 130 : 156, 360, { on: 1, tone: 'ai', cls: 'center' }),
+      K.item('phone', x + 44, 318, 6, { on: 2 }), K.card('**' + m[2] + '**|묻고 대화하는 앱', x + 200, 322, 380, { on: 2, cls: 'bare' }),
+      K.item('map', x + 44, 486, 6, { on: 2 }), K.card('**' + m[3] + '**|파일 일을 맡기는 앱', x + 200, 490, 380, { on: 2, cls: 'bare' }));
   });
 
   var slides = [
@@ -34,9 +34,9 @@
       win: [{ at: 'app' }, { app: 1, at: 'app' }, { app: 1, mind: 1, at: 'mind' }, { app: 1, mind: 0, at: 'mind' }, { app: 1, mind: 2, at: 'mind' }] }, 'hero', 'hero', {
         apps: [['ChatGPT', 'OpenAI'], ['Claude', 'Anthropic'], ['Gemini', 'Google']],
         minds: [['작은 두뇌', '이름 짓기, 짧은 번역', 3, 1], ['중간 두뇌', '글쓰기, 요약, 정리', 2, 2], ['큰 두뇌', '비교, 계획, 어려운 문제', 1, 3]] }),
-    P.slide({ ch: 1, place: 1, title: '같은 두뇌, 앱만 다르게', bag: 1, equipped: 0,
-      say: ['회사마다 **두뇌**를 만들어요. GPT는 OpenAI의 두뇌예요.', '그 두뇌를 **여러 앱**에서 써요. ChatGPT와 Codex예요.', 'Claude와 **Claude Code**도 같은 관계예요.', '구글은 Gemini와 **Antigravity**예요.', '이름이 헷갈리면 **두뇌인지 앱인지** 먼저 봐요.'],
-      note: ['바로 앞에서 고른 앱을 떠올린다. 앱 이름과 두뇌 이름이 따로 있다는 점만 짚는다.', 'ChatGPT는 대화로 묻는 앱, Codex는 폴더 속 파일을 만들고 고치는 앱이다. 요즘은 ChatGPT에서도 일을 맡길 수 있어서 경계가 조금씩 겹친다.', 'Claude는 앱 이름이면서 두뇌 이름에도 붙는다. Opus, Sonnet, Haiku는 두뇌의 크기다.', 'Gemini도 앱과 두뇌에 함께 붙는 이름이다. Antigravity는 구글 앱이지만 다른 회사의 두뇌도 고를 수 있다. 고를 수 있는 두뇌는 앱에서 확인한다.', '아래 칸의 앱들은 6단계 에이전트와 8단계 하네스에서 다시 만난다. 지금은 이름만 구분하면 된다.'] }, 'brain', 'play', { actors: family }),
+    P.slide({ ch: 1, place: 1, title: '어느 쪽이 모델이고, 어느 쪽이 앱일까?', bag: 1, equipped: 0,
+      say: ['위에 있는 건 **모델 이름**이에요. 이 두뇌를 어디서 쓸까요?', '**같은 계열의 모델**을 여러 앱에서 쓸 수 있어요. 우리가 고른 Claude를 열어 볼게요.'],
+      note: ['가운데 칸을 짚는다. 지금은 이름을 외우는 대신 앱과 두뇌를 구별해 본다.', 'Claude와 Claude Code를 예로 든다. 같은 회사의 모델을 쓰더라도 메뉴와 할 수 있는 일은 앱에 따라 다르다.'] }, 'brain', 'play', { actors: family }),
     REAL(1)
   ];
 

@@ -203,7 +203,7 @@
   var CELL = 98;
   function packHtml(s) {
     var d = s.data;
-    return frame('packwin', '', '가방', '컨텍스트', '<p class="cap" style="left:40px;top:44px">가방<small>칸 하나하나가 토큰</small></p><p class="cap" style="left:1186px;top:44px">창고<small>가방 밖, 장기 기억</small></p>' +
+    return frame('packwin', '', '가방', '컨텍스트', '<p class="cap" style="left:40px;top:44px">가방<small>크기는 토큰 수로 재요</small></p><p class="cap" style="left:1186px;top:44px">창고<small>가방 밖, 장기 기억</small></p>' +
       '<div class="pack" style="left:40px;top:110px;width:' + d.cols * CELL + 'px;height:' + d.rows * CELL + 'px"></div><div class="pack" style="left:1186px;top:110px;width:' + 6 * CELL + 'px;height:' + 2 * CELL + 'px"></div>' +
       d.things.map(function (t) {
         return '<div class="thing" data-thing="' + t.id + '"' + (t.h > 1 ? ' data-tall' : '') + ' data-tone="' + (t.tone || 'ai') + '" style="width:' + t.w * CELL + 'px;height:' + t.h * CELL + 'px"><div>' + (t.pic ? G.svg(t.pic, t.h > 1 ? 84 : 60) : '') + '<span>' + R.rich(t.text) + '</span></div></div>';
