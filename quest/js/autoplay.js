@@ -4,7 +4,7 @@
   'use strict';
   var node = typeof module !== 'undefined' && module.exports && typeof require === 'function';
   var R = root.QuestRender || (node && require('./render.js'));
-  var READ = { need: 7000, roles: 6500, finder: 7000, field: 5200, jargon: 6600, memo: 5600,
+  var READ = { markdown: 14500, need: 7000, roles: 6500, finder: 7000, field: 5200, jargon: 6600, memo: 5600,
     street: 6500, road: 5600, moves: 5600, ask: 5200, locks: 6000, trap: 6000 };   // tables and lists need reading time
   var timer = 0, playing = false, button = null;
 

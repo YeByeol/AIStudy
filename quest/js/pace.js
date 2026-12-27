@@ -8,7 +8,7 @@
   // audience questions, decisions and places where the speaker demonstrates a tool.
   var pauses = {
     's01-hero': [3],
-    's02-real': [2],
+    's02-real': [2, 3],
     's03-ask': [3], 's03-game': [2, 4],
     's05-real': [3],
     's06-game': [2], 's06-real': [2],

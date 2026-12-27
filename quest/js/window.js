@@ -71,6 +71,64 @@
   function frame(cls, win, name, term, inner) {
     return '<div class="world hall"><div class="win ' + cls + '"' + (win ? ' data-win="' + win + '"' : '') + '><h2 class="plate">' + esc(name) + '<small>' + esc(term) + '</small></h2>' + inner + '</div></div>';
   }
+  // Keep Markdown punctuation literal. R.rich would turn ** into bold text.
+  function markdownHtml(s) {
+    var d = s.data;
+    function part(name) { return '<span data-piece="' + name + '">' + esc(d[name]) + '</span>'; }
+    function mark(text, i) { return '<b class="md-sign" style="--sign:' + i + '">' + text + '</b>'; }
+    function cue(name, text) { return '<span data-cue="' + name + '">' + text + '</span>'; }
+    function heading(name, text) { return cue(name, mark('##', 1) + ' ' + text); }
+    function item(name) { return cue(name, mark('-', 2)) + ' ' + part(name); }
+    var raw = part('who') + '에게 보낼 ' + part('task') + '. ' + part('when') + ', ' +
+      part('fee') + ' ' + part('amount') + '. ' + part('style') + '.';
+    var lines = [
+      cue('task', mark('#', 0)) + ' ' + part('task'),
+      heading('who', '누구에게'), item('who'),
+      heading('when', '무엇을'), item('when'),
+      item('fee') + ' ' + cue('amount', mark('**', 3)) + part('amount') + cue('amount', mark('**', 3)),
+      heading('style', '어떤 모양으로'), item('style')
+    ];
+    var legend = d.keys.map(function (key, i) {
+      return '<div style="--sign:' + i + '"><dt><code aria-hidden="true">' + esc(key[0]) + '</code>' +
+        '<span class="sr-only">' + esc(key[3]) + ' </span>' + esc(key[1]) + '</dt><dd>' + esc(key[2]) + '</dd></div>';
+    }).join('');
+    return frame('md-tip', '', '고수의 팁', '마크다운',
+      '<section class="md-start"><h3>' + R.sprite('sheet', 2.5) + '한 문단으로 쓴 부탁</h3>' +
+      '<p class="md-source">' + raw + '</p><dl aria-label="마크다운 기호">' + legend + '</dl></section>' +
+      '<i class="md-arrow" aria-hidden="true"></i>' +
+      '<section class="md-quest"><h3 class="sr-only">같은 부탁을 마크다운으로 정리한 예시</h3>' +
+      R.sprite('flag', 3) + '<pre><code>' + lines.map(function (line) {
+        return '<span class="md-row">' + line + '</span>';
+      }).join('\n') + '</code></pre></section>') + R.dialog(s);
+  }
+
+  // Measure once in the scaled stage. The original remains readable while each
+  // phrase travels to its new line. Leaving the slide removes its animations.
+  function markdownBeat(el) {
+    if (!el.animate || root.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var box = el.querySelector('.md-tip');
+    var scale = box.getBoundingClientRect().width / box.offsetWidth;
+    if (!scale) return;
+    var moves = [].map.call(box.querySelectorAll('.md-quest [data-piece]'), function (to) {
+      var from = box.querySelector('.md-source [data-piece="' + to.dataset.piece + '"]');
+      var a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+      return { to: to, x: (a.left - b.left) / scale, y: (a.top - b.top) / scale };
+    });
+    var start = 950, gap = 455;
+    box.style.setProperty('--mark-at', (start + moves.length * gap + 400) + 'ms');
+    moves.forEach(function (m, i) {
+      var delay = start + i * gap;
+      var cues = box.querySelectorAll('[data-cue="' + m.to.dataset.piece + '"]');
+      [].forEach.call(cues, function (cue) {
+        cue.animate([{ opacity: 0 }, { opacity: 1 }], { delay: delay, duration: 220, fill: 'backwards' });
+      });
+      m.to.animate([
+        { opacity: 0, transform: 'translate(' + m.x + 'px,' + m.y + 'px)' },
+        { opacity: 1, transform: 'none' }
+      ], { delay: delay, duration: 600, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' });
+    });
+  }
+
   function toolsHtml(s) {
     var d = s.data, t = TOOLS[d.win];
     return frame('tools', d.win, t.name, t.term, '<button type="button" class="more" data-all></button>' +
@@ -256,6 +314,7 @@
 
   var api = { frame: frame, place: place, backToStage: backToStage, act: act, find: find, compares: compares, spot: spot, settle: settle, load: load, done: done, versus: versus, tip: tip, SLOTS: SLOTS, FEE: FEE, W: W, TOP: TOP, BOTTOM: BOTTOM };
   root.QuestWindow = api;
+  R.addKind('markdown', markdownHtml, markdownBeat);
   R.addKind('tools', toolsHtml, toolsBeat);
   R.addKind('pack', packHtml, packBeat);
   R.addKind('hero', heroHtml, heroBeat);
