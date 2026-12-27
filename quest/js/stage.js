@@ -131,6 +131,9 @@
     var deck = E.createDeck(slides, start);
     var shown = null;
     var instantToken = 0;
+    var pace = root.QuestPace && root.QuestPace.mount(stage, function () {
+      apply(deck.next(), false, false);
+    }, function () { postState(deck.state()); });
 
     function updateShell(st) {
       var slide = slides[st.slide];
@@ -169,6 +172,7 @@
         // Only the latest instant render may clear the flag.
         nextFrame(function () { if (token === instantToken) stage.removeAttribute('data-instant'); });
       }
+      if (pace) pace.update(slide, st.beat, sameSlide && !jump && st.beat === shown.beat + 1);
       shown = { slide: st.slide, beat: st.beat };
       updateShell(st);
       var hash = E.formatHash(st);
@@ -182,14 +186,18 @@
     // ---- presenter sync (BroadcastChannel; absent in node and some file:// contexts) ----
     var channel = null;
     function postState(st) {
-      if (channel) channel.postMessage({ type: 'state', slide: st.slide, beat: st.beat });
+      if (!channel) return;
+      var message = { type: 'state', slide: st.slide, beat: st.beat };
+      if (pace) message.pace = pace.mode();
+      channel.postMessage(message);
     }
 
     function run(cmd) {
       var st = deck.state();
       switch (cmd.type) {
         case 'next': return deck.next();
-        case 'prev': return deck.prev();
+        case 'prev': return pace && st.beat > 0 ? deck.goTo(st.slide, pace.previous(slides[st.slide], st.beat)) : deck.prev();
+        case 'pause': if (pace) pace.pause(); return st;
         case 'first': return deck.goTo(0, 0);
         case 'last': return deck.goTo(slides.length - 1, Infinity);
         case 'chapter': return deck.goToChapter(cmd.chapter);
@@ -213,6 +221,7 @@
       var cmd = E.keyToCommand(e.key);
       if (!cmd) return;
       e.preventDefault();
+      if (pace && e.repeat && (cmd.type === 'next' || cmd.type === 'prev')) return;
       var before = deck.state();
       var after = run(cmd);
       var jump = cmd.type !== 'next' && cmd.type !== 'prev';
@@ -251,6 +260,7 @@
     function onChannelMessage(ev) {
       var msg = ev && ev.data;
       if (!msg || msg.type !== 'command' || !msg.command || typeof msg.command.type !== 'string') return;
+      if (pace && msg.command.type !== 'sync') root.QuestAutoplay.stop();
       var before = deck.state();
       var after = run(msg.command);
       if (after.slide !== before.slide || after.beat !== before.beat) {
@@ -276,9 +286,11 @@
 
     return {
       deck: deck,
+      pace: pace,
       session: session,
       go: function (slide, beat) { return apply(deck.goTo(slide, beat), true, true); },
       unmount: function () {
+        if (pace) pace.unmount();
         root.removeEventListener('keydown', onKey);
         root.removeEventListener('hashchange', onHashChange);
         root.removeEventListener('resize', fit);

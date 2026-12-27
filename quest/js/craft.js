@@ -88,7 +88,7 @@
   }
   add('ask', {
     html: function (d) {
-      return '<div class="a-parts"><p class="h3">덧붙일 말<small>눌러서 넣고 빼기</small></p>' + d.parts.map(function (p) {
+      return '<div class="a-parts"><p class="h3">' + esc(d.heading || '덧붙일 말') + '<small>눌러서 넣고 빼기</small></p>' + d.parts.map(function (p) {
         return '<button type="button" class="a-part" data-id="' + p.id + '"><b>' + esc(p.key) + '</b><span>' + rich(p.text) + '</span></button>';
       }).join('') + '</div><div class="a-chat"><p class="h3">AI에게 보낼 글</p><div class="a-paper"></div><p class="h3">AI가 묻고 싶은 것</p><ul class="a-qs">' + d.parts.map(function (p) {
         return '<li><span>' + esc(p.q) + '</span><em></em></li>';

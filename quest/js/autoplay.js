@@ -26,6 +26,8 @@
     button.innerHTML = '<svg viewBox="0 0 12 12" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="' + (playing ? 'M2 1h3v10H2zM7 1h3v10H7z' : 'M2 1l9 5-9 5z') + '"/></svg><span>' + t + '</span>';
     button.setAttribute('aria-label', t); button.title = t + ' (V)';
     button.toggleAttribute('data-playing', playing);
+    var stage = root.QuestStage && root.QuestStage.instance;
+    if (stage && stage.pace) stage.pace.notify();
   }
   function stop() { clearTimeout(timer); playing = false; paint(); }
   function current() {
@@ -64,6 +66,6 @@
     });
   }
 
-  root.QuestAutoplay = { hold: hold, stop: function () { if (playing) stop(); } };
+  root.QuestAutoplay = { hold: hold, active: function () { return playing; }, stop: function () { if (playing) stop(); } };
   if (node) module.exports = root.QuestAutoplay;
 })(typeof window !== 'undefined' ? window : globalThis);

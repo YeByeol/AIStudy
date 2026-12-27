@@ -105,7 +105,7 @@
       root: doc.getElementById('presenter')
     };
     var channel = null;
-    var connected = false;
+    var connected = false, hasPace = false;
     var startedAt = Date.now();
 
     function render(pos) {
@@ -116,6 +116,9 @@
       el.current.textContent = d.current || d.title;
       if (d.next) {
         el.nextLabel.textContent = d.next.kind === 'beat' ? '다음 장면' : '다음 슬라이드' + (d.next.title ? ': ' + d.next.title : '');
+        if (pos.pace === 'running') el.nextLabel.textContent = '이어서 재생 중 · Esc로 멈춤';
+        else if (pos.pace === 'video') el.nextLabel.textContent = '영상으로 보기 · Esc로 멈춤';
+        else if (pos.pace === 'ready') el.nextLabel.textContent += ' · → 누르면 진행';
         el.next.textContent = d.next.text;
       } else {
         el.nextLabel.textContent = '다음';
@@ -151,6 +154,7 @@
     function onMessage(ev) {
       var m = ev && ev.data;
       if (!isMessage(m) || m.type !== 'state') return;
+      hasPace = !!m.pace;
       setConnected(true);
       render(m);
     }
@@ -166,9 +170,10 @@
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       var t = e.target;
       if (t && t.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
-      var cmd = E && E.keyToCommand(e.key);
+      var cmd = hasPace && e.key === 'Escape' ? { type: 'pause' } : E && E.keyToCommand(e.key);
       if (!cmd) return;
       e.preventDefault();
+      if (hasPace && e.repeat && (cmd.type === 'next' || cmd.type === 'prev')) return;
       send(cmd);
     }
     root.addEventListener('keydown', onKey);

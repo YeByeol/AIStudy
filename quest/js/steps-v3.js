@@ -3,7 +3,7 @@
   'use strict';
   var STEPS = [
     { name: '캐릭터 선택', term: '앱과 모델', short: '앱과 모델', plain: '앱은 화면, 모델은 두뇌', icon: 'phone', quest: '동료 고르기' },
-    { name: '채팅창', term: '프롬프트', plain: 'AI에게 하는 부탁', icon: 'sheet', quest: '안내문 부탁' },
+    { name: '메인 퀘스트', term: '프롬프트', plain: 'AI에게 하는 부탁', icon: 'sheet', quest: '안내문 부탁' },
     { name: '가방', term: '토큰과 컨텍스트', tool: '컨텍스트', plain: '글 조각, 한 번에 볼 수 있는 양', icon: 'bag', quest: '자료 챙기기' },
     { name: '스킬창', term: '스킬', plain: '내 방식을 적어 둔 설명서', icon: 'skillbook', quest: '양식 정하기' },
     { name: '장비창', term: 'MCP', plain: 'AI와 내 앱을 잇는 공통 규격', icon: 'weapon-drive', quest: '예산표 열기' },

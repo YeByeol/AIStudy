@@ -13,6 +13,21 @@
 .toc .toc-close { padding: calc(6 * var(--u)) calc(24 * var(--u)) calc(9 * var(--u)); border: calc(3 * var(--u)) solid var(--c-line); }
 .toc .toc-close:hover { background: var(--c-gold); border-color: var(--c-gold); color: var(--ink); }
 
+/* Part 1 presenter controls stay in the contents, off the projected slide. */
+.toc-pace { display: flex; align-items: center; }
+.toc-pace button { min-height: 44px; padding: calc(8 * var(--u)) calc(20 * var(--u)) calc(10 * var(--u)); border: calc(3 * var(--u)) solid var(--c-line); }
+.toc-pace button + button { border-left: 0; }
+.toc-pace button[aria-pressed="true"] { background: var(--c-gold); color: var(--ink); border-color: var(--c-gold); font-weight: 800; }
+.toc-pace button[aria-pressed="true"]::before { content: '✓ '; }
+.toc-pace button[aria-pressed="true"]:focus-visible { outline-color: var(--ink); }
+.toc-pace button:hover { text-decoration: underline; }
+.toc-pace span { margin-left: calc(24 * var(--u)); color: var(--c-paper-dim); }
+@media (max-width: 570px) {
+  [data-part="1"] .toc header { flex-wrap: wrap; gap: 8px; }
+  .toc-pace { order: 1; flex-basis: 100%; }
+}
+@media (max-width: 370px) { .toc-pace span { display: none; } }
+
 .toc-steps { overflow-y: auto; padding: calc(6 * var(--u)) 0 calc(18 * var(--u)) calc(18 * var(--u)); }
 .toc-steps button { display: grid; grid-template-columns: calc(46 * var(--u)) calc(50 * var(--u)) 1fr auto; align-items: center; gap: calc(12 * var(--u)); width: 100%; min-height: calc(65 * var(--u)); padding: 0 calc(24 * var(--u)) 0 calc(8 * var(--u)); text-align: left; }
 .toc-steps i { color: var(--c-paper-dim); text-align: right; }

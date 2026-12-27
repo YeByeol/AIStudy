@@ -33,6 +33,10 @@
 .quest-deck .dots { right: 24px; bottom: 18px; gap: 8px; }
 .quest-deck .dots li { width: 14px; height: 14px; background: #4A3D2B; }
 .quest-deck .dots li[data-on] { background: var(--c-gold); }
+[data-part="1"] [data-continuing] .dots::before {
+  content: ''; width: 22px; height: 16px; margin-right: 6px; background: var(--c-gold);
+  clip-path: polygon(0 0, 50% 50%, 50% 0, 100% 50%, 50% 100%, 50% 50%, 0 100%);
+}
 @keyframes sweep { from { background-size: 0 5px; } }
 
 #hud { pointer-events: none; }

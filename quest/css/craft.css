@@ -62,6 +62,21 @@
 .a-paper { height: 246px; margin: 14px 0 16px; padding: 18px 32px; background: var(--scroll); color: var(--ink); font-size: 37px; font-weight: 700; line-height: 1.25; }
 .a-paper p { margin-bottom: 7px; animation: fx-tick 260ms var(--ease-quest) both; }
 .a-paper p b { margin-right: 18px; font-weight: 800; color: #7A4E00; }
+/* The three travel details cross from the selected card to its line in the chat. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-part="1"] .a-paper p + p {
+    width: fit-content; background: var(--scroll); box-shadow: 0 0 0 5px var(--scroll);
+    transform-origin: left center; animation: travel-note 560ms var(--ease-quest) both;
+  }
+  [data-part="1"] .a-paper p:nth-child(2) { --source-y: -14px; }
+  [data-part="1"] .a-paper p:nth-child(3) { --source-y: 93px; }
+  [data-part="1"] .a-paper p:nth-child(4) { --source-y: 200px; }
+  @keyframes travel-note {
+    from { transform: translate(-830px, var(--source-y)) scale(.8); opacity: 0; }
+    20% { opacity: 1; }
+    to { transform: translate(0, 0) scale(1); opacity: 1; }
+  }
+}
 .a-qs { margin: 10px 0 0; padding: 0; list-style: none; }
 .a-qs li { display: flex; align-items: center; height: 46px; margin-top: 6px; padding: 0 20px 2px; background: #0E0B08; border-left: 10px solid var(--c-ember); font-size: 34px; color: #fff; }
 .a-qs em { margin-left: auto; font-weight: 800; color: #FF9A80; }

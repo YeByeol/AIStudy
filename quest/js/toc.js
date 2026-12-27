@@ -7,7 +7,7 @@
   // Slides that carry no title on screen need a name here.
   var DECKS = {
     'ai-quest': { part: '1부', names: {
-      's00-words': '요즘 자꾸 들리는 말', 's00-quest': '오늘의 여행 퀘스트', 's01-hero': '앱과 모델 고르기', 's03-game': '가방에 담기는 것', 's03-memory': '대화가 끝나도 남기는 법',
+      's00-words': '요즘 자꾸 들리는 말', 's01-hero': '앱과 모델 고르기', 's03-game': '가방에 담기는 것', 's03-memory': '대화가 끝나도 남기는 법',
       's04-window': '분야별 인기 스킬', 's04-pair': '프롬프트와 스킬의 차이', 's05-window': '분야별 인기 MCP와 AI 브라우저', 's05-pair': '스킬과 MCP는 짝', 's11-light': '토큰을 아끼고 오래 기억하는 도구',
       's06-window': '분야별 에이전트', 's07-window': '늘 켜진 비서와 예약', 's08-seat': '같은 부탁, 다른 하네스', 's08-window': '하네스 종류', 's08-pair': '모델, 에이전트, 하네스의 차이',
       's09-window': '여러 AI를 함께 쓰는 도구', 's10-end': '1부 마무리' } },
@@ -64,6 +64,7 @@
           '<span class="ic">' + (g.step ? R.sprite(g.step.icon, 2) : '') + '</span><span class="nm">' + esc(g.name) + '</span>' + term + '</button>';
       }).join('') + '</div><div class="toc-scenes" id="toc-scenes" role="tabpanel"></div>';
     doc.body.appendChild(box);
+    if (root.QuestPace) root.QuestPace.controls(box.querySelector('header'), root.QuestStage.instance.pace);
     var tabs = [].slice.call(box.querySelectorAll('[role="tab"]')), panel = box.querySelector('.toc-scenes');
 
     function links() { return [].slice.call(panel.querySelectorAll('a')); }

@@ -78,7 +78,7 @@
     // Workshops: a vague request gets clearer, one part per beat. o.vague, o.parts: [{ id, key, text, q, why, more } x 3]
     order: function (o) {
       var on = [], win = [{ on: [] }].concat(o.parts.map(function (x) { on = on.concat(x.id); return { on: on, press: x.id }; }));
-      return P.window(Object.assign({ win: win }, o), 'words', 'ask', { name: '부탁창', term: '프롬프트', vague: o.vague, parts: o.parts });
+      return P.window(Object.assign({ win: win }, o), 'words', 'ask', { name: '부탁창', term: '프롬프트', heading: o.heading, vague: o.vague, parts: o.parts });
     },
     // Workshops: from an idea to something finished, one step per beat. o.name: the piece, o.preview: its pictures (previews.js), o.stops: five steps
     road: function (o) {
