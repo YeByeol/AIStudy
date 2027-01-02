@@ -109,7 +109,8 @@
     var startedAt = Date.now();
 
     function render(pos) {
-      var d = describe(slides, pos);
+      // The standalone Part 1 deck sends the current view with its position.
+      var d = slides.length ? describe(slides, pos) : pos.view;
       if (!d) return;
       el.title.textContent = d.title;
       el.counter.textContent = '슬라이드 ' + d.slideNo + '/' + d.slideTotal + '  장면 ' + d.beatNo + '/' + d.beatCount;

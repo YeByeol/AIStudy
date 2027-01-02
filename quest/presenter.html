@@ -3,10 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI 원정대 발표자 창</title>
+  <title>AI 원정대 1부 발표자 창</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/presenter.css">
+  <style>
+    /* One note per stop. Keep the navigation visible on a laptop. */
+    #presenter { grid-template-rows: auto auto auto 1fr auto; }
+    #presenter:has(.p-hint:not([hidden])) { grid-template-rows: auto auto auto auto 1fr auto; }
+    @media (max-height: 940px) {
+      #presenter { padding: 14px 24px; gap: 10px; }
+      .p-now { padding: 10px 16px; }
+      .p-current { font-size: clamp(30px, 4.5vh, 42px); }
+      .p-next-text { font-size: clamp(22px, 3.1vh, 28px); }
+      .p-notes { padding: 8px 16px; }
+      .p-note-now { font-size: clamp(21px, 2.95vh, 28px); line-height: 1.5; }
+    }
+  </style>
 </head>
 <body>
   <main id="presenter" data-connected="false" aria-label="발표자 창">
@@ -17,11 +30,11 @@
         <button type="button" id="p-reset">시간 초기화</button></p>
     </header>
 
-    <p id="p-hint" class="p-hint" role="status" hidden>덱 창을 열어 주세요. index.html을 다른 창에서 열면 이 창이 자동으로 따라갑니다. 파일을 더블클릭해 열었는데 따라오지 않으면 두 창을 같은 브라우저에서 열거나 로컬 서버로 여세요.</p>
+    <p id="p-hint" class="p-hint" role="status" hidden>같은 브라우저에서 1부 발표 화면을 열어 주세요. 파일로 열었을 때 연결되지 않으면 두 창 모두 GitHub Pages에서 열어 주세요.</p>
 
     <section class="p-now" aria-labelledby="p-now-label">
       <h2 id="p-now-label">지금 화면</h2>
-      <p id="p-current" class="p-current" aria-live="polite">덱 창을 기다리는 중입니다</p>
+      <p id="p-current" class="p-current" aria-live="polite">1부 발표 화면을 기다리는 중입니다</p>
     </section>
 
     <section class="p-next" aria-labelledby="p-next-label">
@@ -34,27 +47,11 @@
       <div id="p-notes" class="p-notes-text">-</div>
     </section>
 
-    <footer class="p-keys">→ · Space · PageDown 다음　 ← · PageUp 이전　 Esc 이어지는 동작 멈추기　 1~9 단계 이동　 O 오프닝　 G 지도<br>발표 화면에서 T를 눌러 ‘묶어서’ 또는 ‘한 장면씩’을 선택하세요.</footer>
+    <footer class="p-keys">→ · Space · PageDown 다음　 ← · PageUp 이전　 1~9 주제 이동　 Home 처음　 End 마지막<br>발표 화면에서 M으로 목차를 열고 D로 도감을 열 수 있어요.</footer>
   </main>
 
+  <script>window.QuestDeck = 'ai-quest-part1';</script>
   <script src="js/engine.js"></script>
-  <script src="js/kit.js"></script>
-  <script src="js/steps-v3.js"></script>
-  <script src="js/content-v3/parts.js"></script>
-  <script src="js/content-v3/real.js"></script>
-  <script src="js/content-v3/s00-opening.js"></script>
-  <script src="js/content-v3/s01-model.js"></script>
-  <script src="js/content-v3/s02-prompt.js"></script>
-  <script src="js/content-v3/s03-bag.js"></script>
-  <script src="js/content-v3/s04-skill.js"></script>
-  <script src="js/content-v3/s05-mcp.js"></script>
-  <script src="js/content-v3/s06-agent.js"></script>
-  <script src="js/content-v3/s07-auto.js"></script>
-  <script src="js/content-v3/s08-harness.js"></script>
-  <script src="js/content-v3/s09-party.js"></script>
-  <script src="js/content-v3/s10-closing.js"></script>
-  <script src="js/content-v3/s11-bonus.js"></script>
-  <script src="js/content.js"></script>
-  <script src="js/presenter.js"></script>
+  <script src="js/presenter.js?v=4"></script>
 </body>
 </html>
